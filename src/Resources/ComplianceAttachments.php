@@ -20,7 +20,9 @@ final class ComplianceAttachments extends ComplianceAttachmentsBase
     /**
      * Upload a supporting document for a registration and get back the
      * attachment to cite by id in a submission's answers. PNG, JPEG, and PDF
-     * files up to 10 MB are accepted; the contents determine the type.
+     * files up to 10 MiB are accepted, and MP4 recordings up to 25,000,000 bytes
+     * for Apple Messages for Business review evidence; the contents determine
+     * the type.
      *
      * Uploading bytes identical to an existing attachment returns that
      * attachment instead of a second one, so retrying an upload whose outcome

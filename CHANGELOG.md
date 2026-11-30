@@ -2,6 +2,10 @@
 
 All notable changes to `messagebird/sdk` are documented here. Versions are assigned by the surface changeset tooling; do not hand-edit this file.
 
+## 0.132.0
+
+- Compliance attachment uploads now accept MP4 recordings up to 25,000,000 bytes, for Apple Messages for Business review evidence, and return a `preview_url` for PDFs and MP4s.
+
 ## 0.131.1
 
 - Resolving an externally collected product plan price now returns HTTP 404 (E03007) when no price is published in the requested currency instead of converting from USD.

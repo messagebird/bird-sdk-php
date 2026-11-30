@@ -16,7 +16,7 @@ class AttachmentUpload
         return array_key_exists($property, $this->initialized);
     }
     /**
-     * The file to attach. PNG, JPEG, or PDF, up to 10 MB. The file's contents determine its type; a declared content type is ignored.
+     * The file to attach. PNG, JPEG, or PDF, up to 10 MiB (10,485,760 bytes), or an MP4 recording up to 25,000,000 bytes. The file's contents determine its type; a declared content type is ignored.
      *
      * @var string|null
      */
@@ -28,7 +28,7 @@ class AttachmentUpload
      */
     protected $description;
     /**
-     * The file to attach. PNG, JPEG, or PDF, up to 10 MB. The file's contents determine its type; a declared content type is ignored.
+     * The file to attach. PNG, JPEG, or PDF, up to 10 MiB (10,485,760 bytes), or an MP4 recording up to 25,000,000 bytes. The file's contents determine its type; a declared content type is ignored.
      *
      * @return string|null
      */
@@ -37,7 +37,7 @@ class AttachmentUpload
         return $this->file;
     }
     /**
-     * The file to attach. PNG, JPEG, or PDF, up to 10 MB. The file's contents determine its type; a declared content type is ignored.
+     * The file to attach. PNG, JPEG, or PDF, up to 10 MiB (10,485,760 bytes), or an MP4 recording up to 25,000,000 bytes. The file's contents determine its type; a declared content type is ignored.
      *
      * @param string|null $file
      *
