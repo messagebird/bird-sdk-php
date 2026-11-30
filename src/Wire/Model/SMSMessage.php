@@ -109,7 +109,7 @@ class SMSMessage
      */
     protected $segments;
     /**
-     * What was charged for a message, split into the components that make it up. `null` until at least one component has been priced.
+     * Recorded charge breakdown for a message, split into its priced components. `null` when no recorded cost breakdown is available, such as before pricing completes, when nothing was billed, or when price detail is unavailable (including when a base charge currency is unavailable even if a third-party surcharge was charged separately). A `null` cost does not prove there was no wallet debit, and an amount may not appear later; organization billing users can check posted wallet debits in **Billing and payments** > **Spend** (though that view does not recover a missing per-message price).
      * 
      *
      * @var MessageCost|null
@@ -562,7 +562,7 @@ class SMSMessage
         return $this;
     }
     /**
-     * What was charged for a message, split into the components that make it up. `null` until at least one component has been priced.
+     * Recorded charge breakdown for a message, split into its priced components. `null` when no recorded cost breakdown is available, such as before pricing completes, when nothing was billed, or when price detail is unavailable (including when a base charge currency is unavailable even if a third-party surcharge was charged separately). A `null` cost does not prove there was no wallet debit, and an amount may not appear later; organization billing users can check posted wallet debits in **Billing and payments** > **Spend** (though that view does not recover a missing per-message price).
      * 
      *
      * @return MessageCost|null
@@ -572,7 +572,7 @@ class SMSMessage
         return $this->cost;
     }
     /**
-     * What was charged for a message, split into the components that make it up. `null` until at least one component has been priced.
+     * Recorded charge breakdown for a message, split into its priced components. `null` when no recorded cost breakdown is available, such as before pricing completes, when nothing was billed, or when price detail is unavailable (including when a base charge currency is unavailable even if a third-party surcharge was charged separately). A `null` cost does not prove there was no wallet debit, and an amount may not appear later; organization billing users can check posted wallet debits in **Billing and payments** > **Spend** (though that view does not recover a missing per-message price).
      *
      * @param MessageCost|null $cost
      *

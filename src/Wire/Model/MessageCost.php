@@ -3,7 +3,7 @@
 namespace MessageBird\Wire\Model;
 
 /**
- * What was charged for a message, split into the components that make it up. `null` until at least one component has been priced.
+ * Recorded charge breakdown for a message, split into its priced components. `null` when no recorded cost breakdown is available, such as before pricing completes, when nothing was billed, or when price detail is unavailable (including when a base charge currency is unavailable even if a third-party surcharge was charged separately). A `null` cost does not prove there was no wallet debit, and an amount may not appear later; organization billing users can check posted wallet debits in **Billing and payments** > **Spend** (though that view does not recover a missing per-message price).
  */
 class MessageCost
 {
@@ -16,7 +16,7 @@ class MessageCost
         return array_key_exists($property, $this->initialized);
     }
     /**
-     * Total charged, as a decimal string: the sum of the components below. Net of tax, which applies to your wallet balance rather than to an individual charge.
+     * Sum of the recorded components below, as a decimal string. Net of tax, which applies to your wallet balance rather than to an individual charge.
      * 
      *
      * @var string|null
@@ -29,21 +29,21 @@ class MessageCost
      */
     protected $currencyCode;
     /**
-     * What we charged to carry the message, as a decimal string. `null` when this component was not priced; `"0.00000"` when it priced at zero.
+     * What we charged to carry the message, as a decimal string. `null` when no amount is recorded for this component; a numeric zero (such as `"0"` or `"0.00000"`) when it priced at zero, so parse numerically rather than comparing decimal scale. A `null` value does not prove there was no debit, and an amount may not appear later.
      * 
      *
      * @var string|null
      */
     protected $transactionAmount;
     /**
-     * Third-party fees we pass on, as a decimal string, such as US 10DLC carrier surcharges. `null` when this component was not priced; `"0.00000"` when it priced at zero.
+     * Third-party fees we pass on, as a decimal string, such as US 10DLC carrier surcharges. `null` when no amount is recorded for this component; a numeric zero (such as `"0"` or `"0.00000"`) when it priced at zero, so parse numerically rather than comparing decimal scale. A `null` value does not prove there was no debit, and an amount may not appear later.
      * 
      *
      * @var string|null
      */
     protected $passthroughAmount;
     /**
-     * Total charged, as a decimal string: the sum of the components below. Net of tax, which applies to your wallet balance rather than to an individual charge.
+     * Sum of the recorded components below, as a decimal string. Net of tax, which applies to your wallet balance rather than to an individual charge.
      * 
      *
      * @return string|null
@@ -53,7 +53,7 @@ class MessageCost
         return $this->amount;
     }
     /**
-     * Total charged, as a decimal string: the sum of the components below. Net of tax, which applies to your wallet balance rather than to an individual charge.
+     * Sum of the recorded components below, as a decimal string. Net of tax, which applies to your wallet balance rather than to an individual charge.
      *
      * @param string|null $amount
      *
@@ -88,7 +88,7 @@ class MessageCost
         return $this;
     }
     /**
-     * What we charged to carry the message, as a decimal string. `null` when this component was not priced; `"0.00000"` when it priced at zero.
+     * What we charged to carry the message, as a decimal string. `null` when no amount is recorded for this component; a numeric zero (such as `"0"` or `"0.00000"`) when it priced at zero, so parse numerically rather than comparing decimal scale. A `null` value does not prove there was no debit, and an amount may not appear later.
      * 
      *
      * @return string|null
@@ -98,7 +98,7 @@ class MessageCost
         return $this->transactionAmount;
     }
     /**
-     * What we charged to carry the message, as a decimal string. `null` when this component was not priced; `"0.00000"` when it priced at zero.
+     * What we charged to carry the message, as a decimal string. `null` when no amount is recorded for this component; a numeric zero (such as `"0"` or `"0.00000"`) when it priced at zero, so parse numerically rather than comparing decimal scale. A `null` value does not prove there was no debit, and an amount may not appear later.
      *
      * @param string|null $transactionAmount
      *
@@ -111,7 +111,7 @@ class MessageCost
         return $this;
     }
     /**
-     * Third-party fees we pass on, as a decimal string, such as US 10DLC carrier surcharges. `null` when this component was not priced; `"0.00000"` when it priced at zero.
+     * Third-party fees we pass on, as a decimal string, such as US 10DLC carrier surcharges. `null` when no amount is recorded for this component; a numeric zero (such as `"0"` or `"0.00000"`) when it priced at zero, so parse numerically rather than comparing decimal scale. A `null` value does not prove there was no debit, and an amount may not appear later.
      * 
      *
      * @return string|null
@@ -121,7 +121,7 @@ class MessageCost
         return $this->passthroughAmount;
     }
     /**
-     * Third-party fees we pass on, as a decimal string, such as US 10DLC carrier surcharges. `null` when this component was not priced; `"0.00000"` when it priced at zero.
+     * Third-party fees we pass on, as a decimal string, such as US 10DLC carrier surcharges. `null` when no amount is recorded for this component; a numeric zero (such as `"0"` or `"0.00000"`) when it priced at zero, so parse numerically rather than comparing decimal scale. A `null` value does not prove there was no debit, and an amount may not appear later.
      *
      * @param string|null $passthroughAmount
      *

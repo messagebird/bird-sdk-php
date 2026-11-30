@@ -56,7 +56,7 @@ final class SmsSuppressions extends Resource
     }
 
     /**
-     * End a manual SMS suppression, letting that sender message that subscriber again. Only reason `manual` can be ended this way: a subscriber's own stop keyword and a carrier's opt-out are refused.
+     * End a manual SMS suppression. Only reason `manual` can be ended this way: a subscriber's own stop keyword and a carrier's opt-out are refused. The sender reaches the subscriber again only if no other suppression for the pair, such as their own stop keyword or a carrier opt-out, is still open.
      */
     public function remove(string $suppressionId, ?RequestOptions $options = null): void
     {
