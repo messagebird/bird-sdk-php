@@ -44,6 +44,25 @@ class EmailBroadcastFundingHold
      */
     protected $pausedAt;
     /**
+     * When a paused broadcast stops for good if it is not resumed. It then fails with `pause_expired` and its remaining recipients are not sent. Each pause gets its own 35 days. Present only while `status` is `paused`, once the pause's expiry is set; servers start setting it in a later release, and a pause without it does not expire.
+     *
+     * @var \DateTime|null
+     */
+    protected $expiresAt;
+    /**
+     * The sending limit that stopped the broadcast the last time we checked. Sent to callers who can read the organization's billing; for others it is absent even while a limit applies.
+     *
+     * @var EmailBroadcastFundingHoldLimit|null
+     */
+    protected $limit;
+    /**
+     * A suggestion for raising the limit in `limit`, based on your current plan and the published plans. It is advice: a limit we set for your organization, for example, stays after a plan change. Resuming the broadcast checks the limits: it sends what fits, or returns an error that names the limit. A later read can still show the previous suggestion, or none. Sent to callers who can read the organization's billing.
+     * 
+     *
+     * @var EmailBroadcastFundingHoldResolution|null
+     */
+    protected $resolution;
+    /**
      * Why sending stopped for funds or a sending limit.
      * 
      * - `automatic_top_up`: Sending stopped while automatic top-up was active. Sending can continue automatically when a funding check succeeds before `wait_until`.
@@ -119,6 +138,73 @@ class EmailBroadcastFundingHold
     {
         $this->initialized['pausedAt'] = true;
         $this->pausedAt = $pausedAt;
+        return $this;
+    }
+    /**
+     * When a paused broadcast stops for good if it is not resumed. It then fails with `pause_expired` and its remaining recipients are not sent. Each pause gets its own 35 days. Present only while `status` is `paused`, once the pause's expiry is set; servers start setting it in a later release, and a pause without it does not expire.
+     *
+     * @return \DateTime|null
+     */
+    public function getExpiresAt(): ?\DateTime
+    {
+        return $this->expiresAt;
+    }
+    /**
+     * When a paused broadcast stops for good if it is not resumed. It then fails with `pause_expired` and its remaining recipients are not sent. Each pause gets its own 35 days. Present only while `status` is `paused`, once the pause's expiry is set; servers start setting it in a later release, and a pause without it does not expire.
+     *
+     * @param \DateTime|null $expiresAt
+     *
+     * @return self
+     */
+    public function setExpiresAt(?\DateTime $expiresAt): self
+    {
+        $this->initialized['expiresAt'] = true;
+        $this->expiresAt = $expiresAt;
+        return $this;
+    }
+    /**
+     * The sending limit that stopped the broadcast the last time we checked. Sent to callers who can read the organization's billing; for others it is absent even while a limit applies.
+     *
+     * @return EmailBroadcastFundingHoldLimit|null
+     */
+    public function getLimit(): ?EmailBroadcastFundingHoldLimit
+    {
+        return $this->limit;
+    }
+    /**
+     * The sending limit that stopped the broadcast the last time we checked. Sent to callers who can read the organization's billing; for others it is absent even while a limit applies.
+     *
+     * @param EmailBroadcastFundingHoldLimit|null $limit
+     *
+     * @return self
+     */
+    public function setLimit(?EmailBroadcastFundingHoldLimit $limit): self
+    {
+        $this->initialized['limit'] = true;
+        $this->limit = $limit;
+        return $this;
+    }
+    /**
+     * A suggestion for raising the limit in `limit`, based on your current plan and the published plans. It is advice: a limit we set for your organization, for example, stays after a plan change. Resuming the broadcast checks the limits: it sends what fits, or returns an error that names the limit. A later read can still show the previous suggestion, or none. Sent to callers who can read the organization's billing.
+     * 
+     *
+     * @return EmailBroadcastFundingHoldResolution|null
+     */
+    public function getResolution(): ?EmailBroadcastFundingHoldResolution
+    {
+        return $this->resolution;
+    }
+    /**
+     * A suggestion for raising the limit in `limit`, based on your current plan and the published plans. It is advice: a limit we set for your organization, for example, stays after a plan change. Resuming the broadcast checks the limits: it sends what fits, or returns an error that names the limit. A later read can still show the previous suggestion, or none. Sent to callers who can read the organization's billing.
+     *
+     * @param EmailBroadcastFundingHoldResolution|null $resolution
+     *
+     * @return self
+     */
+    public function setResolution(?EmailBroadcastFundingHoldResolution $resolution): self
+    {
+        $this->initialized['resolution'] = true;
+        $this->resolution = $resolution;
         return $this;
     }
 }

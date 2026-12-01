@@ -38,13 +38,18 @@ class VoiceTrunkGateway extends \ArrayObject
      */
     protected $priority;
     /**
-     * How the calling number is spelled to this gateway, as a template whose
-     * `{number}` stands for the number without its leading `+`. It is stated
-     * in the `P-Asserted-Identity` header of the delivered call.
+     * The format of the calling number sent to this gateway. On an ordinary
+     * call, the result is the user part of `From`. A withheld caller has an
+     * anonymous `From`. Use `{number}` for the digits without the leading
+     * `+`, or omit the placeholder for a fixed value.
+     * The default is E.164 (`+{number}`).
      * 
-     * A gateway that has not asked for anything else reports `+{number}`,
-     * which is E.164. A format with no `{number}` states that same identity on
-     * every call, whoever called.
+     * With the upcoming inbound routing update, Bird sends the selected identity
+     * header (P-Asserted-Identity by default) when the value matches the
+     * carrier-delivered caller, including its configured number format, or is an
+     * E.164 number the workspace may present. Otherwise Bird omits the header.
+     * If your PBX screens callers, verify that it accepts an ordinary call
+     * with the identity header absent before switching traffic.
      * 
      *
      * @var string|null
@@ -156,13 +161,18 @@ class VoiceTrunkGateway extends \ArrayObject
         return $this;
     }
     /**
-     * How the calling number is spelled to this gateway, as a template whose
-     * `{number}` stands for the number without its leading `+`. It is stated
-     * in the `P-Asserted-Identity` header of the delivered call.
+     * The format of the calling number sent to this gateway. On an ordinary
+     * call, the result is the user part of `From`. A withheld caller has an
+     * anonymous `From`. Use `{number}` for the digits without the leading
+     * `+`, or omit the placeholder for a fixed value.
+     * The default is E.164 (`+{number}`).
      * 
-     * A gateway that has not asked for anything else reports `+{number}`,
-     * which is E.164. A format with no `{number}` states that same identity on
-     * every call, whoever called.
+     * With the upcoming inbound routing update, Bird sends the selected identity
+     * header (P-Asserted-Identity by default) when the value matches the
+     * carrier-delivered caller, including its configured number format, or is an
+     * E.164 number the workspace may present. Otherwise Bird omits the header.
+     * If your PBX screens callers, verify that it accepts an ordinary call
+     * with the identity header absent before switching traffic.
      * 
      *
      * @return string|null
@@ -172,13 +182,18 @@ class VoiceTrunkGateway extends \ArrayObject
         return $this->originationFormat;
     }
     /**
-    * How the calling number is spelled to this gateway, as a template whose
-    `{number}` stands for the number without its leading `+`. It is stated
-    in the `P-Asserted-Identity` header of the delivered call.
+    * The format of the calling number sent to this gateway. On an ordinary
+    call, the result is the user part of `From`. A withheld caller has an
+    anonymous `From`. Use `{number}` for the digits without the leading
+    `+`, or omit the placeholder for a fixed value.
+    The default is E.164 (`+{number}`).
     
-    A gateway that has not asked for anything else reports `+{number}`,
-    which is E.164. A format with no `{number}` states that same identity on
-    every call, whoever called.
+    With the upcoming inbound routing update, Bird sends the selected identity
+    header (P-Asserted-Identity by default) when the value matches the
+    carrier-delivered caller, including its configured number format, or is an
+    E.164 number the workspace may present. Otherwise Bird omits the header.
+    If your PBX screens callers, verify that it accepts an ordinary call
+    with the identity header absent before switching traffic.
     
     *
     * @param string|null $originationFormat

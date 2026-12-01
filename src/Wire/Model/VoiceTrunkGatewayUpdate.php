@@ -30,18 +30,21 @@ class VoiceTrunkGatewayUpdate
      */
     protected $priority;
     /**
-     * How this gateway wants the calling number spelled, as a template whose
-     * `{number}` stands for the number without its leading `+`. The result is
-     * stated in the `P-Asserted-Identity` header of the delivered call.
+     * The format of the calling number sent to this gateway. On an ordinary
+     * call, the result is the user part of `From`. A withheld caller has an
+     * anonymous `From`. Use `{number}` for the digits without the leading
+     * `+`, or omit the placeholder for a fixed value.
+     * Send an empty string to restore E.164 (`+{number}`).
+     * A format can contain digits, letters and
+     * the characters `-_.!~*'()&=+$,;?/%#`. Use `{number}` at most once.
+     * Other placeholders are rejected.
      * 
-     * Send an empty string to go back to E.164, which is `+{number}`. The template
-     * may add digits, letters and the characters `-_.!~*'()&=+$,;?/%#` around
-     * `{number}`, which may appear at most once, and anything else in braces is
-     * rejected so a misspelled placeholder cannot reach a call.
-     * 
-     * A format with no `{number}` at all states the same identity on every call,
-     * which is what a peer that only accepts one authorized number wants. The
-     * call then carries nothing about who really called.
+     * With the upcoming inbound routing update, Bird sends the selected identity
+     * header (P-Asserted-Identity by default) when the value matches the
+     * carrier-delivered caller, including its configured number format, or is an
+     * E.164 number the workspace may present. Otherwise Bird omits the header.
+     * If your PBX screens callers, verify that it accepts an ordinary call
+     * with the identity header absent before switching traffic.
      * 
      *
      * @var string|null
@@ -110,18 +113,21 @@ class VoiceTrunkGatewayUpdate
         return $this;
     }
     /**
-     * How this gateway wants the calling number spelled, as a template whose
-     * `{number}` stands for the number without its leading `+`. The result is
-     * stated in the `P-Asserted-Identity` header of the delivered call.
+     * The format of the calling number sent to this gateway. On an ordinary
+     * call, the result is the user part of `From`. A withheld caller has an
+     * anonymous `From`. Use `{number}` for the digits without the leading
+     * `+`, or omit the placeholder for a fixed value.
+     * Send an empty string to restore E.164 (`+{number}`).
+     * A format can contain digits, letters and
+     * the characters `-_.!~*'()&=+$,;?/%#`. Use `{number}` at most once.
+     * Other placeholders are rejected.
      * 
-     * Send an empty string to go back to E.164, which is `+{number}`. The template
-     * may add digits, letters and the characters `-_.!~*'()&=+$,;?/%#` around
-     * `{number}`, which may appear at most once, and anything else in braces is
-     * rejected so a misspelled placeholder cannot reach a call.
-     * 
-     * A format with no `{number}` at all states the same identity on every call,
-     * which is what a peer that only accepts one authorized number wants. The
-     * call then carries nothing about who really called.
+     * With the upcoming inbound routing update, Bird sends the selected identity
+     * header (P-Asserted-Identity by default) when the value matches the
+     * carrier-delivered caller, including its configured number format, or is an
+     * E.164 number the workspace may present. Otherwise Bird omits the header.
+     * If your PBX screens callers, verify that it accepts an ordinary call
+     * with the identity header absent before switching traffic.
      * 
      *
      * @return string|null
@@ -131,18 +137,21 @@ class VoiceTrunkGatewayUpdate
         return $this->originationFormat;
     }
     /**
-    * How this gateway wants the calling number spelled, as a template whose
-    `{number}` stands for the number without its leading `+`. The result is
-    stated in the `P-Asserted-Identity` header of the delivered call.
+    * The format of the calling number sent to this gateway. On an ordinary
+    call, the result is the user part of `From`. A withheld caller has an
+    anonymous `From`. Use `{number}` for the digits without the leading
+    `+`, or omit the placeholder for a fixed value.
+    Send an empty string to restore E.164 (`+{number}`).
+    A format can contain digits, letters and
+    the characters `-_.!~*'()&=+$,;?/%#`. Use `{number}` at most once.
+    Other placeholders are rejected.
     
-    Send an empty string to go back to E.164, which is `+{number}`. The template
-    may add digits, letters and the characters `-_.!~*'()&=+$,;?/%#` around
-    `{number}`, which may appear at most once, and anything else in braces is
-    rejected so a misspelled placeholder cannot reach a call.
-    
-    A format with no `{number}` at all states the same identity on every call,
-    which is what a peer that only accepts one authorized number wants. The
-    call then carries nothing about who really called.
+    With the upcoming inbound routing update, Bird sends the selected identity
+    header (P-Asserted-Identity by default) when the value matches the
+    carrier-delivered caller, including its configured number format, or is an
+    E.164 number the workspace may present. Otherwise Bird omits the header.
+    If your PBX screens callers, verify that it accepts an ordinary call
+    with the identity header absent before switching traffic.
     
     *
     * @param string|null $originationFormat

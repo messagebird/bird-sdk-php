@@ -55,6 +55,24 @@ class EmailBroadcastFundingHoldNormalizer implements DenormalizerInterface, Norm
         elseif (\array_key_exists('paused_at', $data) && $data['paused_at'] === null) {
             $object->setPausedAt(null);
         }
+        if (\array_key_exists('expires_at', $data) && $data['expires_at'] !== null) {
+            $object->setExpiresAt(new \DateTime($data['expires_at']));
+        }
+        elseif (\array_key_exists('expires_at', $data) && $data['expires_at'] === null) {
+            $object->setExpiresAt(null);
+        }
+        if (\array_key_exists('limit', $data) && $data['limit'] !== null) {
+            $object->setLimit($this->denormalizer->denormalize($data['limit'], \MessageBird\Wire\Model\EmailBroadcastFundingHoldLimit::class, 'json', $context));
+        }
+        elseif (\array_key_exists('limit', $data) && $data['limit'] === null) {
+            $object->setLimit(null);
+        }
+        if (\array_key_exists('resolution', $data) && $data['resolution'] !== null) {
+            $object->setResolution($this->denormalizer->denormalize($data['resolution'], \MessageBird\Wire\Model\EmailBroadcastFundingHoldResolution::class, 'json', $context));
+        }
+        elseif (\array_key_exists('resolution', $data) && $data['resolution'] === null) {
+            $object->setResolution(null);
+        }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
@@ -69,6 +87,9 @@ class EmailBroadcastFundingHoldNormalizer implements DenormalizerInterface, Norm
         }
         if ($data->isInitialized('pausedAt') && null !== $data->getPausedAt()) {
             $dataArray['paused_at'] = $data->getPausedAt()->format('Y-m-d\TH:i:sP');
+        }
+        if ($data->isInitialized('expiresAt') && null !== $data->getExpiresAt()) {
+            $dataArray['expires_at'] = $data->getExpiresAt()->format('Y-m-d\TH:i:sP');
         }
         return $dataArray;
     }

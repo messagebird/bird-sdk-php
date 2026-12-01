@@ -49,6 +49,12 @@ class ComplianceRequirementFieldOptionNormalizer implements DenormalizerInterfac
         elseif (\array_key_exists('label', $data) && $data['label'] === null) {
             $object->setLabel(null);
         }
+        if (\array_key_exists('offered_when', $data) && $data['offered_when'] !== null) {
+            $object->setOfferedWhen($this->denormalizer->denormalize($data['offered_when'], \MessageBird\Wire\Model\ComplianceRequirementFieldOptionOfferedWhen::class, 'json', $context));
+        }
+        elseif (\array_key_exists('offered_when', $data) && $data['offered_when'] === null) {
+            $object->setOfferedWhen(null);
+        }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null

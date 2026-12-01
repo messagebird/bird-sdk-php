@@ -462,6 +462,10 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
         \MessageBird\Wire\Model\EmailBroadcastTemplate::class => \MessageBird\Wire\Normalizer\EmailBroadcastTemplateNormalizer::class,
 
+        \MessageBird\Wire\Model\EmailBroadcastFundingHoldLimit::class => \MessageBird\Wire\Normalizer\EmailBroadcastFundingHoldLimitNormalizer::class,
+
+        \MessageBird\Wire\Model\EmailBroadcastFundingHoldResolution::class => \MessageBird\Wire\Normalizer\EmailBroadcastFundingHoldResolutionNormalizer::class,
+
         \MessageBird\Wire\Model\EmailBroadcastFundingHold::class => \MessageBird\Wire\Normalizer\EmailBroadcastFundingHoldNormalizer::class,
 
         \MessageBird\Wire\Model\EmailBroadcastParameterProblem::class => \MessageBird\Wire\Normalizer\EmailBroadcastParameterProblemNormalizer::class,
@@ -674,7 +678,11 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
         \MessageBird\Wire\Model\SMSKeywordRuleUpdate::class => \MessageBird\Wire\Normalizer\SMSKeywordRuleUpdateNormalizer::class,
 
+        \MessageBird\Wire\Model\ComplianceRequirementFieldOptionCondition::class => \MessageBird\Wire\Normalizer\ComplianceRequirementFieldOptionConditionNormalizer::class,
+
         \MessageBird\Wire\Model\ComplianceRequirementFieldOption::class => \MessageBird\Wire\Normalizer\ComplianceRequirementFieldOptionNormalizer::class,
+
+        \MessageBird\Wire\Model\ComplianceRequirementFieldOptionOfferedWhen::class => \MessageBird\Wire\Normalizer\ComplianceRequirementFieldOptionOfferedWhenNormalizer::class,
 
         \MessageBird\Wire\Model\ComplianceFieldValidation::class => \MessageBird\Wire\Normalizer\ComplianceFieldValidationNormalizer::class,
 
@@ -2828,6 +2836,8 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \MessageBird\Wire\Model\EmailMessageContent::class => false,
             \MessageBird\Wire\Model\EmailBroadcastAutomaticSeeding::class => false,
             \MessageBird\Wire\Model\EmailBroadcastTemplate::class => false,
+            \MessageBird\Wire\Model\EmailBroadcastFundingHoldLimit::class => false,
+            \MessageBird\Wire\Model\EmailBroadcastFundingHoldResolution::class => false,
             \MessageBird\Wire\Model\EmailBroadcastFundingHold::class => false,
             \MessageBird\Wire\Model\EmailBroadcastParameterProblem::class => false,
             \MessageBird\Wire\Model\EmailBroadcastFailureParameters::class => false,
@@ -2934,7 +2944,9 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \MessageBird\Wire\Model\SMSKeywordRuleList::class => false,
             \MessageBird\Wire\Model\SMSKeywordRuleCreate::class => false,
             \MessageBird\Wire\Model\SMSKeywordRuleUpdate::class => false,
+            \MessageBird\Wire\Model\ComplianceRequirementFieldOptionCondition::class => false,
             \MessageBird\Wire\Model\ComplianceRequirementFieldOption::class => false,
+            \MessageBird\Wire\Model\ComplianceRequirementFieldOptionOfferedWhen::class => false,
             \MessageBird\Wire\Model\ComplianceFieldValidation::class => false,
             \MessageBird\Wire\Model\ComplianceRequirementField::class => false,
             \MessageBird\Wire\Model\ComplianceRequirementFieldValidation::class => false,
