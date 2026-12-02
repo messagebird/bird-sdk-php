@@ -95,9 +95,9 @@ class EmailBroadcast
     /**
      * Why sending stopped for funds or a sending limit, and what happens next. Present only while `status` is `waiting_for_funds` or `paused`.
      * 
-     * For a funds hold, add funds during the wait to let sending continue automatically. After the broadcast pauses, check the balance and add funds if it is still short, then resume it explicitly. For `send_limit_reached`, adding funds does not help: sending continues when the limit allows more email, and after a pause you resume it once it does. Resume is refused while the next batch still cannot be paid for or would go over a sending limit. A failed broadcast cannot resume.
+     * For a funds hold, add funds during the wait to let sending continue automatically. After the broadcast pauses, check the balance and add funds if it is still short, then resume it explicitly. For `send_limit_reached`, adding funds does not help: sending continues when the limit allows more email, and after a pause you resume it once it does. Resume sends what the limits allow and is refused while not even part of the next batch can be paid for or fits within the sending limits. A failed broadcast cannot resume.
      * 
-     * Each interruption can wait up to 20 minutes for funds. An interruption for a sending limit (`send_limit_reached`) waits until 10 minutes after the next midnight UTC, when the daily limit resets. Checks, refused batches and partial top-ups during the same interruption do not extend its deadline. Automatic continuation or an explicit resume clears the hold; if sending later stops again, a new wait begins.
+     * Each interruption can wait up to 20 minutes for funds. An interruption for the daily limit waits until 10 minutes after the next midnight UTC, when the daily limit resets. Other sending limits pause the broadcast within a few minutes, after sending what still fits, unless they reset before that deadline. Checks, refused batches and top-ups that still let nothing send do not extend its deadline. A top-up that lets part of the next batch send ends the interruption, so a later refusal starts a new 20-minute wait. Automatic continuation or an explicit resume clears the hold; if sending later stops again, a new wait begins.
      * 
      *
      * @var EmailBroadcastFundingHold|null
@@ -573,9 +573,9 @@ class EmailBroadcast
     /**
      * Why sending stopped for funds or a sending limit, and what happens next. Present only while `status` is `waiting_for_funds` or `paused`.
      * 
-     * For a funds hold, add funds during the wait to let sending continue automatically. After the broadcast pauses, check the balance and add funds if it is still short, then resume it explicitly. For `send_limit_reached`, adding funds does not help: sending continues when the limit allows more email, and after a pause you resume it once it does. Resume is refused while the next batch still cannot be paid for or would go over a sending limit. A failed broadcast cannot resume.
+     * For a funds hold, add funds during the wait to let sending continue automatically. After the broadcast pauses, check the balance and add funds if it is still short, then resume it explicitly. For `send_limit_reached`, adding funds does not help: sending continues when the limit allows more email, and after a pause you resume it once it does. Resume sends what the limits allow and is refused while not even part of the next batch can be paid for or fits within the sending limits. A failed broadcast cannot resume.
      * 
-     * Each interruption can wait up to 20 minutes for funds. An interruption for a sending limit (`send_limit_reached`) waits until 10 minutes after the next midnight UTC, when the daily limit resets. Checks, refused batches and partial top-ups during the same interruption do not extend its deadline. Automatic continuation or an explicit resume clears the hold; if sending later stops again, a new wait begins.
+     * Each interruption can wait up to 20 minutes for funds. An interruption for the daily limit waits until 10 minutes after the next midnight UTC, when the daily limit resets. Other sending limits pause the broadcast within a few minutes, after sending what still fits, unless they reset before that deadline. Checks, refused batches and top-ups that still let nothing send do not extend its deadline. A top-up that lets part of the next batch send ends the interruption, so a later refusal starts a new 20-minute wait. Automatic continuation or an explicit resume clears the hold; if sending later stops again, a new wait begins.
      * 
      *
      * @return EmailBroadcastFundingHold|null
@@ -587,9 +587,9 @@ class EmailBroadcast
     /**
     * Why sending stopped for funds or a sending limit, and what happens next. Present only while `status` is `waiting_for_funds` or `paused`.
     
-    For a funds hold, add funds during the wait to let sending continue automatically. After the broadcast pauses, check the balance and add funds if it is still short, then resume it explicitly. For `send_limit_reached`, adding funds does not help: sending continues when the limit allows more email, and after a pause you resume it once it does. Resume is refused while the next batch still cannot be paid for or would go over a sending limit. A failed broadcast cannot resume.
+    For a funds hold, add funds during the wait to let sending continue automatically. After the broadcast pauses, check the balance and add funds if it is still short, then resume it explicitly. For `send_limit_reached`, adding funds does not help: sending continues when the limit allows more email, and after a pause you resume it once it does. Resume sends what the limits allow and is refused while not even part of the next batch can be paid for or fits within the sending limits. A failed broadcast cannot resume.
     
-    Each interruption can wait up to 20 minutes for funds. An interruption for a sending limit (`send_limit_reached`) waits until 10 minutes after the next midnight UTC, when the daily limit resets. Checks, refused batches and partial top-ups during the same interruption do not extend its deadline. Automatic continuation or an explicit resume clears the hold; if sending later stops again, a new wait begins.
+    Each interruption can wait up to 20 minutes for funds. An interruption for the daily limit waits until 10 minutes after the next midnight UTC, when the daily limit resets. Other sending limits pause the broadcast within a few minutes, after sending what still fits, unless they reset before that deadline. Checks, refused batches and top-ups that still let nothing send do not extend its deadline. A top-up that lets part of the next batch send ends the interruption, so a later refusal starts a new 20-minute wait. Automatic continuation or an explicit resume clears the hold; if sending later stops again, a new wait begins.
     
     *
     * @param EmailBroadcastFundingHold|null $fundingHold
