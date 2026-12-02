@@ -2,6 +2,10 @@
 
 All notable changes to `messagebird/sdk` are documented here. Versions are assigned by the surface changeset tooling; do not hand-edit this file.
 
+## 0.134.1
+
+- Describe that a WhatsApp message Bird sent from a stored file serves that file alongside received media: the file expires 30 days after it was uploaded, so the download returns `410` while the message still exists and `404` once the message is gone; a message sent by `url` carries no stored file.
+
 ## 0.134.0
 
 - Add `offered_when` to the options of a compliance requirement, naming the other requirement and the answers to it that an option is offered for. It is set on the `business_registration_type` options of a business verification form that asks for the registration country.

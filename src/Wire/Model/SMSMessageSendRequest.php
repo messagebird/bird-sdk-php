@@ -42,7 +42,7 @@ class SMSMessageSendRequest
      */
     protected $text;
     /**
-     * Send an 8-bit binary payload instead of `text` or `template`. Requires `category` `transactional` and refuses `options.smart_encoding`. It is sent and charged as one segment.
+     * Send an 8-bit binary payload instead of `text` or `template`. Requires explicit `category` `transactional` on the request (does not inherit a messaging profile's default category), ignores a profile's `smart_encoding`, and refuses `options.smart_encoding: true` (`false` or omitted is accepted). Sent and charged as one segment (`encoding: BINARY`, with `characters` counting decoded octets including `udh`).
      * 
      *
      * @var SMSMessageSendRequestBinary|null
@@ -109,7 +109,7 @@ class SMSMessageSendRequest
      */
     protected $subject;
     /**
-     * The messaging profile that supplies this message's sender and defaults. Without `from`, Bird sends from the profile's sender for the destination country, or its default sender. An omitted `category` on a free-text send, `smart_encoding`, `cost_center`, `validity_period`, `options.callback_url` and `options.ignore_suppression` take the profile's settings, and values set on the message take precedence. A built-in template sends from Bird's system sender and ignores the profile's senders. A profile that does not exist in this workspace returns `422` `SMSMessagingProfileNotFound`, and a `from` bound to a different profile returns `422` `SMSMessagingProfileSenderBound`.
+     * The messaging profile that supplies this message's sender and defaults. Without `from`, Bird sends from the profile's sender for the destination country, or its default sender. An omitted `category` on a free-text send, `smart_encoding`, `cost_center`, `validity_period`, `options.callback_url` and `options.ignore_suppression` take the profile's settings, and values set on the message take precedence. Passing `messaging_profile_id` is also required for reply matching (`in_reply_to_message`): when the profile has `inbound.outbound_matching.enabled` set to `true` at acceptance and the message goes out from one of the profile's reply numbers, replies attributed to this profile within the window captured at acceptance can pair with this send unless a later recorded send supersedes it. An otherwise accepted send from that same number without `messaging_profile_id` is not recorded for pairing and cannot itself be matched (a reply can still match an earlier recorded send within its window); API keys limited to specific profiles require `messaging_profile_id` and return `403` `SMSMessagingProfileRequired` without it. A built-in template sends from Bird's system sender and ignores the profile's senders. A profile that does not exist in this workspace returns `422` `SMSMessagingProfileNotFound`, and a `from` bound to a different profile returns `422` `SMSMessagingProfileSenderBound`.
      *
      * @var string|null
      */
@@ -254,7 +254,7 @@ class SMSMessageSendRequest
         return $this;
     }
     /**
-     * Send an 8-bit binary payload instead of `text` or `template`. Requires `category` `transactional` and refuses `options.smart_encoding`. It is sent and charged as one segment.
+     * Send an 8-bit binary payload instead of `text` or `template`. Requires explicit `category` `transactional` on the request (does not inherit a messaging profile's default category), ignores a profile's `smart_encoding`, and refuses `options.smart_encoding: true` (`false` or omitted is accepted). Sent and charged as one segment (`encoding: BINARY`, with `characters` counting decoded octets including `udh`).
      * 
      *
      * @return SMSMessageSendRequestBinary|null
@@ -264,7 +264,7 @@ class SMSMessageSendRequest
         return $this->binary;
     }
     /**
-     * Send an 8-bit binary payload instead of `text` or `template`. Requires `category` `transactional` and refuses `options.smart_encoding`. It is sent and charged as one segment.
+     * Send an 8-bit binary payload instead of `text` or `template`. Requires explicit `category` `transactional` on the request (does not inherit a messaging profile's default category), ignores a profile's `smart_encoding`, and refuses `options.smart_encoding: true` (`false` or omitted is accepted). Sent and charged as one segment (`encoding: BINARY`, with `characters` counting decoded octets including `udh`).
      *
      * @param SMSMessageSendRequestBinary|SMSBinary|array|null $binary
      *
@@ -481,7 +481,7 @@ class SMSMessageSendRequest
         return $this;
     }
     /**
-     * The messaging profile that supplies this message's sender and defaults. Without `from`, Bird sends from the profile's sender for the destination country, or its default sender. An omitted `category` on a free-text send, `smart_encoding`, `cost_center`, `validity_period`, `options.callback_url` and `options.ignore_suppression` take the profile's settings, and values set on the message take precedence. A built-in template sends from Bird's system sender and ignores the profile's senders. A profile that does not exist in this workspace returns `422` `SMSMessagingProfileNotFound`, and a `from` bound to a different profile returns `422` `SMSMessagingProfileSenderBound`.
+     * The messaging profile that supplies this message's sender and defaults. Without `from`, Bird sends from the profile's sender for the destination country, or its default sender. An omitted `category` on a free-text send, `smart_encoding`, `cost_center`, `validity_period`, `options.callback_url` and `options.ignore_suppression` take the profile's settings, and values set on the message take precedence. Passing `messaging_profile_id` is also required for reply matching (`in_reply_to_message`): when the profile has `inbound.outbound_matching.enabled` set to `true` at acceptance and the message goes out from one of the profile's reply numbers, replies attributed to this profile within the window captured at acceptance can pair with this send unless a later recorded send supersedes it. An otherwise accepted send from that same number without `messaging_profile_id` is not recorded for pairing and cannot itself be matched (a reply can still match an earlier recorded send within its window); API keys limited to specific profiles require `messaging_profile_id` and return `403` `SMSMessagingProfileRequired` without it. A built-in template sends from Bird's system sender and ignores the profile's senders. A profile that does not exist in this workspace returns `422` `SMSMessagingProfileNotFound`, and a `from` bound to a different profile returns `422` `SMSMessagingProfileSenderBound`.
      *
      * @return string|null
      */
@@ -490,7 +490,7 @@ class SMSMessageSendRequest
         return $this->messagingProfileId;
     }
     /**
-     * The messaging profile that supplies this message's sender and defaults. Without `from`, Bird sends from the profile's sender for the destination country, or its default sender. An omitted `category` on a free-text send, `smart_encoding`, `cost_center`, `validity_period`, `options.callback_url` and `options.ignore_suppression` take the profile's settings, and values set on the message take precedence. A built-in template sends from Bird's system sender and ignores the profile's senders. A profile that does not exist in this workspace returns `422` `SMSMessagingProfileNotFound`, and a `from` bound to a different profile returns `422` `SMSMessagingProfileSenderBound`.
+     * The messaging profile that supplies this message's sender and defaults. Without `from`, Bird sends from the profile's sender for the destination country, or its default sender. An omitted `category` on a free-text send, `smart_encoding`, `cost_center`, `validity_period`, `options.callback_url` and `options.ignore_suppression` take the profile's settings, and values set on the message take precedence. Passing `messaging_profile_id` is also required for reply matching (`in_reply_to_message`): when the profile has `inbound.outbound_matching.enabled` set to `true` at acceptance and the message goes out from one of the profile's reply numbers, replies attributed to this profile within the window captured at acceptance can pair with this send unless a later recorded send supersedes it. An otherwise accepted send from that same number without `messaging_profile_id` is not recorded for pairing and cannot itself be matched (a reply can still match an earlier recorded send within its window); API keys limited to specific profiles require `messaging_profile_id` and return `403` `SMSMessagingProfileRequired` without it. A built-in template sends from Bird's system sender and ignores the profile's senders. A profile that does not exist in this workspace returns `422` `SMSMessagingProfileNotFound`, and a `from` bound to a different profile returns `422` `SMSMessagingProfileSenderBound`.
      *
      * @param string|null $messagingProfileId
      *

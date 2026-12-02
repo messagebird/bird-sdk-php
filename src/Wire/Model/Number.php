@@ -43,11 +43,13 @@ class Number
      */
     protected $number;
     /**
+     * Country the number belongs to, as an ISO 3166-1 alpha-2 code. A `uifn` number belongs to no country and carries `XX`.
+     *
      * @var string|null
      */
     protected $countryCode;
     /**
-     * Physical type of this phone number.
+     * Physical type of this phone number. A `uifn` number receives voice calls only.
      *
      * @var string|null
      */
@@ -218,6 +220,8 @@ class Number
         return $this;
     }
     /**
+     * Country the number belongs to, as an ISO 3166-1 alpha-2 code. A `uifn` number belongs to no country and carries `XX`.
+     *
      * @return string|null
      */
     public function getCountryCode(): ?string
@@ -225,6 +229,8 @@ class Number
         return $this->countryCode;
     }
     /**
+     * Country the number belongs to, as an ISO 3166-1 alpha-2 code. A `uifn` number belongs to no country and carries `XX`.
+     *
      * @param string|null $countryCode
      *
      * @return self
@@ -236,7 +242,7 @@ class Number
         return $this;
     }
     /**
-     * Physical type of this phone number.
+     * Physical type of this phone number. A `uifn` number receives voice calls only.
      *
      * @return string|null
      */
@@ -245,7 +251,7 @@ class Number
         return $this->numberType;
     }
     /**
-     * Physical type of this phone number.
+     * Physical type of this phone number. A `uifn` number receives voice calls only.
      *
      * @param string|null $numberType
      *

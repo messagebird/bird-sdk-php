@@ -178,7 +178,7 @@ class SMSMessage
      */
     protected $countryCode;
     /**
-     * On a received message, the outbound message it was paired with through its messaging profile's outbound matching. Absent on outbound messages and on received messages that were not paired.
+     * On a received message, the latest eligible outbound message it was paired with through the reply's messaging profile's outbound matching (off by default). Eligible when the reply is attributed to a profile with `inbound.outbound_matching.enabled` set to `true` (a reply whose opening word matches another profile's `inbound.keyword` routes to that other profile ahead of the receiving number's binding), the outbound message was sent with `messaging_profile_id` naming that same profile from one of its reply numbers while matching was already on, the send was already recorded when the reply was processed, and the reply arrives within the matching window captured at acceptance and counted from `sent_at`. Absent on outbound messages and on unpaired received messages.
      * 
      *
      * @var SMSMessageInReplyToMessage|null
@@ -807,7 +807,7 @@ class SMSMessage
         return $this;
     }
     /**
-     * On a received message, the outbound message it was paired with through its messaging profile's outbound matching. Absent on outbound messages and on received messages that were not paired.
+     * On a received message, the latest eligible outbound message it was paired with through the reply's messaging profile's outbound matching (off by default). Eligible when the reply is attributed to a profile with `inbound.outbound_matching.enabled` set to `true` (a reply whose opening word matches another profile's `inbound.keyword` routes to that other profile ahead of the receiving number's binding), the outbound message was sent with `messaging_profile_id` naming that same profile from one of its reply numbers while matching was already on, the send was already recorded when the reply was processed, and the reply arrives within the matching window captured at acceptance and counted from `sent_at`. Absent on outbound messages and on unpaired received messages.
      * 
      *
      * @return SMSMessageInReplyToMessage|null
@@ -817,7 +817,7 @@ class SMSMessage
         return $this->inReplyToMessage;
     }
     /**
-     * On a received message, the outbound message it was paired with through its messaging profile's outbound matching. Absent on outbound messages and on received messages that were not paired.
+     * On a received message, the latest eligible outbound message it was paired with through the reply's messaging profile's outbound matching (off by default). Eligible when the reply is attributed to a profile with `inbound.outbound_matching.enabled` set to `true` (a reply whose opening word matches another profile's `inbound.keyword` routes to that other profile ahead of the receiving number's binding), the outbound message was sent with `messaging_profile_id` naming that same profile from one of its reply numbers while matching was already on, the send was already recorded when the reply was processed, and the reply arrives within the matching window captured at acceptance and counted from `sent_at`. Absent on outbound messages and on unpaired received messages.
      *
      * @param SMSMessageInReplyToMessage|SMSInReplyToMessage|array|null $inReplyToMessage
      *

@@ -16,14 +16,16 @@ use Psr\Http\Message\ResponseInterface;
 final class WhatsappMessages extends Resource
 {
     /**
-     * Download the media on a received WhatsApp message — an image, video,
-     * audio clip, sticker or document. $mediaId is the `id` on the message's
-     * content object, which $bird->whatsapp->get() returns.
+     * Download the media on a WhatsApp message — an image, video, audio clip,
+     * sticker or document on a received message, or on one Bird sent from a
+     * stored file. $mediaId is the `id` on the message's content object, which
+     * $bird->whatsapp->get() returns.
      *
      * Media expires with its message, 30 days after it arrives, and this
-     * throws a 404 ApiException from then on. A 410 ApiException means only the
-     * file expired: the message still lists the media's mime_type and caption.
-     * Messages sent through Bird carry no stored media.
+     * throws a 404 ApiException from then on. A file Bird sent expires 30 days
+     * after it was uploaded, which can be earlier. A 410 ApiException means
+     * only the file expired: the message still lists the media's mime_type and
+     * caption. A message sent by url carries no stored file.
      */
     public function media(string $messageId, string $mediaId, ?RequestOptions $options = null): WhatsAppMedia
     {
