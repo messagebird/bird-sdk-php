@@ -125,6 +125,29 @@ $media = $bird->whatsapp->messages->media('wam_01kya19eknftrs2s6p82asmvnh', 'waf
 file_put_contents('photo.jpg', $media->data);
 echo $media->contentType, ' ', $media->contentLength;
 
+$contents = file_get_contents('invoice-4821.pdf');
+if ($contents === false) {
+    exit("Cannot read invoice-4821.pdf\n");
+}
+$file = $bird->whatsapp->files->create(
+    from: '+13124495648',
+    contents: $contents,
+    filename: 'invoice-4821.pdf',
+);
+// Send it from the same number as the document's file_id.
+echo $file->getId(), ' ', $file->getMimeType(), ' ', $file->getExpiresAt()?->format(DATE_ATOM), "\n";
+
+$file = $bird->whatsapp->files->get('waf_01kyb2m4xq7whs0d8n3prv6tez');
+// Only a message from getFrom() can send it, until getExpiresAt().
+echo $file->getName(), ' ', $file->getMimeType(), ' ', $file->getFrom(), ' ', $file->getExpiresAt()?->format(DATE_ATOM), "\n";
+
+$content = $bird->whatsapp->files->download('waf_01kyb2m4xq7whs0d8n3prv6tez');
+// Save it under a name you choose: the stored name may match a file you already have.
+if (file_put_contents('invoice-4821-copy.pdf', $content->data) !== \strlen($content->data)) {
+    throw new \RuntimeException('Cannot save the file');
+}
+echo $content->contentType, ' ', \strlen($content->data), "\n";
+
 $ack = $bird->whatsapp->markRead(
     'wam_01krdgeqcxet5s7t44vh8rt9mg',
     (new WhatsAppReadReceiptRequest())->setTypingIndicator(true),

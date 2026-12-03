@@ -70,3 +70,12 @@ $allocated = $bird->numbers->update(
     (new \MessageBird\Wire\Model\NumberUpdate())->setName('Support line')->setReference('STORE-042'),
 );
 echo $allocated->getName(), ' ', $allocated->getReference(), "\n";
+
+$answer = $bird->numbers->cancelBulk(
+    (new \MessageBird\Wire\Model\NumberBulkCancel())->setNumberIds([
+        'nda_01krdgeqcxet5s7t44vh8rt9mg', 'nda_01krdgeqcxet5s7t44vh8rt9mh',
+    ]),
+);
+foreach ($answer->getData() ?? [] as $item) {
+    echo $item->getNumberId(), ' ', $item->getOutcome();
+}

@@ -16,11 +16,17 @@ class WhatsAppAudioSend
         return array_key_exists($property, $this->initialized);
     }
     /**
-     * Public HTTPS URL fetched at send time. AAC, AMR, MP3, M4A, or OGG (OPUS, mono), up to 16 MB.
+     * Public HTTPS URL fetched at send time. AAC, AMR, MP3, M4A, or OGG (OPUS, mono), up to 16 MB. Give this or `file_id`, not both.
      *
      * @var string|null
      */
     protected $url;
+    /**
+     * A file you uploaded with `POST /v1/whatsapp/files`, an audio file of at most 16 MB, sent from the number it was uploaded with: this message's `from` must match the file's. Supply this in place of a URL.
+     *
+     * @var string|null
+     */
+    protected $fileId;
     /**
      * Send as a voice note; requires an `.ogg` file with the OPUS codec.
      *
@@ -28,7 +34,7 @@ class WhatsAppAudioSend
      */
     protected $voice = false;
     /**
-     * Public HTTPS URL fetched at send time. AAC, AMR, MP3, M4A, or OGG (OPUS, mono), up to 16 MB.
+     * Public HTTPS URL fetched at send time. AAC, AMR, MP3, M4A, or OGG (OPUS, mono), up to 16 MB. Give this or `file_id`, not both.
      *
      * @return string|null
      */
@@ -37,7 +43,7 @@ class WhatsAppAudioSend
         return $this->url;
     }
     /**
-     * Public HTTPS URL fetched at send time. AAC, AMR, MP3, M4A, or OGG (OPUS, mono), up to 16 MB.
+     * Public HTTPS URL fetched at send time. AAC, AMR, MP3, M4A, or OGG (OPUS, mono), up to 16 MB. Give this or `file_id`, not both.
      *
      * @param string|null $url
      *
@@ -47,6 +53,28 @@ class WhatsAppAudioSend
     {
         $this->initialized['url'] = true;
         $this->url = $url;
+        return $this;
+    }
+    /**
+     * A file you uploaded with `POST /v1/whatsapp/files`, an audio file of at most 16 MB, sent from the number it was uploaded with: this message's `from` must match the file's. Supply this in place of a URL.
+     *
+     * @return string|null
+     */
+    public function getFileId(): ?string
+    {
+        return $this->fileId;
+    }
+    /**
+     * A file you uploaded with `POST /v1/whatsapp/files`, an audio file of at most 16 MB, sent from the number it was uploaded with: this message's `from` must match the file's. Supply this in place of a URL.
+     *
+     * @param string|null $fileId
+     *
+     * @return self
+     */
+    public function setFileId(?string $fileId): self
+    {
+        $this->initialized['fileId'] = true;
+        $this->fileId = $fileId;
         return $this;
     }
     /**

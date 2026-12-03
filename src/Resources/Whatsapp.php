@@ -25,7 +25,8 @@ use MessageBird\Wire\Model\WhatsAppMessageTemplateComponent;
  * The WhatsApp channel. get, list, and listEvents are generated on WhatsappBase;
  * this parent hand-writes the flagship `send`, sugaring the template handle into
  * the nested template object, and adds the nested `$bird->whatsapp->messages`,
- * `$bird->whatsapp->templates` and `$bird->whatsapp->reaction`.
+ * `$bird->whatsapp->templates`, `$bird->whatsapp->files` and
+ * `$bird->whatsapp->reaction`.
  */
 final class Whatsapp extends WhatsappBase
 {
@@ -50,6 +51,8 @@ final class Whatsapp extends WhatsappBase
 
     public readonly WhatsappConversations $conversations;
 
+    public readonly WhatsappFiles $files;
+
     public function __construct(Bird $client)
     {
         parent::__construct($client);
@@ -64,6 +67,7 @@ final class Whatsapp extends WhatsappBase
         $this->suppressions = new WhatsappSuppressions($client);
         $this->agents = new WhatsappAgents($client);
         $this->conversations = new WhatsappConversations($client);
+        $this->files = new WhatsappFiles($client);
     }
 
     /**
@@ -73,7 +77,9 @@ final class Whatsapp extends WhatsappBase
      * arm — $interactive being the arm that gives the recipient something to
      * tap, $contactCards up to five contact cards, where a card's name needs
      * formattedName plus at least one other part and a phone number in E.164
-     * earns the card a button that opens a chat. Free-form content is
+     * earns the card a button that opens a chat. A media arm, like a template's
+     * media header, takes a `url` or the `file_id` of a file uploaded with
+     * $bird->whatsapp->files->create() from the same $from. Free-form content is
      * deliverable only inside an open 24-hour customer service window, and
      * every send but a Bird-managed template needs $from. Pass
      * $inReplyToMessageId to quote an earlier message from the same

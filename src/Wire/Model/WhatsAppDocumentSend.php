@@ -16,11 +16,17 @@ class WhatsAppDocumentSend
         return array_key_exists($property, $this->initialized);
     }
     /**
-     * Public HTTPS URL fetched at send time, up to 100 MB. PDF, Word, Excel, PowerPoint, and plain text render reliably.
+     * Public HTTPS URL fetched at send time, up to 100 MB. PDF, Word, Excel, PowerPoint, and plain text render reliably. Give this or `file_id`, not both.
      *
      * @var string|null
      */
     protected $url;
+    /**
+     * A file you uploaded with `POST /v1/whatsapp/files`, a document of at most 100 MB, sent from the number it was uploaded with: this message's `from` must match the file's. Supply this in place of a URL.
+     *
+     * @var string|null
+     */
+    protected $fileId;
     /**
      * Text shown beneath the document.
      *
@@ -34,7 +40,7 @@ class WhatsAppDocumentSend
      */
     protected $filename;
     /**
-     * Public HTTPS URL fetched at send time, up to 100 MB. PDF, Word, Excel, PowerPoint, and plain text render reliably.
+     * Public HTTPS URL fetched at send time, up to 100 MB. PDF, Word, Excel, PowerPoint, and plain text render reliably. Give this or `file_id`, not both.
      *
      * @return string|null
      */
@@ -43,7 +49,7 @@ class WhatsAppDocumentSend
         return $this->url;
     }
     /**
-     * Public HTTPS URL fetched at send time, up to 100 MB. PDF, Word, Excel, PowerPoint, and plain text render reliably.
+     * Public HTTPS URL fetched at send time, up to 100 MB. PDF, Word, Excel, PowerPoint, and plain text render reliably. Give this or `file_id`, not both.
      *
      * @param string|null $url
      *
@@ -53,6 +59,28 @@ class WhatsAppDocumentSend
     {
         $this->initialized['url'] = true;
         $this->url = $url;
+        return $this;
+    }
+    /**
+     * A file you uploaded with `POST /v1/whatsapp/files`, a document of at most 100 MB, sent from the number it was uploaded with: this message's `from` must match the file's. Supply this in place of a URL.
+     *
+     * @return string|null
+     */
+    public function getFileId(): ?string
+    {
+        return $this->fileId;
+    }
+    /**
+     * A file you uploaded with `POST /v1/whatsapp/files`, a document of at most 100 MB, sent from the number it was uploaded with: this message's `from` must match the file's. Supply this in place of a URL.
+     *
+     * @param string|null $fileId
+     *
+     * @return self
+     */
+    public function setFileId(?string $fileId): self
+    {
+        $this->initialized['fileId'] = true;
+        $this->fileId = $fileId;
         return $this;
     }
     /**

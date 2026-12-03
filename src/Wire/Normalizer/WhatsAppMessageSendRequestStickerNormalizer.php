@@ -43,15 +43,23 @@ class WhatsAppMessageSendRequestStickerNormalizer implements DenormalizerInterfa
         elseif (\array_key_exists('url', $data) && $data['url'] === null) {
             $object->setUrl(null);
         }
+        if (\array_key_exists('file_id', $data) && $data['file_id'] !== null) {
+            $object->setFileId($data['file_id']);
+        }
+        elseif (\array_key_exists('file_id', $data) && $data['file_id'] === null) {
+            $object->setFileId(null);
+        }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (!$data->isInitialized('url')) {
-            throw new \MessageBird\Exception\RequestValidationException('required field WhatsAppMessageSendRequestSticker.url missing');
+        if ($data->isInitialized('url') && null !== $data->getUrl()) {
+            $dataArray['url'] = $data->getUrl();
         }
-        $dataArray['url'] = $data->getUrl();
+        if ($data->isInitialized('fileId') && null !== $data->getFileId()) {
+            $dataArray['file_id'] = $data->getFileId();
+        }
         return $dataArray;
     }
     public function getSupportedTypes(?string $format = null): array

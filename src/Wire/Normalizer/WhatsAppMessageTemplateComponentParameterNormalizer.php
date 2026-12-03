@@ -55,6 +55,12 @@ class WhatsAppMessageTemplateComponentParameterNormalizer implements Denormalize
         elseif (\array_key_exists('url', $data) && $data['url'] === null) {
             $object->setUrl(null);
         }
+        if (\array_key_exists('file_id', $data) && $data['file_id'] !== null) {
+            $object->setFileId($data['file_id']);
+        }
+        elseif (\array_key_exists('file_id', $data) && $data['file_id'] === null) {
+            $object->setFileId(null);
+        }
         if (\array_key_exists('filename', $data) && $data['filename'] !== null) {
             $object->setFilename($data['filename']);
         }
@@ -87,6 +93,9 @@ class WhatsAppMessageTemplateComponentParameterNormalizer implements Denormalize
         }
         if ($data->isInitialized('url') && null !== $data->getUrl()) {
             $dataArray['url'] = $data->getUrl();
+        }
+        if ($data->isInitialized('fileId') && null !== $data->getFileId()) {
+            $dataArray['file_id'] = $data->getFileId();
         }
         if ($data->isInitialized('filename') && null !== $data->getFilename()) {
             $dataArray['filename'] = $data->getFilename();

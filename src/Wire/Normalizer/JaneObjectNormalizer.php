@@ -30,6 +30,8 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
         \MessageBird\Wire\Model\Error::class => \MessageBird\Wire\Normalizer\ErrorNormalizer::class,
 
+        \MessageBird\Wire\Model\BulkRowError::class => \MessageBird\Wire\Normalizer\BulkRowErrorNormalizer::class,
+
         \MessageBird\Wire\Model\WorkspaceNotificationEmails::class => \MessageBird\Wire\Normalizer\WorkspaceNotificationEmailsNormalizer::class,
 
         \MessageBird\Wire\Model\Workspace::class => \MessageBird\Wire\Normalizer\WorkspaceNormalizer::class,
@@ -1099,6 +1101,10 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         \MessageBird\Wire\Model\WhatsAppEventRecipient::class => \MessageBird\Wire\Normalizer\WhatsAppEventRecipientNormalizer::class,
 
         \MessageBird\Wire\Model\WhatsAppEventList::class => \MessageBird\Wire\Normalizer\WhatsAppEventListNormalizer::class,
+
+        \MessageBird\Wire\Model\WhatsAppFileUpload::class => \MessageBird\Wire\Normalizer\WhatsAppFileUploadNormalizer::class,
+
+        \MessageBird\Wire\Model\WhatsAppFile::class => \MessageBird\Wire\Normalizer\WhatsAppFileNormalizer::class,
 
         \MessageBird\Wire\Model\WhatsAppReactionUpsert::class => \MessageBird\Wire\Normalizer\WhatsAppReactionUpsertNormalizer::class,
 
@@ -2254,6 +2260,12 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
         \MessageBird\Wire\Model\NumbersOrderCreate::class => \MessageBird\Wire\Normalizer\NumbersOrderCreateNormalizer::class,
 
+        \MessageBird\Wire\Model\NumberBulkCancel::class => \MessageBird\Wire\Normalizer\NumberBulkCancelNormalizer::class,
+
+        \MessageBird\Wire\Model\NumberBulkCancelResultItem::class => \MessageBird\Wire\Normalizer\NumberBulkCancelResultItemNormalizer::class,
+
+        \MessageBird\Wire\Model\NumberBulkCancelResult::class => \MessageBird\Wire\Normalizer\NumberBulkCancelResultNormalizer::class,
+
         \MessageBird\Wire\Model\NumberUpdate::class => \MessageBird\Wire\Normalizer\NumberUpdateNormalizer::class,
 
         \MessageBird\Wire\Model\BillingResolvedPrice::class => \MessageBird\Wire\Normalizer\BillingResolvedPriceNormalizer::class,
@@ -2620,6 +2632,7 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \MessageBird\Wire\Model\QuotaErrorContext::class => false,
             \MessageBird\Wire\Model\ErrorBody::class => false,
             \MessageBird\Wire\Model\Error::class => false,
+            \MessageBird\Wire\Model\BulkRowError::class => false,
             \MessageBird\Wire\Model\WorkspaceNotificationEmails::class => false,
             \MessageBird\Wire\Model\Workspace::class => false,
             \MessageBird\Wire\Model\WorkspaceRateLimitAttribution::class => false,
@@ -3155,6 +3168,8 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \MessageBird\Wire\Model\WhatsAppEvent::class => false,
             \MessageBird\Wire\Model\WhatsAppEventRecipient::class => false,
             \MessageBird\Wire\Model\WhatsAppEventList::class => false,
+            \MessageBird\Wire\Model\WhatsAppFileUpload::class => false,
+            \MessageBird\Wire\Model\WhatsAppFile::class => false,
             \MessageBird\Wire\Model\WhatsAppReactionUpsert::class => false,
             \MessageBird\Wire\Model\WhatsAppReactionAccepted::class => false,
             \MessageBird\Wire\Model\WhatsAppReactionEvent::class => false,
@@ -3732,6 +3747,9 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \MessageBird\Wire\Model\NumbersOrderList::class => false,
             \MessageBird\Wire\Model\NumbersOrderCompliance::class => false,
             \MessageBird\Wire\Model\NumbersOrderCreate::class => false,
+            \MessageBird\Wire\Model\NumberBulkCancel::class => false,
+            \MessageBird\Wire\Model\NumberBulkCancelResultItem::class => false,
+            \MessageBird\Wire\Model\NumberBulkCancelResult::class => false,
             \MessageBird\Wire\Model\NumberUpdate::class => false,
             \MessageBird\Wire\Model\BillingResolvedPrice::class => false,
             \MessageBird\Wire\Model\BillingWallet::class => false,

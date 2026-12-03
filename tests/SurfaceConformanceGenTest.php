@@ -187,6 +187,9 @@ final class SurfaceConformanceGenTest extends TestCase
             $bird->whatsapp->reaction->remove(...),
             $bird->whatsapp->reaction->listEvents(...),
             $bird->whatsapp->messages->media(...),
+            $bird->whatsapp->files->create(...),
+            $bird->whatsapp->files->get(...),
+            $bird->whatsapp->files->download(...),
             $bird->whatsapp->templates->create(...),
             $bird->whatsapp->templates->list(...),
             $bird->whatsapp->templates->get(...),
@@ -302,6 +305,7 @@ final class SurfaceConformanceGenTest extends TestCase
             $bird->numbers->update(...),
             $bird->numbers->release(...),
             $bird->numbers->cancel(...),
+            $bird->numbers->cancelBulk(...),
             $bird->numbers->available->list(...),
             $bird->numbers->available->get(...),
             $bird->numbers->orders->create(...),
@@ -520,7 +524,7 @@ final class SurfaceConformanceGenTest extends TestCase
             $bird->billingWallets->list(...),
         ];
 
-        self::assertCount(498, $surface);
+        self::assertCount(502, $surface);
         self::assertContainsOnlyInstancesOf(\Closure::class, $surface);
     }
 }

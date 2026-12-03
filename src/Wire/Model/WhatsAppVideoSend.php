@@ -16,11 +16,17 @@ class WhatsAppVideoSend
         return array_key_exists($property, $this->initialized);
     }
     /**
-     * Public HTTPS URL fetched at send time. MP4 with H.264 video and AAC audio, up to 16 MB.
+     * Public HTTPS URL fetched at send time. MP4 with H.264 video and AAC audio, up to 16 MB. Give this or `file_id`, not both.
      *
      * @var string|null
      */
     protected $url;
+    /**
+     * A file you uploaded with `POST /v1/whatsapp/files`, an MP4 video of at most 16 MB, sent from the number it was uploaded with: this message's `from` must match the file's. Supply this in place of a URL.
+     *
+     * @var string|null
+     */
+    protected $fileId;
     /**
      * Text shown beneath the video.
      *
@@ -28,7 +34,7 @@ class WhatsAppVideoSend
      */
     protected $caption;
     /**
-     * Public HTTPS URL fetched at send time. MP4 with H.264 video and AAC audio, up to 16 MB.
+     * Public HTTPS URL fetched at send time. MP4 with H.264 video and AAC audio, up to 16 MB. Give this or `file_id`, not both.
      *
      * @return string|null
      */
@@ -37,7 +43,7 @@ class WhatsAppVideoSend
         return $this->url;
     }
     /**
-     * Public HTTPS URL fetched at send time. MP4 with H.264 video and AAC audio, up to 16 MB.
+     * Public HTTPS URL fetched at send time. MP4 with H.264 video and AAC audio, up to 16 MB. Give this or `file_id`, not both.
      *
      * @param string|null $url
      *
@@ -47,6 +53,28 @@ class WhatsAppVideoSend
     {
         $this->initialized['url'] = true;
         $this->url = $url;
+        return $this;
+    }
+    /**
+     * A file you uploaded with `POST /v1/whatsapp/files`, an MP4 video of at most 16 MB, sent from the number it was uploaded with: this message's `from` must match the file's. Supply this in place of a URL.
+     *
+     * @return string|null
+     */
+    public function getFileId(): ?string
+    {
+        return $this->fileId;
+    }
+    /**
+     * A file you uploaded with `POST /v1/whatsapp/files`, an MP4 video of at most 16 MB, sent from the number it was uploaded with: this message's `from` must match the file's. Supply this in place of a URL.
+     *
+     * @param string|null $fileId
+     *
+     * @return self
+     */
+    public function setFileId(?string $fileId): self
+    {
+        $this->initialized['fileId'] = true;
+        $this->fileId = $fileId;
         return $this;
     }
     /**

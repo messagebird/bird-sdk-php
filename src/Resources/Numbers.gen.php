@@ -9,6 +9,8 @@ namespace MessageBird\Resources;
 use MessageBird\Core\Page;
 use MessageBird\RequestOptions;
 use MessageBird\Wire\Model\Number;
+use MessageBird\Wire\Model\NumberBulkCancel;
+use MessageBird\Wire\Model\NumberBulkCancelResult;
 use MessageBird\Wire\Model\NumberList;
 use MessageBird\Wire\Model\NumberUpdate;
 
@@ -98,5 +100,21 @@ class NumbersBase extends Resource
     public function cancel(string $numberId, ?RequestOptions $options = null): Number
     {
         return $this->single('DELETE', '/v1/numbers/' . rawurlencode($numberId), Number::class, null, null, $options);
+    }
+
+    /**
+     * @example Cancel multiple workspace numbers
+     * $answer = $bird->numbers->cancelBulk(
+     *     (new \MessageBird\Wire\Model\NumberBulkCancel())->setNumberIds([
+     *         'nda_01krdgeqcxet5s7t44vh8rt9mg', 'nda_01krdgeqcxet5s7t44vh8rt9mh',
+     *     ]),
+     * );
+     * foreach ($answer->getData() ?? [] as $item) {
+     *     echo $item->getNumberId(), ' ', $item->getOutcome();
+     * }
+     */
+    public function cancelBulk(NumberBulkCancel $params, ?RequestOptions $options = null): NumberBulkCancelResult
+    {
+        return $this->single('POST', '/v1/numbers/bulk-cancel', NumberBulkCancelResult::class, $params, null, $options);
     }
 }

@@ -52,6 +52,27 @@ abstract class Resource
     }
 
     /**
+     * The filename a byte read's `Content-Disposition` declares. The server
+     * sends an ASCII `filename` fallback and the RFC 5987 `filename*` original;
+     * the original wins when it is there.
+     */
+    protected static function dispositionFilename(string $header): ?string
+    {
+        if (preg_match("/filename\\*\\s*=\\s*UTF-8''([^;]+)/i", $header, $extended) === 1) {
+            $decoded = rawurldecode(trim($extended[1]));
+            if (preg_match('//u', $decoded) === 1) {
+                return $decoded;
+            }
+        }
+        if (preg_match('/filename\s*=\s*(?:"([^"]*)"|([^;]+))/i', $header, $plain) !== 1) {
+            return null;
+        }
+        $name = $plain[1] !== '' ? $plain[1] : trim($plain[2] ?? '');
+
+        return $name === '' ? null : $name;
+    }
+
+    /**
      * Comma-joins the query keys the spec declares `explode: false`, whose
      * elements travel as one value rather than a repeated key. Named per
      * operation rather than applied to every array: the two forms sit side by

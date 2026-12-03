@@ -43,6 +43,12 @@ class WhatsAppMessageSendRequestImageNormalizer implements DenormalizerInterface
         elseif (\array_key_exists('url', $data) && $data['url'] === null) {
             $object->setUrl(null);
         }
+        if (\array_key_exists('file_id', $data) && $data['file_id'] !== null) {
+            $object->setFileId($data['file_id']);
+        }
+        elseif (\array_key_exists('file_id', $data) && $data['file_id'] === null) {
+            $object->setFileId(null);
+        }
         if (\array_key_exists('caption', $data) && $data['caption'] !== null) {
             $object->setCaption($data['caption']);
         }
@@ -54,10 +60,12 @@ class WhatsAppMessageSendRequestImageNormalizer implements DenormalizerInterface
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (!$data->isInitialized('url')) {
-            throw new \MessageBird\Exception\RequestValidationException('required field WhatsAppMessageSendRequestImage.url missing');
+        if ($data->isInitialized('url') && null !== $data->getUrl()) {
+            $dataArray['url'] = $data->getUrl();
         }
-        $dataArray['url'] = $data->getUrl();
+        if ($data->isInitialized('fileId') && null !== $data->getFileId()) {
+            $dataArray['file_id'] = $data->getFileId();
+        }
         if ($data->isInitialized('caption') && null !== $data->getCaption()) {
             $dataArray['caption'] = $data->getCaption();
         }

@@ -31,6 +31,12 @@ class WhatsAppMessageTemplateComponentParameter
      */
     protected $url;
     /**
+     * A file you uploaded with `POST /v1/whatsapp/files`, as the media header of an `image`, `video`, `gif` or `document` parameter. Supply this in place of a URL. The message's `from` must be the number the file was uploaded with, so a Bird-managed template cannot take one. A document without a `filename` is sent under the file's own name. In `template.parameters`, name the file with `header_file_id`, or `header_file_id_1`, `header_file_id_2` for a carousel card, in place of the matching `header_url`.
+     *
+     * @var string|null
+     */
+    protected $fileId;
+    /**
      * Document name with extension; rejected on other parameter types.
      *
      * @var string|null
@@ -112,6 +118,28 @@ class WhatsAppMessageTemplateComponentParameter
     {
         $this->initialized['url'] = true;
         $this->url = $url;
+        return $this;
+    }
+    /**
+     * A file you uploaded with `POST /v1/whatsapp/files`, as the media header of an `image`, `video`, `gif` or `document` parameter. Supply this in place of a URL. The message's `from` must be the number the file was uploaded with, so a Bird-managed template cannot take one. A document without a `filename` is sent under the file's own name. In `template.parameters`, name the file with `header_file_id`, or `header_file_id_1`, `header_file_id_2` for a carousel card, in place of the matching `header_url`.
+     *
+     * @return string|null
+     */
+    public function getFileId(): ?string
+    {
+        return $this->fileId;
+    }
+    /**
+     * A file you uploaded with `POST /v1/whatsapp/files`, as the media header of an `image`, `video`, `gif` or `document` parameter. Supply this in place of a URL. The message's `from` must be the number the file was uploaded with, so a Bird-managed template cannot take one. A document without a `filename` is sent under the file's own name. In `template.parameters`, name the file with `header_file_id`, or `header_file_id_1`, `header_file_id_2` for a carousel card, in place of the matching `header_url`.
+     *
+     * @param string|null $fileId
+     *
+     * @return self
+     */
+    public function setFileId(?string $fileId): self
+    {
+        $this->initialized['fileId'] = true;
+        $this->fileId = $fileId;
         return $this;
     }
     /**

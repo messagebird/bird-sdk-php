@@ -191,6 +191,44 @@ final class ChannelSendsTest extends TestCase
         self::assertArrayNotHasKey('image', $body);
     }
 
+    public function testWhatsappSendCarriesAStoredFileInsteadOfAUrl(): void
+    {
+        $recording = $this->recording();
+        $image = (new \MessageBird\Wire\Model\WhatsAppMessageSendRequestImage())
+            ->setFileId('waf_01kyb2m4xq7whs0d8n3prv6tez')
+            ->setCaption('Your receipt');
+        $this->bird($recording)->whatsapp->send(to: '+14155552671', from: '+13124495648', image: $image);
+
+        $body = $this->sentBody($recording);
+        self::assertSame(['file_id' => 'waf_01kyb2m4xq7whs0d8n3prv6tez', 'caption' => 'Your receipt'], $body['image']);
+    }
+
+    public function testWhatsappSendCarriesAStoredFileAsTheTemplateHeader(): void
+    {
+        $recording = $this->recording();
+        $header = (new \MessageBird\Wire\Model\WhatsAppMessageTemplateComponent())
+            ->setType('header')
+            ->setParameters([
+                (new \MessageBird\Wire\Model\WhatsAppMessageTemplateComponentParameter())
+                    ->setType('document')
+                    ->setFileId('waf_01kyb2m4xq7whs0d8n3prv6tez')
+                    ->setFilename('invoice-4821.pdf'),
+            ]);
+        $this->bird($recording)->whatsapp->send(
+            to: '+14155552671',
+            template: 'order_invoice',
+            language: 'en',
+            components: [$header],
+            from: '+13124495648',
+        );
+
+        $body = $this->sentBody($recording);
+        self::assertSame(
+            [['type' => 'header', 'parameters' => [['type' => 'document', 'file_id' => 'waf_01kyb2m4xq7whs0d8n3prv6tez', 'filename' => 'invoice-4821.pdf']]]],
+            $body['template']['components'],
+        );
+    }
+
     public function testEmailSendBatchMergesDefaultsPerMessage(): void
     {
         $recording = $this->recording('{"data":[]}');
