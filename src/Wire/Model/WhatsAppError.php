@@ -27,6 +27,7 @@ class WhatsAppError
      * - `recipient_suppressed`: The recipient is on the workspace suppression list.
      * - `media_rejected`: WhatsApp could not fetch the media URL, or refused the file it found there or the stored file Bird handed it; a stored file that expired or was removed before the message was sent is reported here too, and in rare cases an earlier attempt that Bird could not confirm may still have been delivered. `description` carries the reason.
      * - `workspace_suspended`: The workspace is suspended, so Bird stopped this message and will not send it after reactivation. In rare cases an earlier attempt that Bird could not confirm may still have been delivered. A message refused after it was charged keeps its charge. Contact Bird support to reactivate the workspace.
+     * - `insufficient_quality_or_bid`: WhatsApp did not deliver this marketing message because of the template's quality or, for a template with a maximum price, its bid. Raising either can help later sends but does not guarantee delivery.
      * 
      * This is an open enum. Accept unrecognized values.
      * 
@@ -64,6 +65,7 @@ class WhatsAppError
      * - `recipient_suppressed`: The recipient is on the workspace suppression list.
      * - `media_rejected`: WhatsApp could not fetch the media URL, or refused the file it found there or the stored file Bird handed it; a stored file that expired or was removed before the message was sent is reported here too, and in rare cases an earlier attempt that Bird could not confirm may still have been delivered. `description` carries the reason.
      * - `workspace_suspended`: The workspace is suspended, so Bird stopped this message and will not send it after reactivation. In rare cases an earlier attempt that Bird could not confirm may still have been delivered. A message refused after it was charged keeps its charge. Contact Bird support to reactivate the workspace.
+     * - `insufficient_quality_or_bid`: WhatsApp did not deliver this marketing message because of the template's quality or, for a template with a maximum price, its bid. Raising either can help later sends but does not guarantee delivery.
      * 
      * This is an open enum. Accept unrecognized values.
      * 
@@ -86,6 +88,7 @@ class WhatsAppError
     - `recipient_suppressed`: The recipient is on the workspace suppression list.
     - `media_rejected`: WhatsApp could not fetch the media URL, or refused the file it found there or the stored file Bird handed it; a stored file that expired or was removed before the message was sent is reported here too, and in rare cases an earlier attempt that Bird could not confirm may still have been delivered. `description` carries the reason.
     - `workspace_suspended`: The workspace is suspended, so Bird stopped this message and will not send it after reactivation. In rare cases an earlier attempt that Bird could not confirm may still have been delivered. A message refused after it was charged keeps its charge. Contact Bird support to reactivate the workspace.
+    - `insufficient_quality_or_bid`: WhatsApp did not deliver this marketing message because of the template's quality or, for a template with a maximum price, its bid. Raising either can help later sends but does not guarantee delivery.
     
     This is an open enum. Accept unrecognized values.
     
