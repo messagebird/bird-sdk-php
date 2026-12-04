@@ -51,6 +51,13 @@ class EmailBroadcastPreviewRequest extends \ArrayObject
      */
     protected $contactId;
     /**
+     * How the preview treats a missing value: a parameter with no value or contact data with no `contact_id`. Contact property fallbacks apply first. `strict` returns `422` naming it. `relaxed` renders it blank and lists it in `problems`. Defaults to `strict`.
+     * 
+     *
+     * @var string|null
+     */
+    protected $validation = 'strict';
+    /**
      * Replaces the template, language or parameters for this request. Null removes the template for this request.
      *
      * @return EmailBroadcastInputOverridesTemplate|null
@@ -177,6 +184,29 @@ class EmailBroadcastPreviewRequest extends \ArrayObject
     {
         $this->initialized['contactId'] = true;
         $this->contactId = $contactId;
+        return $this;
+    }
+    /**
+     * How the preview treats a missing value: a parameter with no value or contact data with no `contact_id`. Contact property fallbacks apply first. `strict` returns `422` naming it. `relaxed` renders it blank and lists it in `problems`. Defaults to `strict`.
+     * 
+     *
+     * @return string|null
+     */
+    public function getValidation(): ?string
+    {
+        return $this->validation;
+    }
+    /**
+     * How the preview treats a missing value: a parameter with no value or contact data with no `contact_id`. Contact property fallbacks apply first. `strict` returns `422` naming it. `relaxed` renders it blank and lists it in `problems`. Defaults to `strict`.
+     *
+     * @param string|null $validation
+     *
+     * @return self
+     */
+    public function setValidation(?string $validation): self
+    {
+        $this->initialized['validation'] = true;
+        $this->validation = $validation;
         return $this;
     }
 }

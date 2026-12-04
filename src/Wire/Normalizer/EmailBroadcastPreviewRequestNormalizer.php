@@ -87,6 +87,13 @@ class EmailBroadcastPreviewRequestNormalizer implements DenormalizerInterface, N
         elseif (\array_key_exists('contact_id', $data) && $data['contact_id'] === null) {
             $object->setContactId(null);
         }
+        if (\array_key_exists('validation', $data) && $data['validation'] !== null) {
+            $object->setValidation($data['validation']);
+            unset($data['validation']);
+        }
+        elseif (\array_key_exists('validation', $data) && $data['validation'] === null) {
+            $object->setValidation(null);
+        }
         foreach ($data as $key_1 => $value_2) {
             if (preg_match('/.*/', (string) $key_1)) {
                 $object[$key_1] = $value_2;
@@ -126,6 +133,9 @@ class EmailBroadcastPreviewRequestNormalizer implements DenormalizerInterface, N
         }
         if ($data->isInitialized('contactId') && null !== $data->getContactId()) {
             $dataArray['contact_id'] = $data->getContactId();
+        }
+        if ($data->isInitialized('validation') && null !== $data->getValidation()) {
+            $dataArray['validation'] = $data->getValidation();
         }
         foreach ($data as $key_1 => $value_2) {
             if (preg_match('/.*/', (string) $key_1)) {

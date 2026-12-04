@@ -18,7 +18,7 @@ use MessageBird\Resources\ComplianceAttachments;
 use MessageBird\Resources\ComplianceDocumentTemplates;
 use MessageBird\Resources\ComplianceIdentities;
 use MessageBird\Resources\BillingWallets;
-use MessageBird\Resources\BillingPrices;
+use MessageBird\Resources\BillingRates;
 use MessageBird\Resources\SmsSenderRegistrations;
 use MessageBird\Resources\SmsSenderRequirements;
 use MessageBird\Resources\SmsSenders;
@@ -114,7 +114,7 @@ final class Bird
     public readonly ComplianceAttachments $complianceAttachments;
     public readonly ComplianceIdentities $complianceIdentities;
     public readonly BillingWallets $billingWallets;
-    public readonly BillingPrices $billingPrices;
+    public readonly BillingRates $billingRates;
     public readonly SmsSenderRegistrations $smsSenderRegistrations;
     public readonly SmsSenderRequirements $smsSenderRequirements;
     public readonly SmsSenders $smsSenders;
@@ -203,7 +203,7 @@ final class Bird
         $this->complianceAttachments = new ComplianceAttachments($this);
         $this->complianceIdentities = new ComplianceIdentities($this);
         $this->billingWallets = new BillingWallets($this);
-        $this->billingPrices = new BillingPrices($this);
+        $this->billingRates = new BillingRates($this);
         $this->smsSenderRegistrations = new SmsSenderRegistrations($this);
         $this->smsSenderRequirements = new SmsSenderRequirements($this);
         $this->smsSenders = new SmsSenders($this);
@@ -481,7 +481,7 @@ final class Bird
                     return $response;
                 }
                 if ($retriesLeft <= 0 || !self::isRetryable($status)) {
-                    throw ApiException::fromResponse($status, (string) $response->getBody());
+                    throw ApiException::fromResponse($status, (string) $response->getBody(), $response->getHeaderLine('X-Request-Id'));
                 }
                 // Release the abandoned body before backing off: a streaming
                 // client otherwise keeps the connection busy across the sleep.

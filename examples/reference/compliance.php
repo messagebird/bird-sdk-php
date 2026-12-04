@@ -88,10 +88,6 @@ $bird->smsSenderRegistrations->create('snd_01krdgeqcxet5s7t44vh8rt9mg', (new \Me
 
 // Use a delegated user OAuth token with org:billing:read in its issuing region.
 $bird = new Bird(getenv('BIRD_OAUTH_ACCESS_TOKEN') ?: '', region: 'eu1');
-$bird->billingPrices->resolve(['product_slug' => 'sms_sender_registration', 'dimensions' => ['country_code' => 'NL', 'sender_type' => 'alphanumeric']]);
-
-// Use a delegated user OAuth token with org:billing:read in its issuing region.
-$bird = new Bird(getenv('BIRD_OAUTH_ACCESS_TOKEN') ?: '', region: 'eu1');
 $bird->billingWallets->list();
 $bird = new Bird(getenv('BIRD_API_KEY') ?: '');
 

@@ -64,6 +64,12 @@ class EmailEventNormalizer implements DenormalizerInterface, NormalizerInterface
         elseif (\array_key_exists('recipient_id', $data) && $data['recipient_id'] === null) {
             $object->setRecipientId(null);
         }
+        if (\array_key_exists('broadcast_id', $data) && $data['broadcast_id'] !== null) {
+            $object->setBroadcastId($data['broadcast_id']);
+        }
+        elseif (\array_key_exists('broadcast_id', $data) && $data['broadcast_id'] === null) {
+            $object->setBroadcastId(null);
+        }
         if (\array_key_exists('bounce_type', $data) && $data['bounce_type'] !== null) {
             $object->setBounceType($data['bounce_type']);
         }
@@ -165,6 +171,9 @@ class EmailEventNormalizer implements DenormalizerInterface, NormalizerInterface
             throw new \MessageBird\Exception\RequestValidationException('required field EmailEvent.recipient_id missing');
         }
         $dataArray['recipient_id'] = $data->getRecipientId();
+        if ($data->isInitialized('broadcastId')) {
+            $dataArray['broadcast_id'] = $data->getBroadcastId();
+        }
         if ($data->isInitialized('bounceType')) {
             $dataArray['bounce_type'] = $data->getBounceType();
         }

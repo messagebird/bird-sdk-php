@@ -33,17 +33,19 @@ final class ErrorRecoveryTest extends TestCase
         'quota' => 'quota',
         'param' => 'param',
         'details' => 'details',
+        'requestId' => 'requestId',
+        'docUrl' => 'docUrl',
+        'vendorCode' => 'vendorCode',
     ];
 
     /**
      * Wire fields the facade does not carry yet. Shrink-only: a field here that
      * has since been surfaced fails the test, so the list cannot rot, and it
-     * cannot grow without someone writing the name down. `requestId` is the one
-     * worth taking next — it is what support asks a caller for.
+     * cannot grow without someone writing the name down.
      *
      * @var list<string>
      */
-    private const NOT_YET_SURFACED = ['name', 'docUrl', 'requestId', 'vendorCode'];
+    private const NOT_YET_SURFACED = ['name'];
 
     /**
      * The guard that would have caught `next` never reaching a PHP caller at all:
@@ -101,6 +103,26 @@ final class ErrorRecoveryTest extends TestCase
 
         self::assertNull(ApiException::fromResponse(422, '{"error":{"type":"validation_error","code":"E04104","message":"x"}}')->param);
         self::assertNull(ApiException::fromResponse(422, '{"error":{"type":"validation_error","code":"E04104","message":"x","param":123}}')->param);
+    }
+
+    /** The request ID comes from the body, else the header a proxy's body-less error still carries. */
+    public function testFromResponseSurfacesRequestIdDocUrlAndVendorCode(): void
+    {
+        $e = ApiException::fromResponse(
+            502,
+            '{"error":{"type":"provider_error","code":"E02001","message":"x","request_id":"req_body","doc_url":"https://bird.com/docs/api/errors/E02001","vendor_code":"550 5.1.1"}}',
+            'req_header',
+        );
+        self::assertSame('req_body', $e->requestId);
+        self::assertSame('https://bird.com/docs/api/errors/E02001', $e->docUrl);
+        self::assertSame('550 5.1.1', $e->vendorCode);
+
+        $proxy = ApiException::fromResponse(502, '<html>Bad Gateway</html>', 'req_header');
+        self::assertSame('req_header', $proxy->requestId);
+        self::assertNull($proxy->docUrl);
+        self::assertNull($proxy->vendorCode);
+
+        self::assertNull(ApiException::fromResponse(502, '')->requestId);
     }
 
     /** The refusing quota limit is read from the body and is absent when none was sent. */

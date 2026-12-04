@@ -62,13 +62,14 @@ final class RetryTest extends TestCase
 
     public function testDoesNotRetryNonRetryableStatus(): void
     {
-        $client = new SequenceClient($this->response(400, '{"error":"bad"}'));
+        $client = new SequenceClient($this->response(400, '{"error":"bad"}', ['X-Request-Id' => 'req_1']));
 
         try {
             $this->bird($client)->get('/v1/contacts/c_1');
             self::fail('expected ApiException');
-        } catch (ApiException) {
+        } catch (ApiException $e) {
             self::assertCount(1, $client->requests, 'a 400 must not be retried');
+            self::assertSame('req_1', $e->requestId, 'the response header reaches the exception');
         }
     }
 

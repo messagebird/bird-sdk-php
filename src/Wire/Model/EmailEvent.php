@@ -53,6 +53,13 @@ class EmailEvent
      */
     protected $recipientId;
     /**
+     * The broadcast stored on this event, so you can attribute engagement to the broadcast without an extra lookup. Null when the send was not part of a broadcast or the event carried no broadcast. An opt-out Bird records itself can recover the broadcast from the recipient's stored send even when the unsubscribe link named none, so it can name a broadcast where the webhook event reported null. Current servers always include the field.
+     * 
+     *
+     * @var string|null
+     */
+    protected $broadcastId;
+    /**
      * Bounce classification. Present on `email.bounced`, `email.out_of_band_bounce`, and
      * `email.deferred` events.
      * 
@@ -278,6 +285,29 @@ class EmailEvent
     {
         $this->initialized['recipientId'] = true;
         $this->recipientId = $recipientId;
+        return $this;
+    }
+    /**
+     * The broadcast stored on this event, so you can attribute engagement to the broadcast without an extra lookup. Null when the send was not part of a broadcast or the event carried no broadcast. An opt-out Bird records itself can recover the broadcast from the recipient's stored send even when the unsubscribe link named none, so it can name a broadcast where the webhook event reported null. Current servers always include the field.
+     * 
+     *
+     * @return string|null
+     */
+    public function getBroadcastId(): ?string
+    {
+        return $this->broadcastId;
+    }
+    /**
+     * The broadcast stored on this event, so you can attribute engagement to the broadcast without an extra lookup. Null when the send was not part of a broadcast or the event carried no broadcast. An opt-out Bird records itself can recover the broadcast from the recipient's stored send even when the unsubscribe link named none, so it can name a broadcast where the webhook event reported null. Current servers always include the field.
+     *
+     * @param string|null $broadcastId
+     *
+     * @return self
+     */
+    public function setBroadcastId(?string $broadcastId): self
+    {
+        $this->initialized['broadcastId'] = true;
+        $this->broadcastId = $broadcastId;
         return $this;
     }
     /**

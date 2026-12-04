@@ -2,6 +2,15 @@
 
 All notable changes to `messagebird/sdk` are documented here. Versions are assigned by the surface changeset tooling; do not hand-edit this file.
 
+## 0.137.0
+
+- **Breaking:** the billing prices resource and its resolve method are removed. The billing rates resource returns your organization's rates net of tax and works with an API key. It does not return a price with tax or a quote for a chosen plan.
+- Add the billing rates resource, with one method per rate card and one for the operator grouping table, which reads the rates your organization pays for SMS, MMS, WhatsApp, voice, phone numbers, email, Apple Messages for Business and lookups.
+- Previewing a broadcast accepts `validation`. The default `strict` returns the `422` naming a parameter with no value or contact data with no `contact_id`, and `relaxed` renders each missing value blank and lists it in `problems`. Contact property fallbacks apply first in both modes.
+- Add `broadcast_id` to the email events returned by a broadcast's event timeline, naming the broadcast the send went out as part of.
+- Add `ApiException::$requestId`, `ApiException::$docUrl` and `ApiException::$vendorCode`, carrying the request ID to quote to support, the link to the error's docs page and any code an external system returned.
+- Add optional `limit`, `usage`, and `resets_at` fields to `QuotaErrorContext` on quota refusal responses.
+
 ## 0.136.0
 
 - Cancel up to 25 workspace numbers in one request and read the cancellation outcome for each number.

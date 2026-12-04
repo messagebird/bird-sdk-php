@@ -2268,7 +2268,93 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
         \MessageBird\Wire\Model\NumberUpdate::class => \MessageBird\Wire\Normalizer\NumberUpdateNormalizer::class,
 
-        \MessageBird\Wire\Model\BillingResolvedPrice::class => \MessageBird\Wire\Normalizer\BillingResolvedPriceNormalizer::class,
+        \MessageBird\Wire\Model\BillingRate::class => \MessageBird\Wire\Normalizer\BillingRateNormalizer::class,
+
+        \MessageBird\Wire\Model\BillingAMBRate::class => \MessageBird\Wire\Normalizer\BillingAMBRateNormalizer::class,
+
+        \MessageBird\Wire\Model\BillingAMBRateList::class => \MessageBird\Wire\Normalizer\BillingAMBRateListNormalizer::class,
+
+        \MessageBird\Wire\Model\BillingEmailRate::class => \MessageBird\Wire\Normalizer\BillingEmailRateNormalizer::class,
+
+        \MessageBird\Wire\Model\BillingEmailRateRecurringPeriod::class => \MessageBird\Wire\Normalizer\BillingEmailRateRecurringPeriodNormalizer::class,
+
+        \MessageBird\Wire\Model\BillingEmailRateList::class => \MessageBird\Wire\Normalizer\BillingEmailRateListNormalizer::class,
+
+        \MessageBird\Wire\Model\BillingLookupEmailRate::class => \MessageBird\Wire\Normalizer\BillingLookupEmailRateNormalizer::class,
+
+        \MessageBird\Wire\Model\BillingLookupEmailRateList::class => \MessageBird\Wire\Normalizer\BillingLookupEmailRateListNormalizer::class,
+
+        \MessageBird\Wire\Model\BillingLookupPhoneNumberRate::class => \MessageBird\Wire\Normalizer\BillingLookupPhoneNumberRateNormalizer::class,
+
+        \MessageBird\Wire\Model\BillingLookupPhoneNumberRateList::class => \MessageBird\Wire\Normalizer\BillingLookupPhoneNumberRateListNormalizer::class,
+
+        \MessageBird\Wire\Model\BillingMMSInboundRate::class => \MessageBird\Wire\Normalizer\BillingMMSInboundRateNormalizer::class,
+
+        \MessageBird\Wire\Model\BillingMMSInboundRateList::class => \MessageBird\Wire\Normalizer\BillingMMSInboundRateListNormalizer::class,
+
+        \MessageBird\Wire\Model\BillingMMSOutboundRate::class => \MessageBird\Wire\Normalizer\BillingMMSOutboundRateNormalizer::class,
+
+        \MessageBird\Wire\Model\BillingMMSOutboundRateList::class => \MessageBird\Wire\Normalizer\BillingMMSOutboundRateListNormalizer::class,
+
+        \MessageBird\Wire\Model\BillingNumberRatePricing::class => \MessageBird\Wire\Normalizer\BillingNumberRatePricingNormalizer::class,
+
+        \MessageBird\Wire\Model\BillingNumberRatePricingSetupPrice::class => \MessageBird\Wire\Normalizer\BillingNumberRatePricingSetupPriceNormalizer::class,
+
+        \MessageBird\Wire\Model\BillingNumberRate::class => \MessageBird\Wire\Normalizer\BillingNumberRateNormalizer::class,
+
+        \MessageBird\Wire\Model\BillingNumberRateList::class => \MessageBird\Wire\Normalizer\BillingNumberRateListNormalizer::class,
+
+        \MessageBird\Wire\Model\BillingSMS10DLCRatePricing::class => \MessageBird\Wire\Normalizer\BillingSMS10DLCRatePricingNormalizer::class,
+
+        \MessageBird\Wire\Model\BillingSMS10DLCRatePricingSetupPrice::class => \MessageBird\Wire\Normalizer\BillingSMS10DLCRatePricingSetupPriceNormalizer::class,
+
+        \MessageBird\Wire\Model\BillingSMS10DLCRatePricingRecurringPrice::class => \MessageBird\Wire\Normalizer\BillingSMS10DLCRatePricingRecurringPriceNormalizer::class,
+
+        \MessageBird\Wire\Model\BillingSMS10DLCRatePricingRecurringPeriod::class => \MessageBird\Wire\Normalizer\BillingSMS10DLCRatePricingRecurringPeriodNormalizer::class,
+
+        \MessageBird\Wire\Model\BillingSMS10DLCRate::class => \MessageBird\Wire\Normalizer\BillingSMS10DLCRateNormalizer::class,
+
+        \MessageBird\Wire\Model\BillingSMS10DLCRateList::class => \MessageBird\Wire\Normalizer\BillingSMS10DLCRateListNormalizer::class,
+
+        \MessageBird\Wire\Model\BillingSMSInboundRate::class => \MessageBird\Wire\Normalizer\BillingSMSInboundRateNormalizer::class,
+
+        \MessageBird\Wire\Model\BillingSMSInboundRateList::class => \MessageBird\Wire\Normalizer\BillingSMSInboundRateListNormalizer::class,
+
+        \MessageBird\Wire\Model\BillingSMSOutboundRate::class => \MessageBird\Wire\Normalizer\BillingSMSOutboundRateNormalizer::class,
+
+        \MessageBird\Wire\Model\BillingSMSOutboundRateList::class => \MessageBird\Wire\Normalizer\BillingSMSOutboundRateListNormalizer::class,
+
+        \MessageBird\Wire\Model\BillingSMSSenderRatePricing::class => \MessageBird\Wire\Normalizer\BillingSMSSenderRatePricingNormalizer::class,
+
+        \MessageBird\Wire\Model\BillingSMSSenderRatePricingSetupPrice::class => \MessageBird\Wire\Normalizer\BillingSMSSenderRatePricingSetupPriceNormalizer::class,
+
+        \MessageBird\Wire\Model\BillingSMSSenderRatePricingRecurringPrice::class => \MessageBird\Wire\Normalizer\BillingSMSSenderRatePricingRecurringPriceNormalizer::class,
+
+        \MessageBird\Wire\Model\BillingSMSSenderRatePricingRecurringPeriod::class => \MessageBird\Wire\Normalizer\BillingSMSSenderRatePricingRecurringPeriodNormalizer::class,
+
+        \MessageBird\Wire\Model\BillingSMSSenderRate::class => \MessageBird\Wire\Normalizer\BillingSMSSenderRateNormalizer::class,
+
+        \MessageBird\Wire\Model\BillingSMSSenderRateList::class => \MessageBird\Wire\Normalizer\BillingSMSSenderRateListNormalizer::class,
+
+        \MessageBird\Wire\Model\BillingVoiceFeatureRate::class => \MessageBird\Wire\Normalizer\BillingVoiceFeatureRateNormalizer::class,
+
+        \MessageBird\Wire\Model\BillingVoiceFeatureRateList::class => \MessageBird\Wire\Normalizer\BillingVoiceFeatureRateListNormalizer::class,
+
+        \MessageBird\Wire\Model\BillingVoiceInboundRate::class => \MessageBird\Wire\Normalizer\BillingVoiceInboundRateNormalizer::class,
+
+        \MessageBird\Wire\Model\BillingVoiceInboundRateList::class => \MessageBird\Wire\Normalizer\BillingVoiceInboundRateListNormalizer::class,
+
+        \MessageBird\Wire\Model\BillingVoiceOutboundRate::class => \MessageBird\Wire\Normalizer\BillingVoiceOutboundRateNormalizer::class,
+
+        \MessageBird\Wire\Model\BillingVoiceOutboundRateList::class => \MessageBird\Wire\Normalizer\BillingVoiceOutboundRateListNormalizer::class,
+
+        \MessageBird\Wire\Model\BillingWhatsAppOutboundRate::class => \MessageBird\Wire\Normalizer\BillingWhatsAppOutboundRateNormalizer::class,
+
+        \MessageBird\Wire\Model\BillingWhatsAppOutboundRateList::class => \MessageBird\Wire\Normalizer\BillingWhatsAppOutboundRateListNormalizer::class,
+
+        \MessageBird\Wire\Model\BillingOperatorNetwork::class => \MessageBird\Wire\Normalizer\BillingOperatorNetworkNormalizer::class,
+
+        \MessageBird\Wire\Model\BillingOperatorNetworkList::class => \MessageBird\Wire\Normalizer\BillingOperatorNetworkListNormalizer::class,
 
         \MessageBird\Wire\Model\BillingWallet::class => \MessageBird\Wire\Normalizer\BillingWalletNormalizer::class,
 
@@ -3751,7 +3837,50 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \MessageBird\Wire\Model\NumberBulkCancelResultItem::class => false,
             \MessageBird\Wire\Model\NumberBulkCancelResult::class => false,
             \MessageBird\Wire\Model\NumberUpdate::class => false,
-            \MessageBird\Wire\Model\BillingResolvedPrice::class => false,
+            \MessageBird\Wire\Model\BillingRate::class => false,
+            \MessageBird\Wire\Model\BillingAMBRate::class => false,
+            \MessageBird\Wire\Model\BillingAMBRateList::class => false,
+            \MessageBird\Wire\Model\BillingEmailRate::class => false,
+            \MessageBird\Wire\Model\BillingEmailRateRecurringPeriod::class => false,
+            \MessageBird\Wire\Model\BillingEmailRateList::class => false,
+            \MessageBird\Wire\Model\BillingLookupEmailRate::class => false,
+            \MessageBird\Wire\Model\BillingLookupEmailRateList::class => false,
+            \MessageBird\Wire\Model\BillingLookupPhoneNumberRate::class => false,
+            \MessageBird\Wire\Model\BillingLookupPhoneNumberRateList::class => false,
+            \MessageBird\Wire\Model\BillingMMSInboundRate::class => false,
+            \MessageBird\Wire\Model\BillingMMSInboundRateList::class => false,
+            \MessageBird\Wire\Model\BillingMMSOutboundRate::class => false,
+            \MessageBird\Wire\Model\BillingMMSOutboundRateList::class => false,
+            \MessageBird\Wire\Model\BillingNumberRatePricing::class => false,
+            \MessageBird\Wire\Model\BillingNumberRatePricingSetupPrice::class => false,
+            \MessageBird\Wire\Model\BillingNumberRate::class => false,
+            \MessageBird\Wire\Model\BillingNumberRateList::class => false,
+            \MessageBird\Wire\Model\BillingSMS10DLCRatePricing::class => false,
+            \MessageBird\Wire\Model\BillingSMS10DLCRatePricingSetupPrice::class => false,
+            \MessageBird\Wire\Model\BillingSMS10DLCRatePricingRecurringPrice::class => false,
+            \MessageBird\Wire\Model\BillingSMS10DLCRatePricingRecurringPeriod::class => false,
+            \MessageBird\Wire\Model\BillingSMS10DLCRate::class => false,
+            \MessageBird\Wire\Model\BillingSMS10DLCRateList::class => false,
+            \MessageBird\Wire\Model\BillingSMSInboundRate::class => false,
+            \MessageBird\Wire\Model\BillingSMSInboundRateList::class => false,
+            \MessageBird\Wire\Model\BillingSMSOutboundRate::class => false,
+            \MessageBird\Wire\Model\BillingSMSOutboundRateList::class => false,
+            \MessageBird\Wire\Model\BillingSMSSenderRatePricing::class => false,
+            \MessageBird\Wire\Model\BillingSMSSenderRatePricingSetupPrice::class => false,
+            \MessageBird\Wire\Model\BillingSMSSenderRatePricingRecurringPrice::class => false,
+            \MessageBird\Wire\Model\BillingSMSSenderRatePricingRecurringPeriod::class => false,
+            \MessageBird\Wire\Model\BillingSMSSenderRate::class => false,
+            \MessageBird\Wire\Model\BillingSMSSenderRateList::class => false,
+            \MessageBird\Wire\Model\BillingVoiceFeatureRate::class => false,
+            \MessageBird\Wire\Model\BillingVoiceFeatureRateList::class => false,
+            \MessageBird\Wire\Model\BillingVoiceInboundRate::class => false,
+            \MessageBird\Wire\Model\BillingVoiceInboundRateList::class => false,
+            \MessageBird\Wire\Model\BillingVoiceOutboundRate::class => false,
+            \MessageBird\Wire\Model\BillingVoiceOutboundRateList::class => false,
+            \MessageBird\Wire\Model\BillingWhatsAppOutboundRate::class => false,
+            \MessageBird\Wire\Model\BillingWhatsAppOutboundRateList::class => false,
+            \MessageBird\Wire\Model\BillingOperatorNetwork::class => false,
+            \MessageBird\Wire\Model\BillingOperatorNetworkList::class => false,
             \MessageBird\Wire\Model\BillingWallet::class => false,
             \MessageBird\Wire\Model\BillingWalletList::class => false,
             \MessageBird\Wire\Model\VoiceTrunkIPACL::class => false,

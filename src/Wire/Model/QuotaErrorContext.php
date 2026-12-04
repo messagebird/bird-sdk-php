@@ -32,6 +32,24 @@ class QuotaErrorContext
      */
     protected $scope;
     /**
+     * Effective limit for the refusing scope, when available.
+     *
+     * @var int|null
+     */
+    protected $limit;
+    /**
+     * Current usage against the refusing scope before this request, when available.
+     *
+     * @var int|null
+     */
+    protected $usage;
+    /**
+     * When the periodic allowance resets, for period-scoped quotas.
+     *
+     * @var \DateTime|null
+     */
+    protected $resetsAt;
+    /**
      * Stable key of the quota that refused the change.
      *
      * @return string|null
@@ -81,6 +99,72 @@ class QuotaErrorContext
     {
         $this->initialized['scope'] = true;
         $this->scope = $scope;
+        return $this;
+    }
+    /**
+     * Effective limit for the refusing scope, when available.
+     *
+     * @return int|null
+     */
+    public function getLimit(): ?int
+    {
+        return $this->limit;
+    }
+    /**
+     * Effective limit for the refusing scope, when available.
+     *
+     * @param int|null $limit
+     *
+     * @return self
+     */
+    public function setLimit(?int $limit): self
+    {
+        $this->initialized['limit'] = true;
+        $this->limit = $limit;
+        return $this;
+    }
+    /**
+     * Current usage against the refusing scope before this request, when available.
+     *
+     * @return int|null
+     */
+    public function getUsage(): ?int
+    {
+        return $this->usage;
+    }
+    /**
+     * Current usage against the refusing scope before this request, when available.
+     *
+     * @param int|null $usage
+     *
+     * @return self
+     */
+    public function setUsage(?int $usage): self
+    {
+        $this->initialized['usage'] = true;
+        $this->usage = $usage;
+        return $this;
+    }
+    /**
+     * When the periodic allowance resets, for period-scoped quotas.
+     *
+     * @return \DateTime|null
+     */
+    public function getResetsAt(): ?\DateTime
+    {
+        return $this->resetsAt;
+    }
+    /**
+     * When the periodic allowance resets, for period-scoped quotas.
+     *
+     * @param \DateTime|null $resetsAt
+     *
+     * @return self
+     */
+    public function setResetsAt(?\DateTime $resetsAt): self
+    {
+        $this->initialized['resetsAt'] = true;
+        $this->resetsAt = $resetsAt;
         return $this;
     }
 }

@@ -253,19 +253,19 @@ A per-request **timeout** is the injected PSR-18 client's responsibility (PSR-18
 
 Every failure is a `MessageBird\Exception\BirdException`:
 
-- `ApiException` — the server returned a 4xx/5xx. Carries `$status` (HTTP code), `$type`, and `$errorCode` from the error body.
+- `ApiException` — the server returned a 4xx/5xx. Carries `$status` (HTTP code), `$type`, and `$errorCode` from the error body, and `$requestId`, the ID to quote when you contact support.
 - `ConnectionException` — the transport failed past the retry budget.
 
-When the Bird API sent the error, an `ApiException` has a readable `getMessage()` and a stable `$errorCode`, such as `E01001`. When a response has no code, such as one from a proxy, `$errorCode` is `null`. A `ConnectionException` means the request never got an answer, so it has no code. Each code has a page at `https://bird.com/docs/api/errors/<code>` that says what went wrong and what to do. Every code is listed at [bird.com/docs/api/errors](https://bird.com/docs/api/errors).
+When the Bird API sent the error, an `ApiException` has a readable `getMessage()` and a stable `$errorCode`, such as `E01001`. When a response has no code, such as one from a proxy, `$errorCode` is `null`. A `ConnectionException` means the request never got an answer, so it has no code. `$docUrl` links to that code's page, which says what went wrong and what to do; it is `null` when the response has no docs link. `$vendorCode` holds a code an external system returned, such as an SMTP reply, when it helps you resolve the error. Every code is listed at [bird.com/docs/api/errors](https://bird.com/docs/api/errors).
 
 ```php
 use MessageBird\Exception\ApiException;
 use MessageBird\Exception\BirdException;
 
 try {
-    $bird->email->send(to: ['a@b.com'], subject: 'Hi', html: '<p>Hi.</p>');
+    $bird->email->send(from: 'Bird <onboarding@messagebird.dev>', to: ['a@b.com'], subject: 'Hi', html: '<p>Hi.</p>');
 } catch (ApiException $e) {
-    echo $e->status, ' ', $e->errorCode ?? '', ' ', $e->getMessage();
+    echo $e->status, ' ', $e->errorCode ?? '', ' ', $e->getMessage(), ' ', $e->requestId ?? '';
 } catch (BirdException $e) {
     // transport error, or any other SDK-level failure
 }

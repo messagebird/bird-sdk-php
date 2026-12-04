@@ -359,8 +359,9 @@ try {
     );
 } catch (ApiException $e) {
     // The server returned an error response. $status is the HTTP status, $type
-    // the coarse category, $errorCode the stable E##### code.
-    echo $e->status, ' ', $e->errorCode ?? $e->type ?? 'error';
+    // the coarse category, $errorCode the stable E##### code, and $requestId
+    // the ID to quote when you contact support.
+    echo $e->status, ' ', $e->errorCode ?? $e->type ?? 'error', ' ', $e->requestId ?? '';
 } catch (ConnectionException $e) {
     // All retry attempts failed, so no HTTP response is available.
     echo 'transport error: ', $e->getMessage();

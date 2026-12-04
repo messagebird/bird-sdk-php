@@ -35,6 +35,13 @@ final class ApiException extends BirdException
      *                                     null when the error does not name a specific input.
      * @param list<ErrorDetail> $details   per-field validation or boundary details returned by
      *                                     the server, such as an E04072 earliest-date message.
+     * @param string|null $requestId       the ID to quote when contacting support: the error
+     *                                     body's `request_id`, or the `X-Request-Id` response
+     *                                     header when the body carries none.
+     * @param string|null $docUrl          the docs page for `$errorCode`; null when the response
+     *                                     carried none, such as one from a proxy.
+     * @param string|null $vendorCode      a verbatim code from an external system, such as an
+     *                                     SMTP reply or a payment decline code.
      */
     public function __construct(
         string $message,
@@ -48,11 +55,18 @@ final class ApiException extends BirdException
         public readonly ?RateLimitErrorContext $rateLimit = null,
         public readonly ?string $param = null,
         public readonly array $details = [],
+        public readonly ?string $requestId = null,
+        public readonly ?string $docUrl = null,
+        public readonly ?string $vendorCode = null,
     ) {
         parent::__construct($message);
     }
 
-    public static function fromResponse(int $status, string $body): self
+    /**
+     * @param string $requestIdHeader the `X-Request-Id` response header, used when the body
+     *                                carries no `request_id` (a proxy's error has no Bird body)
+     */
+    public static function fromResponse(int $status, string $body, string $requestIdHeader = ''): self
     {
         $type = null;
         $errorCode = null;
@@ -63,17 +77,21 @@ final class ApiException extends BirdException
         $quota = null;
         $param = null;
         $details = [];
+        $requestId = $requestIdHeader !== '' ? $requestIdHeader : null;
+        $docUrl = null;
+        $vendorCode = null;
 
         $decoded = json_decode($body, true);
         if (is_array($decoded) && isset($decoded['error']) && is_array($decoded['error'])) {
             $error = $decoded['error'];
-            $type = isset($error['type']) && is_string($error['type']) ? $error['type'] : null;
-            $errorCode = isset($error['code']) && is_string($error['code']) ? $error['code'] : null;
-            if (isset($error['message']) && is_string($error['message'])) {
-                $message = $error['message'];
-            }
-            $remediation = isset($error['remediation']) && is_string($error['remediation']) ? $error['remediation'] : null;
-            $param = isset($error['param']) && is_string($error['param']) ? $error['param'] : null;
+            $type = self::wireString($error, 'type');
+            $errorCode = self::wireString($error, 'code');
+            $message = self::wireString($error, 'message') ?? $message;
+            $remediation = self::wireString($error, 'remediation');
+            $param = self::wireString($error, 'param');
+            $requestId = self::wireString($error, 'request_id') ?? $requestId;
+            $docUrl = self::wireString($error, 'doc_url');
+            $vendorCode = self::wireString($error, 'vendor_code');
 
             $serializer = new Serializer();
             $next = self::wireList($serializer, $error['next'] ?? null, NextAction::class);
@@ -82,7 +100,13 @@ final class ApiException extends BirdException
             $details = self::wireList($serializer, $error['details'] ?? null, ErrorDetail::class);
         }
 
-        return new self($message, $status, $type, $errorCode, $remediation, $next, $quota, $rateLimit, $param, $details);
+        return new self($message, $status, $type, $errorCode, $remediation, $next, $quota, $rateLimit, $param, $details, $requestId, $docUrl, $vendorCode);
+    }
+
+    /** @param array<mixed> $error */
+    private static function wireString(array $error, string $key): ?string
+    {
+        return isset($error[$key]) && is_string($error[$key]) ? $error[$key] : null;
     }
 
     /**
