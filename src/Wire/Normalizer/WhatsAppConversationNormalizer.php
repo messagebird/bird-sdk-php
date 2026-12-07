@@ -85,6 +85,12 @@ class WhatsAppConversationNormalizer implements DenormalizerInterface, Normalize
         elseif (\array_key_exists('last_message', $data) && $data['last_message'] === null) {
             $object->setLastMessage(null);
         }
+        if (\array_key_exists('last_referral', $data) && $data['last_referral'] !== null) {
+            $object->setLastReferral($data['last_referral']);
+        }
+        elseif (\array_key_exists('last_referral', $data) && $data['last_referral'] === null) {
+            $object->setLastReferral(null);
+        }
         if (\array_key_exists('unread_count', $data) && $data['unread_count'] !== null) {
             $object->setUnreadCount($data['unread_count']);
         }
@@ -150,6 +156,10 @@ class WhatsAppConversationNormalizer implements DenormalizerInterface, Normalize
             throw new \MessageBird\Exception\RequestValidationException('required field WhatsAppConversation.last_message missing');
         }
         $dataArray['last_message'] = $this->normalizer->normalize($data->getLastMessage(), 'json', $context);
+        if (!$data->isInitialized('lastReferral')) {
+            throw new \MessageBird\Exception\RequestValidationException('required field WhatsAppConversation.last_referral missing');
+        }
+        $dataArray['last_referral'] = $data->getLastReferral();
         if (!$data->isInitialized('unreadCount')) {
             throw new \MessageBird\Exception\RequestValidationException('required field WhatsAppConversation.unread_count missing');
         }

@@ -964,6 +964,10 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
         \MessageBird\Wire\Model\WhatsAppInteractive::class => \MessageBird\Wire\Normalizer\WhatsAppInteractiveNormalizer::class,
 
+        \MessageBird\Wire\Model\WhatsAppReferralMedia::class => \MessageBird\Wire\Normalizer\WhatsAppReferralMediaNormalizer::class,
+
+        \MessageBird\Wire\Model\WhatsAppReferral::class => \MessageBird\Wire\Normalizer\WhatsAppReferralNormalizer::class,
+
         \MessageBird\Wire\Model\WhatsAppInteractiveReply::class => \MessageBird\Wire\Normalizer\WhatsAppInteractiveReplyNormalizer::class,
 
         \MessageBird\Wire\Model\WhatsAppInteractiveReplyButton::class => \MessageBird\Wire\Normalizer\WhatsAppInteractiveReplyButtonNormalizer::class,
@@ -1001,6 +1005,8 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         \MessageBird\Wire\Model\WhatsAppMessageLocation::class => \MessageBird\Wire\Normalizer\WhatsAppMessageLocationNormalizer::class,
 
         \MessageBird\Wire\Model\WhatsAppMessageInteractive::class => \MessageBird\Wire\Normalizer\WhatsAppMessageInteractiveNormalizer::class,
+
+        \MessageBird\Wire\Model\WhatsAppMessageReferral::class => \MessageBird\Wire\Normalizer\WhatsAppMessageReferralNormalizer::class,
 
         \MessageBird\Wire\Model\WhatsAppMessageInteractiveReply::class => \MessageBird\Wire\Normalizer\WhatsAppMessageInteractiveReplyNormalizer::class,
 
@@ -1121,6 +1127,8 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         \MessageBird\Wire\Model\WhatsAppConversationServiceWindow::class => \MessageBird\Wire\Normalizer\WhatsAppConversationServiceWindowNormalizer::class,
 
         \MessageBird\Wire\Model\WhatsAppConversationLastMessage::class => \MessageBird\Wire\Normalizer\WhatsAppConversationLastMessageNormalizer::class,
+
+        \MessageBird\Wire\Model\WhatsAppConversationReferral::class => \MessageBird\Wire\Normalizer\WhatsAppConversationReferralNormalizer::class,
 
         \MessageBird\Wire\Model\WhatsAppConversation::class => \MessageBird\Wire\Normalizer\WhatsAppConversationNormalizer::class,
 
@@ -1282,6 +1290,14 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
         \MessageBird\Wire\Model\WhatsAppInboundStatsByPhoneNumberResponse::class => \MessageBird\Wire\Normalizer\WhatsAppInboundStatsByPhoneNumberResponseNormalizer::class,
 
+        \MessageBird\Wire\Model\WhatsAppInboundAdStatsPoint::class => \MessageBird\Wire\Normalizer\WhatsAppInboundAdStatsPointNormalizer::class,
+
+        \MessageBird\Wire\Model\WhatsAppInboundStatsByAdResponse::class => \MessageBird\Wire\Normalizer\WhatsAppInboundStatsByAdResponseNormalizer::class,
+
+        \MessageBird\Wire\Model\WhatsAppInboundPostStatsPoint::class => \MessageBird\Wire\Normalizer\WhatsAppInboundPostStatsPointNormalizer::class,
+
+        \MessageBird\Wire\Model\WhatsAppInboundStatsByPostResponse::class => \MessageBird\Wire\Normalizer\WhatsAppInboundStatsByPostResponseNormalizer::class,
+
         \MessageBird\Wire\Model\WhatsAppAgentNotificationError::class => \MessageBird\Wire\Normalizer\WhatsAppAgentNotificationErrorNormalizer::class,
 
         \MessageBird\Wire\Model\WhatsAppAgentNotification::class => \MessageBird\Wire\Normalizer\WhatsAppAgentNotificationNormalizer::class,
@@ -1291,6 +1307,10 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         \MessageBird\Wire\Model\WhatsAppAgentNotificationCreate::class => \MessageBird\Wire\Normalizer\WhatsAppAgentNotificationCreateNormalizer::class,
 
         \MessageBird\Wire\Model\WhatsAppNumberList::class => \MessageBird\Wire\Normalizer\WhatsAppNumberListNormalizer::class,
+
+        \MessageBird\Wire\Model\WhatsAppNumberCreate::class => \MessageBird\Wire\Normalizer\WhatsAppNumberCreateNormalizer::class,
+
+        \MessageBird\Wire\Model\WhatsAppNumberUpdate::class => \MessageBird\Wire\Normalizer\WhatsAppNumberUpdateNormalizer::class,
 
         \MessageBird\Wire\Model\WhatsAppNumberEvent::class => \MessageBird\Wire\Normalizer\WhatsAppNumberEventNormalizer::class,
 
@@ -3195,6 +3215,8 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \MessageBird\Wire\Model\WhatsAppInteractiveCard::class => false,
             \MessageBird\Wire\Model\WhatsAppInteractiveCardHeader::class => false,
             \MessageBird\Wire\Model\WhatsAppInteractive::class => false,
+            \MessageBird\Wire\Model\WhatsAppReferralMedia::class => false,
+            \MessageBird\Wire\Model\WhatsAppReferral::class => false,
             \MessageBird\Wire\Model\WhatsAppInteractiveReply::class => false,
             \MessageBird\Wire\Model\WhatsAppInteractiveReplyButton::class => false,
             \MessageBird\Wire\Model\WhatsAppInteractiveReplyList::class => false,
@@ -3214,6 +3236,7 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \MessageBird\Wire\Model\WhatsAppMessageDocument::class => false,
             \MessageBird\Wire\Model\WhatsAppMessageLocation::class => false,
             \MessageBird\Wire\Model\WhatsAppMessageInteractive::class => false,
+            \MessageBird\Wire\Model\WhatsAppMessageReferral::class => false,
             \MessageBird\Wire\Model\WhatsAppMessageInteractiveReply::class => false,
             \MessageBird\Wire\Model\WhatsAppMessageUnsupported::class => false,
             \MessageBird\Wire\Model\WhatsAppMessageList::class => false,
@@ -3274,6 +3297,7 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \MessageBird\Wire\Model\WhatsAppConversationRecipient::class => false,
             \MessageBird\Wire\Model\WhatsAppConversationServiceWindow::class => false,
             \MessageBird\Wire\Model\WhatsAppConversationLastMessage::class => false,
+            \MessageBird\Wire\Model\WhatsAppConversationReferral::class => false,
             \MessageBird\Wire\Model\WhatsAppConversation::class => false,
             \MessageBird\Wire\Model\WhatsAppConversationList::class => false,
             \MessageBird\Wire\Model\WhatsAppConversationUpdateRequest::class => false,
@@ -3354,11 +3378,17 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \MessageBird\Wire\Model\WhatsAppInboundStatsResponse::class => false,
             \MessageBird\Wire\Model\WhatsAppInboundPhoneNumberStatsPoint::class => false,
             \MessageBird\Wire\Model\WhatsAppInboundStatsByPhoneNumberResponse::class => false,
+            \MessageBird\Wire\Model\WhatsAppInboundAdStatsPoint::class => false,
+            \MessageBird\Wire\Model\WhatsAppInboundStatsByAdResponse::class => false,
+            \MessageBird\Wire\Model\WhatsAppInboundPostStatsPoint::class => false,
+            \MessageBird\Wire\Model\WhatsAppInboundStatsByPostResponse::class => false,
             \MessageBird\Wire\Model\WhatsAppAgentNotificationError::class => false,
             \MessageBird\Wire\Model\WhatsAppAgentNotification::class => false,
             \MessageBird\Wire\Model\WhatsAppAgentNotificationList::class => false,
             \MessageBird\Wire\Model\WhatsAppAgentNotificationCreate::class => false,
             \MessageBird\Wire\Model\WhatsAppNumberList::class => false,
+            \MessageBird\Wire\Model\WhatsAppNumberCreate::class => false,
+            \MessageBird\Wire\Model\WhatsAppNumberUpdate::class => false,
             \MessageBird\Wire\Model\WhatsAppNumberEvent::class => false,
             \MessageBird\Wire\Model\WhatsAppNumberEventList::class => false,
             \MessageBird\Wire\Model\WhatsAppNumberProfile::class => false,

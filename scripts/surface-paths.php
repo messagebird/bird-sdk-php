@@ -195,6 +195,8 @@ return [
     "/v1/whatsapp/stats/inbound/daily",
     "/v1/whatsapp/stats/inbound/hourly",
     "/v1/whatsapp/stats/inbound/phone-numbers",
+    "/v1/whatsapp/stats/inbound/ads",
+    "/v1/whatsapp/stats/inbound/posts",
     "/v1/voice/calls",
     "/v1/voice/calls/{call_id}/recordings",
     "/v1/voice/calls/{call_id}/transcript",

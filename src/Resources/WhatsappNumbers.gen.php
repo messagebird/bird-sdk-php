@@ -9,9 +9,11 @@ namespace MessageBird\Resources;
 use MessageBird\Core\Page;
 use MessageBird\RequestOptions;
 use MessageBird\Wire\Model\WhatsAppNumber;
+use MessageBird\Wire\Model\WhatsAppNumberCreate;
 use MessageBird\Wire\Model\WhatsAppNumberEvent;
 use MessageBird\Wire\Model\WhatsAppNumberEventList;
 use MessageBird\Wire\Model\WhatsAppNumberList;
+use MessageBird\Wire\Model\WhatsAppNumberUpdate;
 
 class WhatsappNumbersBase extends Resource
 {
@@ -85,5 +87,48 @@ class WhatsappNumbersBase extends Resource
                 return $page->getNextCursor();
             },
         );
+    }
+
+    /**
+     * Connect a number the workspace already holds to WhatsApp. Take the number's id from `numbers.list`, where a connectable number is a dedicated one (`nda_` prefix) that can receive a text or a call; WhatsApp proves ownership for you, so no verification code is asked for. The number comes back `preparing` and takes a couple of minutes. Read it back with `whatsapp.numbers.get` until it reports `awaiting_signup`, at which point it carries `finish_setup_url` (a browser flow behind an OAuth screen that a person must complete, and that no operation here can substitute for). `failed` means it could not be prepared and `error` says why. A number held with another provider connects in the dashboard; see [WhatsApp numbers](https://bird.com/docs/guides/whatsapp/numbers/overview). [Coexistence](https://bird.com/docs/guides/whatsapp/coexistence) connects a WhatsApp Business app number while the app keeps working on the same number; standard setup connects a number without keeping any WhatsApp app active. A number in personal WhatsApp either moves to the WhatsApp Business app for coexistence, or has its WhatsApp account deleted before standard setup, after which it no longer works in WhatsApp.
+     *
+     * @example Connect a number you hold with Bird
+     * $number = $bird->whatsapp->numbers->create(
+     *     (new WhatsAppNumberCreate())
+     *         ->setNumberId('nda_01krdgeqcxet5s7t44vh8rt9mg')
+     *         ->setName('Support US'),
+     * );
+     * // preparing; read it back until awaiting_signup, then open finish_setup_url.
+     * echo $number->getId(), ' ', $number->getStatus(), "\n";
+     */
+    public function create(WhatsAppNumberCreate $params, ?RequestOptions $options = null): WhatsAppNumber
+    {
+        return $this->single('POST', '/v1/whatsapp/numbers', WhatsAppNumber::class, $params, null, $options);
+    }
+
+    /**
+     * Change your workspace's own label for a WhatsApp number your workspace connected, or turn conversations on or off for it. A `system` number Bird connected on your behalf cannot be updated. Turning conversations off fails while the number is also on the WhatsApp Business app.
+     *
+     * @example Rename a number or turn conversations on
+     * $number = $bird->whatsapp->numbers->update(
+     *     'wan_01krdgeqcxet5s7t44vh8rt9mg',
+     *     (new WhatsAppNumberUpdate())->setName('Support US')->setConversationsEnabled(true),
+     * );
+     * echo $number->getName(), ' ', var_export($number->getConversationsEnabled(), true), "\n";
+     */
+    public function update(string $numberId, WhatsAppNumberUpdate $params, ?RequestOptions $options = null): WhatsAppNumber
+    {
+        return $this->single('PATCH', '/v1/whatsapp/numbers/' . rawurlencode($numberId), WhatsAppNumber::class, $params, null, $options);
+    }
+
+    /**
+     * Disconnect a WhatsApp number from the workspace so it can no longer send.
+     *
+     * @example Disconnect a number
+     * $bird->whatsapp->numbers->delete('wan_01krdgeqcxet5s7t44vh8rt9mg');
+     */
+    public function delete(string $numberId, ?RequestOptions $options = null): void
+    {
+        $this->none('DELETE', '/v1/whatsapp/numbers/' . rawurlencode($numberId), null, null, $options);
     }
 }

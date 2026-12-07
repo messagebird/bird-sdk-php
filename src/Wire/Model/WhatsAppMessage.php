@@ -104,6 +104,13 @@ class WhatsAppMessage
      */
     protected $inReplyToMessageId;
     /**
+     * The Click-to-WhatsApp ad or post the contact tapped before sending this message. Present only on the inbound message sent from it. Later messages in the conversation have none, and another tap sends a new one.
+     * 
+     *
+     * @var WhatsAppMessageReferral|null
+     */
+    protected $referral;
+    /**
      * What the contact tapped, on a message answering an interactive message or a template's quick-reply button. Inbound only.
      * 
      *
@@ -574,6 +581,29 @@ class WhatsAppMessage
     {
         $this->initialized['inReplyToMessageId'] = true;
         $this->inReplyToMessageId = $inReplyToMessageId;
+        return $this;
+    }
+    /**
+     * The Click-to-WhatsApp ad or post the contact tapped before sending this message. Present only on the inbound message sent from it. Later messages in the conversation have none, and another tap sends a new one.
+     * 
+     *
+     * @return WhatsAppMessageReferral|null
+     */
+    public function getReferral(): ?WhatsAppMessageReferral
+    {
+        return $this->referral;
+    }
+    /**
+     * The Click-to-WhatsApp ad or post the contact tapped before sending this message. Present only on the inbound message sent from it. Later messages in the conversation have none, and another tap sends a new one.
+     *
+     * @param WhatsAppMessageReferral|WhatsAppReferral|array|null $referral
+     *
+     * @return self
+     */
+    public function setReferral($referral): self
+    {
+        $this->initialized['referral'] = true;
+        $this->referral = \MessageBird\Core\ModelWrapper::normalize($referral, WhatsAppMessageReferral::class);
         return $this;
     }
     /**

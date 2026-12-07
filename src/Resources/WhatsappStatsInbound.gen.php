@@ -7,7 +7,9 @@ declare(strict_types=1);
 namespace MessageBird\Resources;
 
 use MessageBird\RequestOptions;
+use MessageBird\Wire\Model\WhatsAppInboundStatsByAdResponse;
 use MessageBird\Wire\Model\WhatsAppInboundStatsByPhoneNumberResponse;
+use MessageBird\Wire\Model\WhatsAppInboundStatsByPostResponse;
 use MessageBird\Wire\Model\WhatsAppInboundStatsResponse;
 use MessageBird\Wire\Model\WhatsAppInboundStatsSummaryResponse;
 
@@ -76,5 +78,39 @@ final class WhatsappStatsInbound extends Resource
     public function byPhoneNumber(?array $query = null, ?RequestOptions $options = null): WhatsAppInboundStatsByPhoneNumberResponse
     {
         return $this->single('GET', '/v1/whatsapp/stats/inbound/phone-numbers', WhatsAppInboundStatsByPhoneNumberResponse::class, null, $query, $options);
+    }
+
+    /**
+     * Received WhatsApp message counts grouped by the Click-to-WhatsApp ad that started them, ranked by volume. Use it to see which ads bring customers into a conversation. Only referrals with `source_type` `ad` and an ad ID count. A `post` referral counts in the by-post breakdown instead. Each row names the ad's Meta ID and, when Meta sent one, its newest headline. Narrow to one receiving number with `phone_number`. Cap the rows with `limit` (default 50, max 200).
+     *
+     * @param array<string, mixed>|null $query query parameters (untyped for now)
+     *
+     * @example Which ad started the conversations
+     * // A "post" referral counts in the by-post breakdown instead.
+     * $inboundByAd = $bird->whatsapp->stats->inbound->byAd(['from' => '2026-11-04', 'to' => '2026-12-04']);
+     * foreach ($inboundByAd->getData() ?? [] as $row) {
+     *     echo $row->getAdId(), ' ', $row->getHeadline(), ' ', $row->getReceived(), PHP_EOL;
+     * }
+     */
+    public function byAd(?array $query = null, ?RequestOptions $options = null): WhatsAppInboundStatsByAdResponse
+    {
+        return $this->single('GET', '/v1/whatsapp/stats/inbound/ads', WhatsAppInboundStatsByAdResponse::class, null, $query, $options);
+    }
+
+    /**
+     * Received WhatsApp message counts grouped by the post that started them, ranked by volume. Use it to see which posts bring customers into a conversation. Each row names the post's Meta ID and, when Meta sent one, its newest headline. Ads are counted by the by-ad breakdown, not here. Narrow to one receiving number with `phone_number`. Cap the rows with `limit` (default 50, max 200).
+     *
+     * @param array<string, mixed>|null $query query parameters (untyped for now)
+     *
+     * @example Which post started the conversations
+     * // Only referrals with source_type "post" count. Ads are in the by-ad breakdown.
+     * $inboundByPost = $bird->whatsapp->stats->inbound->byPost(['from' => '2026-11-04', 'to' => '2026-12-04']);
+     * foreach ($inboundByPost->getData() ?? [] as $row) {
+     *     echo $row->getPostId(), ' ', $row->getHeadline(), ' ', $row->getReceived(), PHP_EOL;
+     * }
+     */
+    public function byPost(?array $query = null, ?RequestOptions $options = null): WhatsAppInboundStatsByPostResponse
+    {
+        return $this->single('GET', '/v1/whatsapp/stats/inbound/posts', WhatsAppInboundStatsByPostResponse::class, null, $query, $options);
     }
 }

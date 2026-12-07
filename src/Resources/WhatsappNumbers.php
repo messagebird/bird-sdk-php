@@ -7,8 +7,8 @@ namespace MessageBird\Resources;
 use MessageBird\Bird;
 
 /**
- * The WhatsApp numbers this workspace can send from. The number reads are
- * generated on WhatsappNumbersBase; this parent adds the nested resource
+ * The WhatsApp numbers this workspace can send from. The number operations
+ * are generated on WhatsappNumbersBase; this parent adds the nested resource
  * reached as `$bird->whatsapp->numbers->profile`, the business profile
  * WhatsApp shows to people a number messages.
  */

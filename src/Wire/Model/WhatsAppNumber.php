@@ -19,6 +19,13 @@ class WhatsAppNumber
      */
     protected $id;
     /**
+     * Whether Bird keeps a conversation for every contact or group this number messages. While it is on, each thread appears in the conversation list with its unread count, labels and most recent message. Turning it off stops new conversations from being kept and stops existing ones from being updated; it deletes nothing. Existing conversations and their labels stay as they are, and only their messages expire.
+     * 
+     *
+     * @var bool|null
+     */
+    protected $conversationsEnabled;
+    /**
      * The WhatsApp Business Account this number is connected under. Present only for a number your workspace connected itself.
      * 
      *
@@ -181,6 +188,29 @@ class WhatsAppNumber
     {
         $this->initialized['id'] = true;
         $this->id = $id;
+        return $this;
+    }
+    /**
+     * Whether Bird keeps a conversation for every contact or group this number messages. While it is on, each thread appears in the conversation list with its unread count, labels and most recent message. Turning it off stops new conversations from being kept and stops existing ones from being updated; it deletes nothing. Existing conversations and their labels stay as they are, and only their messages expire.
+     * 
+     *
+     * @return bool|null
+     */
+    public function getConversationsEnabled(): ?bool
+    {
+        return $this->conversationsEnabled;
+    }
+    /**
+     * Whether Bird keeps a conversation for every contact or group this number messages. While it is on, each thread appears in the conversation list with its unread count, labels and most recent message. Turning it off stops new conversations from being kept and stops existing ones from being updated; it deletes nothing. Existing conversations and their labels stay as they are, and only their messages expire.
+     *
+     * @param bool|null $conversationsEnabled
+     *
+     * @return self
+     */
+    public function setConversationsEnabled(?bool $conversationsEnabled): self
+    {
+        $this->initialized['conversationsEnabled'] = true;
+        $this->conversationsEnabled = $conversationsEnabled;
         return $this;
     }
     /**

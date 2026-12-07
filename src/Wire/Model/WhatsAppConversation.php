@@ -66,6 +66,13 @@ class WhatsAppConversation
      */
     protected $lastMessage;
     /**
+     * The newest Click-to-WhatsApp referral in this conversation, kept when a later message has none. Another ad or post tap replaces it. Null when no message in the conversation came from one, and for group conversations.
+     * 
+     *
+     * @var mixed|null
+     */
+    protected $lastReferral;
+    /**
      * Number of inbound messages the workspace has not acknowledged. Shared across the workspace. Sending a reply does not mark messages read.
      * 
      *
@@ -264,6 +271,29 @@ class WhatsAppConversation
     {
         $this->initialized['lastMessage'] = true;
         $this->lastMessage = $lastMessage;
+        return $this;
+    }
+    /**
+     * The newest Click-to-WhatsApp referral in this conversation, kept when a later message has none. Another ad or post tap replaces it. Null when no message in the conversation came from one, and for group conversations.
+     * 
+     *
+     * @return mixed
+     */
+    public function getLastReferral()
+    {
+        return $this->lastReferral;
+    }
+    /**
+     * The newest Click-to-WhatsApp referral in this conversation, kept when a later message has none. Another ad or post tap replaces it. Null when no message in the conversation came from one, and for group conversations.
+     *
+     * @param mixed $lastReferral
+     *
+     * @return self
+     */
+    public function setLastReferral($lastReferral): self
+    {
+        $this->initialized['lastReferral'] = true;
+        $this->lastReferral = $lastReferral;
         return $this;
     }
     /**

@@ -131,6 +131,12 @@ class WhatsAppMessageNormalizer implements DenormalizerInterface, NormalizerInte
         elseif (\array_key_exists('in_reply_to_message_id', $data) && $data['in_reply_to_message_id'] === null) {
             $object->setInReplyToMessageId(null);
         }
+        if (\array_key_exists('referral', $data) && $data['referral'] !== null) {
+            $object->setReferral($this->denormalizer->denormalize($data['referral'], \MessageBird\Wire\Model\WhatsAppMessageReferral::class, 'json', $context));
+        }
+        elseif (\array_key_exists('referral', $data) && $data['referral'] === null) {
+            $object->setReferral(null);
+        }
         if (\array_key_exists('interactive_reply', $data) && $data['interactive_reply'] !== null) {
             $object->setInteractiveReply($this->denormalizer->denormalize($data['interactive_reply'], \MessageBird\Wire\Model\WhatsAppMessageInteractiveReply::class, 'json', $context));
         }

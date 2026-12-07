@@ -37,6 +37,9 @@ class WhatsAppNumberNormalizer implements DenormalizerInterface, NormalizerInter
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
+        if (\array_key_exists('conversations_enabled', $data) && \is_int($data['conversations_enabled'])) {
+            $data['conversations_enabled'] = (bool) $data['conversations_enabled'];
+        }
         if (\array_key_exists('is_official_business_account', $data) && \is_int($data['is_official_business_account'])) {
             $data['is_official_business_account'] = (bool) $data['is_official_business_account'];
         }
@@ -48,6 +51,12 @@ class WhatsAppNumberNormalizer implements DenormalizerInterface, NormalizerInter
         }
         elseif (\array_key_exists('id', $data) && $data['id'] === null) {
             $object->setId(null);
+        }
+        if (\array_key_exists('conversations_enabled', $data) && $data['conversations_enabled'] !== null) {
+            $object->setConversationsEnabled($data['conversations_enabled']);
+        }
+        elseif (\array_key_exists('conversations_enabled', $data) && $data['conversations_enabled'] === null) {
+            $object->setConversationsEnabled(null);
         }
         if (\array_key_exists('waba', $data) && $data['waba'] !== null) {
             $object->setWaba($data['waba']);
@@ -184,6 +193,9 @@ class WhatsAppNumberNormalizer implements DenormalizerInterface, NormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if ($data->isInitialized('conversationsEnabled') && null !== $data->getConversationsEnabled()) {
+            $dataArray['conversations_enabled'] = $data->getConversationsEnabled();
+        }
         return $dataArray;
     }
     public function getSupportedTypes(?string $format = null): array

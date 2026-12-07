@@ -19,6 +19,8 @@ use MessageBird\Wire\Model\WhatsAppGroupPinnedMessageCreate;
 use MessageBird\Wire\Model\WhatsAppGroupUpdate;
 use MessageBird\Wire\Model\WhatsAppKeywordRuleCreate;
 use MessageBird\Wire\Model\WhatsAppKeywordRuleUpdate;
+use MessageBird\Wire\Model\WhatsAppNumberCreate;
+use MessageBird\Wire\Model\WhatsAppNumberUpdate;
 use MessageBird\Wire\Model\WhatsAppReactionUpsert;
 use MessageBird\Wire\Model\WhatsAppReadReceiptRequest;
 use MessageBird\Wire\Model\WhatsAppSuppressionCreate;
@@ -119,6 +121,18 @@ foreach ($inboundHourly->getData() ?? [] as $point) {
 $inboundByPhoneNumber = $bird->whatsapp->stats->inbound->byPhoneNumber(['from' => '2026-05-01', 'to' => '2026-05-31']);
 foreach ($inboundByPhoneNumber->getData() ?? [] as $row) {
     echo $row->getPhoneNumber(), ' ', $row->getReceived(), PHP_EOL;
+}
+
+// A "post" referral counts in the by-post breakdown instead.
+$inboundByAd = $bird->whatsapp->stats->inbound->byAd(['from' => '2026-11-04', 'to' => '2026-12-04']);
+foreach ($inboundByAd->getData() ?? [] as $row) {
+    echo $row->getAdId(), ' ', $row->getHeadline(), ' ', $row->getReceived(), PHP_EOL;
+}
+
+// Only referrals with source_type "post" count. Ads are in the by-ad breakdown.
+$inboundByPost = $bird->whatsapp->stats->inbound->byPost(['from' => '2026-11-04', 'to' => '2026-12-04']);
+foreach ($inboundByPost->getData() ?? [] as $row) {
+    echo $row->getPostId(), ' ', $row->getHeadline(), ' ', $row->getReceived(), PHP_EOL;
 }
 
 $media = $bird->whatsapp->messages->media('wam_01kya19eknftrs2s6p82asmvnh', 'waf_01kyb2m4xq7whs0d8n3prv6tez');
@@ -271,6 +285,22 @@ foreach ($bird->whatsapp->numbers->list(['status' => ['connected']]) as $number)
 
 $number = $bird->whatsapp->numbers->get('wan_01krdgeqcxet5s7t44vh8rt9mg');
 echo $number->getStatus(), ' ', $number->getQualityRating(), "\n";
+
+$number = $bird->whatsapp->numbers->create(
+    (new WhatsAppNumberCreate())
+        ->setNumberId('nda_01krdgeqcxet5s7t44vh8rt9mg')
+        ->setName('Support US'),
+);
+// preparing; read it back until awaiting_signup, then open finish_setup_url.
+echo $number->getId(), ' ', $number->getStatus(), "\n";
+
+$number = $bird->whatsapp->numbers->update(
+    'wan_01krdgeqcxet5s7t44vh8rt9mg',
+    (new WhatsAppNumberUpdate())->setName('Support US')->setConversationsEnabled(true),
+);
+echo $number->getName(), ' ', var_export($number->getConversationsEnabled(), true), "\n";
+
+$bird->whatsapp->numbers->delete('wan_01krdgeqcxet5s7t44vh8rt9mg');
 
 $profile = $bird->whatsapp->numbers->profile->get('wan_01krdgeqcxet5s7t44vh8rt9mg');
 echo $profile->getDisplayName(), ' ', $profile->getDescription(), "\n";
