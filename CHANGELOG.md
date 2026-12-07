@@ -2,6 +2,10 @@
 
 All notable changes to `messagebird/sdk` are documented here. Versions are assigned by the surface changeset tooling; do not hand-edit this file.
 
+## 0.139.0
+
+- Listing WhatsApp numbers now accepts `q` to search by name or number, a repeatable `quality_rating` filter, and `sort` by `name`, `phone_number`, or `quality_rating`.
+
 ## 0.138.0
 
 - Listing outbound call rates gains a `number` filter, which returns the rates for a call to one dialled number.

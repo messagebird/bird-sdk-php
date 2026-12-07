@@ -46,6 +46,12 @@ class AMBTemplateLanguage
      */
     protected $signIn;
     /**
+     * Stored Apple Pay message. Includes its `{{ variable }}` placeholders.
+     *
+     * @var AMBTemplateLanguageApplePay|null
+     */
+    protected $applePay;
+    /**
      * This language's revision counter, used for concurrent-edit checks on draft writes.
      *
      * @var int|null
@@ -172,6 +178,28 @@ class AMBTemplateLanguage
     {
         $this->initialized['signIn'] = true;
         $this->signIn = \MessageBird\Core\ModelWrapper::normalize($signIn, AMBTemplateLanguageSignIn::class);
+        return $this;
+    }
+    /**
+     * Stored Apple Pay message. Includes its `{{ variable }}` placeholders.
+     *
+     * @return AMBTemplateLanguageApplePay|null
+     */
+    public function getApplePay(): ?AMBTemplateLanguageApplePay
+    {
+        return $this->applePay;
+    }
+    /**
+     * Stored Apple Pay message. Includes its `{{ variable }}` placeholders.
+     *
+     * @param AMBTemplateLanguageApplePay|AMBApplePayMessage|array|null $applePay
+     *
+     * @return self
+     */
+    public function setApplePay($applePay): self
+    {
+        $this->initialized['applePay'] = true;
+        $this->applePay = \MessageBird\Core\ModelWrapper::normalize($applePay, AMBTemplateLanguageApplePay::class);
         return $this;
     }
     /**

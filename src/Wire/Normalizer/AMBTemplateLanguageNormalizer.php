@@ -67,6 +67,12 @@ class AMBTemplateLanguageNormalizer implements DenormalizerInterface, Normalizer
         elseif (\array_key_exists('sign_in', $data) && $data['sign_in'] === null) {
             $object->setSignIn(null);
         }
+        if (\array_key_exists('apple_pay', $data) && $data['apple_pay'] !== null) {
+            $object->setApplePay($this->denormalizer->denormalize($data['apple_pay'], \MessageBird\Wire\Model\AMBTemplateLanguageApplePay::class, 'json', $context));
+        }
+        elseif (\array_key_exists('apple_pay', $data) && $data['apple_pay'] === null) {
+            $object->setApplePay(null);
+        }
         if (\array_key_exists('revision', $data) && $data['revision'] !== null) {
             $object->setRevision($data['revision']);
         }

@@ -82,7 +82,7 @@ class AMBTemplate
      */
     protected $category;
     /**
-     * Derived message classification for filtering and statistics. Send requests use the `text`, `rich_link` and `interactive` keys. `apple_pay` and `authenticate` appear on existing messages. Sends do not accept them, and templates do not accept `apple_pay`. A sign-in message template has the kind `authenticate`.
+     * Derived message classification for filtering and statistics. Send requests use the `text`, `rich_link` and `interactive` keys. `apple_pay` and `authenticate` appear on existing messages. Sends do not accept them. A sign-in message template has the kind `authenticate`, and an Apple Pay message template has the kind `apple_pay`.
      * 
      * - text: Text, optionally with a subject.
      * - attachment: One or more files, images, audio clips, or videos.
@@ -93,7 +93,7 @@ class AMBTemplate
      * - form: A multi-page form.
      * - imessage_app: A custom iMessage app interaction on a compatible device.
      * - interactive: An opaque interactive reference whose subtype is unknown.
-     * - apple_pay: An Apple Pay request, or the customer's response to one. Apple Pay requests are in preview.
+     * - apple_pay: An Apple Pay request, the customer's response to one, or an Apple Pay message template. Apple Pay requests are in preview.
      * - authenticate: A sign-in request, the customer's response to one, or a sign-in message template.
      *
      * @var string|null
@@ -393,7 +393,7 @@ class AMBTemplate
         return $this;
     }
     /**
-     * Derived message classification for filtering and statistics. Send requests use the `text`, `rich_link` and `interactive` keys. `apple_pay` and `authenticate` appear on existing messages. Sends do not accept them, and templates do not accept `apple_pay`. A sign-in message template has the kind `authenticate`.
+     * Derived message classification for filtering and statistics. Send requests use the `text`, `rich_link` and `interactive` keys. `apple_pay` and `authenticate` appear on existing messages. Sends do not accept them. A sign-in message template has the kind `authenticate`, and an Apple Pay message template has the kind `apple_pay`.
      * 
      * - text: Text, optionally with a subject.
      * - attachment: One or more files, images, audio clips, or videos.
@@ -404,7 +404,7 @@ class AMBTemplate
      * - form: A multi-page form.
      * - imessage_app: A custom iMessage app interaction on a compatible device.
      * - interactive: An opaque interactive reference whose subtype is unknown.
-     * - apple_pay: An Apple Pay request, or the customer's response to one. Apple Pay requests are in preview.
+     * - apple_pay: An Apple Pay request, the customer's response to one, or an Apple Pay message template. Apple Pay requests are in preview.
      * - authenticate: A sign-in request, the customer's response to one, or a sign-in message template.
      *
      * @return string|null
@@ -414,7 +414,7 @@ class AMBTemplate
         return $this->contentKind;
     }
     /**
-    * Derived message classification for filtering and statistics. Send requests use the `text`, `rich_link` and `interactive` keys. `apple_pay` and `authenticate` appear on existing messages. Sends do not accept them, and templates do not accept `apple_pay`. A sign-in message template has the kind `authenticate`.
+    * Derived message classification for filtering and statistics. Send requests use the `text`, `rich_link` and `interactive` keys. `apple_pay` and `authenticate` appear on existing messages. Sends do not accept them. A sign-in message template has the kind `authenticate`, and an Apple Pay message template has the kind `apple_pay`.
     
     - text: Text, optionally with a subject.
     - attachment: One or more files, images, audio clips, or videos.
@@ -425,7 +425,7 @@ class AMBTemplate
     - form: A multi-page form.
     - imessage_app: A custom iMessage app interaction on a compatible device.
     - interactive: An opaque interactive reference whose subtype is unknown.
-    - apple_pay: An Apple Pay request, or the customer's response to one. Apple Pay requests are in preview.
+    - apple_pay: An Apple Pay request, the customer's response to one, or an Apple Pay message template. Apple Pay requests are in preview.
     - authenticate: A sign-in request, the customer's response to one, or a sign-in message template.
     *
     * @param string|null $contentKind

@@ -1520,6 +1520,12 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
         \MessageBird\Wire\Model\AMBSignInMessage::class => \MessageBird\Wire\Normalizer\AMBSignInMessageNormalizer::class,
 
+        \MessageBird\Wire\Model\AMBApplePayReceivedMessage::class => \MessageBird\Wire\Normalizer\AMBApplePayReceivedMessageNormalizer::class,
+
+        \MessageBird\Wire\Model\AMBApplePayReplyMessage::class => \MessageBird\Wire\Normalizer\AMBApplePayReplyMessageNormalizer::class,
+
+        \MessageBird\Wire\Model\AMBApplePayMessage::class => \MessageBird\Wire\Normalizer\AMBApplePayMessageNormalizer::class,
+
         \MessageBird\Wire\Model\AMBTemplate::class => \MessageBird\Wire\Normalizer\AMBTemplateNormalizer::class,
 
         \MessageBird\Wire\Model\AMBTemplateVersionSummary::class => \MessageBird\Wire\Normalizer\AMBTemplateVersionSummaryNormalizer::class,
@@ -1536,6 +1542,8 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
         \MessageBird\Wire\Model\AMBTemplateVersionLanguageSignIn::class => \MessageBird\Wire\Normalizer\AMBTemplateVersionLanguageSignInNormalizer::class,
 
+        \MessageBird\Wire\Model\AMBTemplateVersionLanguageApplePay::class => \MessageBird\Wire\Normalizer\AMBTemplateVersionLanguageApplePayNormalizer::class,
+
         \MessageBird\Wire\Model\AMBTemplateVersion::class => \MessageBird\Wire\Normalizer\AMBTemplateVersionNormalizer::class,
 
         \MessageBird\Wire\Model\AMBTemplateLanguageSummary::class => \MessageBird\Wire\Normalizer\AMBTemplateLanguageSummaryNormalizer::class,
@@ -1551,6 +1559,8 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         \MessageBird\Wire\Model\AMBTemplateLanguageInteractive::class => \MessageBird\Wire\Normalizer\AMBTemplateLanguageInteractiveNormalizer::class,
 
         \MessageBird\Wire\Model\AMBTemplateLanguageSignIn::class => \MessageBird\Wire\Normalizer\AMBTemplateLanguageSignInNormalizer::class,
+
+        \MessageBird\Wire\Model\AMBTemplateLanguageApplePay::class => \MessageBird\Wire\Normalizer\AMBTemplateLanguageApplePayNormalizer::class,
 
         \MessageBird\Wire\Model\WhatsAppBusinessPortfolio::class => \MessageBird\Wire\Normalizer\WhatsAppBusinessPortfolioNormalizer::class,
 
@@ -3463,6 +3473,9 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \MessageBird\Wire\Model\AMBTemplateSummary::class => false,
             \MessageBird\Wire\Model\AMBTemplateList::class => false,
             \MessageBird\Wire\Model\AMBSignInMessage::class => false,
+            \MessageBird\Wire\Model\AMBApplePayReceivedMessage::class => false,
+            \MessageBird\Wire\Model\AMBApplePayReplyMessage::class => false,
+            \MessageBird\Wire\Model\AMBApplePayMessage::class => false,
             \MessageBird\Wire\Model\AMBTemplate::class => false,
             \MessageBird\Wire\Model\AMBTemplateVersionSummary::class => false,
             \MessageBird\Wire\Model\AMBTemplateVersionList::class => false,
@@ -3471,6 +3484,7 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \MessageBird\Wire\Model\AMBTemplateVersionLanguageRichLink::class => false,
             \MessageBird\Wire\Model\AMBTemplateVersionLanguageInteractive::class => false,
             \MessageBird\Wire\Model\AMBTemplateVersionLanguageSignIn::class => false,
+            \MessageBird\Wire\Model\AMBTemplateVersionLanguageApplePay::class => false,
             \MessageBird\Wire\Model\AMBTemplateVersion::class => false,
             \MessageBird\Wire\Model\AMBTemplateLanguageSummary::class => false,
             \MessageBird\Wire\Model\AMBTemplateLanguageList::class => false,
@@ -3479,6 +3493,7 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \MessageBird\Wire\Model\AMBTemplateLanguageRichLink::class => false,
             \MessageBird\Wire\Model\AMBTemplateLanguageInteractive::class => false,
             \MessageBird\Wire\Model\AMBTemplateLanguageSignIn::class => false,
+            \MessageBird\Wire\Model\AMBTemplateLanguageApplePay::class => false,
             \MessageBird\Wire\Model\WhatsAppBusinessPortfolio::class => false,
             \MessageBird\Wire\Model\WhatsAppBusinessAccountBan::class => false,
             \MessageBird\Wire\Model\WhatsAppMetaHealthError::class => false,
