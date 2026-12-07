@@ -3,7 +3,7 @@
 namespace MessageBird\Wire\Model;
 
 /**
- * What your organization pays per minute for a call to the numbers of one breakout code, from one call zone. To find the rate for a call, find the breakout code of the dialled number in the prefixes download, then take the row with that code and the call's zone.
+ * What your organization pays per minute for a call to the numbers of one breakout code, from one call zone. To find the rate for a call, send the dialled number as `number` on the list, or find its breakout code in the prefixes download, then take the row with that code and the call's zone.
  */
 class BillingVoiceOutboundRate
 {

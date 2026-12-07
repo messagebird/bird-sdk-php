@@ -37,6 +37,9 @@ class ShareDomainDnsRequestNormalizer implements DenormalizerInterface, Normaliz
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
+        if (\array_key_exists('include_receiving', $data) && \is_int($data['include_receiving'])) {
+            $data['include_receiving'] = (bool) $data['include_receiving'];
+        }
         if (\array_key_exists('emails', $data) && $data['emails'] !== null) {
             $values = [];
             foreach ($data['emails'] as $value) {
@@ -46,6 +49,12 @@ class ShareDomainDnsRequestNormalizer implements DenormalizerInterface, Normaliz
         }
         elseif (\array_key_exists('emails', $data) && $data['emails'] === null) {
             $object->setEmails(null);
+        }
+        if (\array_key_exists('include_receiving', $data) && $data['include_receiving'] !== null) {
+            $object->setIncludeReceiving($data['include_receiving']);
+        }
+        elseif (\array_key_exists('include_receiving', $data) && $data['include_receiving'] === null) {
+            $object->setIncludeReceiving(null);
         }
         return $object;
     }
@@ -60,6 +69,9 @@ class ShareDomainDnsRequestNormalizer implements DenormalizerInterface, Normaliz
             $values[] = $value;
         }
         $dataArray['emails'] = $values;
+        if ($data->isInitialized('includeReceiving') && null !== $data->getIncludeReceiving()) {
+            $dataArray['include_receiving'] = $data->getIncludeReceiving();
+        }
         return $dataArray;
     }
     public function getSupportedTypes(?string $format = null): array

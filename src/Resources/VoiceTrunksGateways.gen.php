@@ -41,7 +41,7 @@ final class VoiceTrunksGateways extends Resource
     }
 
     /**
-     * Add an address for inbound call delivery. Enable inbound calling on the trunk first; a trunk supports up to 20 gateways.
+     * Add a gateway address to a trunk with DID delivery or outbound calling enabled. A trunk supports up to 20 gateways.
      *
      * @example Add a gateway to a trunk
      * $gateway = $bird->voice->trunks->gateways->create(
@@ -59,7 +59,7 @@ final class VoiceTrunksGateways extends Resource
     }
 
     /**
-     * Change an inbound gateway address, priority, or number formats. Omitted fields stay unchanged; an empty format restores E.164. Requires inbound calling enabled.
+     * Change a gateway address, priority, or number formats. Enable DID delivery or outbound calling on the trunk first.
      *
      * @example Change a gateway's priority
      * $gateway = $bird->voice->trunks->gateways->update(
@@ -73,7 +73,7 @@ final class VoiceTrunksGateways extends Resource
     }
 
     /**
-     * Remove an inbound gateway. Removing the last gateway stops new inbound delivery through the trunk. Requires inbound calling enabled.
+     * Remove a gateway from a trunk with DID delivery or outbound calling enabled. Calls that need this gateway lose that delivery target.
      *
      * @example Remove a gateway
      * $bird->voice->trunks->gateways->delete('TRUNK_ID', 'GATEWAY_ID');

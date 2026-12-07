@@ -36,10 +36,11 @@ class VoiceTrunkGatewayCreate
      * the characters `-_.!~*'()&=+$,;?/%#`. Use `{number}` at most once.
      * Other placeholders are rejected.
      * 
-     * With the upcoming inbound routing update, Bird sends the selected identity
-     * header (P-Asserted-Identity by default) when the value matches the
+     * When a number (DID) routes a call directly to this trunk, Bird sends
+     * the selected identity header (P-Asserted-Identity by default) when the value matches the
      * carrier-delivered caller, including its configured number format, or is an
      * E.164 number the workspace may present. Otherwise Bird omits the header.
+     * A Voice Sequence dialing this trunk can supply its own caller.
      * If your PBX screens callers, verify that it accepts an ordinary call
      * with the identity header absent before switching traffic.
      * 
@@ -119,10 +120,11 @@ class VoiceTrunkGatewayCreate
      * the characters `-_.!~*'()&=+$,;?/%#`. Use `{number}` at most once.
      * Other placeholders are rejected.
      * 
-     * With the upcoming inbound routing update, Bird sends the selected identity
-     * header (P-Asserted-Identity by default) when the value matches the
+     * When a number (DID) routes a call directly to this trunk, Bird sends
+     * the selected identity header (P-Asserted-Identity by default) when the value matches the
      * carrier-delivered caller, including its configured number format, or is an
      * E.164 number the workspace may present. Otherwise Bird omits the header.
+     * A Voice Sequence dialing this trunk can supply its own caller.
      * If your PBX screens callers, verify that it accepts an ordinary call
      * with the identity header absent before switching traffic.
      * 
@@ -143,10 +145,11 @@ class VoiceTrunkGatewayCreate
     the characters `-_.!~*'()&=+$,;?/%#`. Use `{number}` at most once.
     Other placeholders are rejected.
     
-    With the upcoming inbound routing update, Bird sends the selected identity
-    header (P-Asserted-Identity by default) when the value matches the
+    When a number (DID) routes a call directly to this trunk, Bird sends
+    the selected identity header (P-Asserted-Identity by default) when the value matches the
     carrier-delivered caller, including its configured number format, or is an
     E.164 number the workspace may present. Otherwise Bird omits the header.
+    A Voice Sequence dialing this trunk can supply its own caller.
     If your PBX screens callers, verify that it accepts an ordinary call
     with the identity header absent before switching traffic.
     

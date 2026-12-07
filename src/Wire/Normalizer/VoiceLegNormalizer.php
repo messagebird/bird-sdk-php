@@ -115,6 +115,12 @@ class VoiceLegNormalizer implements DenormalizerInterface, NormalizerInterface, 
         elseif (\array_key_exists('rejection_reason', $data) && $data['rejection_reason'] === null) {
             $object->setRejectionReason(null);
         }
+        if (\array_key_exists('no_route_cause', $data) && $data['no_route_cause'] !== null) {
+            $object->setNoRouteCause($data['no_route_cause']);
+        }
+        elseif (\array_key_exists('no_route_cause', $data) && $data['no_route_cause'] === null) {
+            $object->setNoRouteCause(null);
+        }
         if (\array_key_exists('route', $data) && $data['route'] !== null) {
             $object->setRoute($data['route']);
         }
