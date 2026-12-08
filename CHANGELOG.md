@@ -2,6 +2,10 @@
 
 All notable changes to `messagebird/sdk` are documented here. Versions are assigned by the surface changeset tooling; do not hand-edit this file.
 
+## 0.141.0
+
+- Add the `engagement` filter to listing email messages, to return only messages where a recipient opened, clicked, or unsubscribed.
+
 ## 0.140.0
 
 - Apple Messages template version and language reads gain `apple_pay`, the payment bubble, reply bubble, image and total label of an Apple Pay message template, and its `shipping_contact_fields`, `billing_contact_fields` and `fallback_url` checkout defaults.
