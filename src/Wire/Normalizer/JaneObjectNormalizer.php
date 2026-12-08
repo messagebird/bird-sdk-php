@@ -2238,6 +2238,8 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
         \MessageBird\Wire\Model\VoiceSessionCredential::class => \MessageBird\Wire\Normalizer\VoiceSessionCredentialNormalizer::class,
 
+        \MessageBird\Wire\Model\VoiceActor::class => \MessageBird\Wire\Normalizer\VoiceActorNormalizer::class,
+
         \MessageBird\Wire\Model\VoiceMediaQuality::class => \MessageBird\Wire\Normalizer\VoiceMediaQualityNormalizer::class,
 
         \MessageBird\Wire\Model\VoiceLegMediaPath::class => \MessageBird\Wire\Normalizer\VoiceLegMediaPathNormalizer::class,
@@ -3852,6 +3854,7 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \MessageBird\Wire\Model\VoiceParty::class => false,
             \MessageBird\Wire\Model\VoiceLegTranscriptCue::class => false,
             \MessageBird\Wire\Model\VoiceSessionCredential::class => false,
+            \MessageBird\Wire\Model\VoiceActor::class => false,
             \MessageBird\Wire\Model\VoiceMediaQuality::class => false,
             \MessageBird\Wire\Model\VoiceLegMediaPath::class => false,
             \MessageBird\Wire\Model\VoiceLegCost::class => false,

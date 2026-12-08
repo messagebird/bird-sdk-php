@@ -2,6 +2,10 @@
 
 All notable changes to `messagebird/sdk` are documented here. Versions are assigned by the surface changeset tooling; do not hand-edit this file.
 
+## 0.143.0
+
+- **Breaking:** a voice leg's `actor` is now typed VoiceActor instead of Actor, so update code that names the Actor type for it. VoiceActor has the same fields and adds the `sip_user` type for a leg placed from a SIP user's device.
+
 ## 0.142.0
 
 - Add the formatted `text` field to `VoiceCallTranscript` on `GET /v1/voice/calls/{call_id}/transcript`.

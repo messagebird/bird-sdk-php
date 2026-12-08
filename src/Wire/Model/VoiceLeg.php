@@ -49,7 +49,7 @@ class VoiceLeg
      */
     protected $overdialSuffix;
     /**
-     * Who placed the leg: the API key whose credentials it used, the integration acting for the workspace, or the user who placed it from a browser or the CLI. Absent when the leg was admitted only by its source IP address, or when no actor was recorded.
+     * Who placed the leg: the API key whose credentials it used, the integration acting for the workspace, the user who placed it from a browser or the CLI, or the SIP user whose device placed it. Absent when the leg was admitted only by its source IP address, or when no actor was recorded.
      *
      * @var VoiceLegActor|null
      */
@@ -311,7 +311,7 @@ class VoiceLeg
         return $this;
     }
     /**
-     * Who placed the leg: the API key whose credentials it used, the integration acting for the workspace, or the user who placed it from a browser or the CLI. Absent when the leg was admitted only by its source IP address, or when no actor was recorded.
+     * Who placed the leg: the API key whose credentials it used, the integration acting for the workspace, the user who placed it from a browser or the CLI, or the SIP user whose device placed it. Absent when the leg was admitted only by its source IP address, or when no actor was recorded.
      *
      * @return VoiceLegActor|null
      */
@@ -320,9 +320,9 @@ class VoiceLeg
         return $this->actor;
     }
     /**
-     * Who placed the leg: the API key whose credentials it used, the integration acting for the workspace, or the user who placed it from a browser or the CLI. Absent when the leg was admitted only by its source IP address, or when no actor was recorded.
+     * Who placed the leg: the API key whose credentials it used, the integration acting for the workspace, the user who placed it from a browser or the CLI, or the SIP user whose device placed it. Absent when the leg was admitted only by its source IP address, or when no actor was recorded.
      *
-     * @param VoiceLegActor|Actor|array|null $actor
+     * @param VoiceLegActor|VoiceActor|array|null $actor
      *
      * @return self
      */
