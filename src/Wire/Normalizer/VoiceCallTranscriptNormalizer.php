@@ -66,6 +66,12 @@ class VoiceCallTranscriptNormalizer implements DenormalizerInterface, Normalizer
         elseif (\array_key_exists('cues', $data) && $data['cues'] === null) {
             $object->setCues(null);
         }
+        if (\array_key_exists('text', $data) && $data['text'] !== null) {
+            $object->setText($data['text']);
+        }
+        elseif (\array_key_exists('text', $data) && $data['text'] === null) {
+            $object->setText(null);
+        }
         if (\array_key_exists('complete', $data) && $data['complete'] !== null) {
             $object->setComplete($data['complete']);
         }
@@ -103,6 +109,10 @@ class VoiceCallTranscriptNormalizer implements DenormalizerInterface, Normalizer
             $values_1[] = $this->normalizer->normalize($value_1, 'json', $context);
         }
         $dataArray['cues'] = $values_1;
+        if (!$data->isInitialized('text')) {
+            throw new \MessageBird\Exception\RequestValidationException('required field VoiceCallTranscript.text missing');
+        }
+        $dataArray['text'] = $data->getText();
         if (!$data->isInitialized('complete')) {
             throw new \MessageBird\Exception\RequestValidationException('required field VoiceCallTranscript.complete missing');
         }

@@ -29,6 +29,15 @@ class VoiceCallTranscript
      */
     protected $cues;
     /**
+     * The merged call transcript formatted as speaker-attributed lines in spoken
+     * order, prefixed with relative `[MM:SS]` (or `[H:MM:SS]`) timecodes when
+     * cues are timed. Empty string when the call has no cues.
+     * 
+     *
+     * @var string|null
+     */
+    protected $text;
+    /**
      * `false` when a stream's every transcription failed, or the read was cut
      * at its limit. `true` does not mean every stream has cues: a stream where
      * nothing was heard, one never transcribed, or one whose transcript has not
@@ -104,6 +113,34 @@ class VoiceCallTranscript
     {
         $this->initialized['cues'] = true;
         $this->cues = $cues;
+        return $this;
+    }
+    /**
+     * The merged call transcript formatted as speaker-attributed lines in spoken
+     * order, prefixed with relative `[MM:SS]` (or `[H:MM:SS]`) timecodes when
+     * cues are timed. Empty string when the call has no cues.
+     * 
+     *
+     * @return string|null
+     */
+    public function getText(): ?string
+    {
+        return $this->text;
+    }
+    /**
+    * The merged call transcript formatted as speaker-attributed lines in spoken
+    order, prefixed with relative `[MM:SS]` (or `[H:MM:SS]`) timecodes when
+    cues are timed. Empty string when the call has no cues.
+    
+    *
+    * @param string|null $text
+    *
+    * @return self
+    */
+    public function setText(?string $text): self
+    {
+        $this->initialized['text'] = true;
+        $this->text = $text;
         return $this;
     }
     /**
