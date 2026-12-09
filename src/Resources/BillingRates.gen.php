@@ -37,6 +37,10 @@ use MessageBird\Wire\Model\BillingVoiceInboundRate;
 use MessageBird\Wire\Model\BillingVoiceInboundRateList;
 use MessageBird\Wire\Model\BillingVoiceOutboundRate;
 use MessageBird\Wire\Model\BillingVoiceOutboundRateList;
+use MessageBird\Wire\Model\BillingWhatsAppCallingInboundRate;
+use MessageBird\Wire\Model\BillingWhatsAppCallingInboundRateList;
+use MessageBird\Wire\Model\BillingWhatsAppCallingOutboundRate;
+use MessageBird\Wire\Model\BillingWhatsAppCallingOutboundRateList;
 use MessageBird\Wire\Model\BillingWhatsAppOutboundRate;
 use MessageBird\Wire\Model\BillingWhatsAppOutboundRateList;
 
@@ -186,6 +190,66 @@ final class BillingRates extends Resource
             },
             static function (object $page): ?string {
                 \assert($page instanceof BillingWhatsAppOutboundRateList);
+
+                return $page->getNextCursor();
+            },
+        );
+    }
+
+    /**
+     * Read what you pay per minute to place an outbound (business-initiated) WhatsApp call, per destination country, in your organization's billing currency with your agreed prices applied, net of tax. transaction_amount is our call fee, passthrough_amount is Meta's fee for the destination country, and amount is their sum; increment is the billing step in seconds. Voice call handling is charged separately on the voice-features rate card. Filter by country_code to read one country.
+     *
+     * @param array<string, mixed>|null $query query parameters (untyped for now)
+     *
+     * @return Page<BillingWhatsAppCallingOutboundRate>
+     *
+     * @example Read what an outbound WhatsApp call to the United States costs
+     * foreach ($bird->billingRates->whatsappCallingOutbound(['country_code' => 'US']) as $rate) {
+     *     print_r($rate);
+     * }
+     */
+    public function whatsappCallingOutbound(?array $query = null, ?RequestOptions $options = null): Page
+    {
+        return $this->paginate(
+            BillingWhatsAppCallingOutboundRate::class,
+            fn (?string $cursor): BillingWhatsAppCallingOutboundRateList => $this->single('GET', '/v1/billing/rates/whatsapp-calling-outbound', BillingWhatsAppCallingOutboundRateList::class, null, $cursor === null ? ($query ?? []) : array_merge(array_diff_key($query ?? [], ['ending_before' => true]), ['starting_after' => $cursor]), $options),
+            static function (object $page): iterable {
+                \assert($page instanceof BillingWhatsAppCallingOutboundRateList);
+
+                return $page->getData() ?? [];
+            },
+            static function (object $page): ?string {
+                \assert($page instanceof BillingWhatsAppCallingOutboundRateList);
+
+                return $page->getNextCursor();
+            },
+        );
+    }
+
+    /**
+     * Read what you pay per minute to receive an inbound (user-initiated) WhatsApp call, whatever the caller's country, in your organization's billing currency with your agreed prices applied, net of tax. Meta charges no fee for inbound WhatsApp calls. increment is the billing step in seconds. Voice call handling is charged separately on the voice-features rate card.
+     *
+     * @param array<string, mixed>|null $query query parameters (untyped for now)
+     *
+     * @return Page<BillingWhatsAppCallingInboundRate>
+     *
+     * @example Read what an inbound WhatsApp call costs
+     * foreach ($bird->billingRates->whatsappCallingInbound() as $rate) {
+     *     print_r($rate);
+     * }
+     */
+    public function whatsappCallingInbound(?array $query = null, ?RequestOptions $options = null): Page
+    {
+        return $this->paginate(
+            BillingWhatsAppCallingInboundRate::class,
+            fn (?string $cursor): BillingWhatsAppCallingInboundRateList => $this->single('GET', '/v1/billing/rates/whatsapp-calling-inbound', BillingWhatsAppCallingInboundRateList::class, null, $cursor === null ? ($query ?? []) : array_merge(array_diff_key($query ?? [], ['ending_before' => true]), ['starting_after' => $cursor]), $options),
+            static function (object $page): iterable {
+                \assert($page instanceof BillingWhatsAppCallingInboundRateList);
+
+                return $page->getData() ?? [];
+            },
+            static function (object $page): ?string {
+                \assert($page instanceof BillingWhatsAppCallingInboundRateList);
 
                 return $page->getNextCursor();
             },

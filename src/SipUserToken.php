@@ -32,7 +32,8 @@ final class SipUserToken
      * @param string $secret the trunk signing key's 43-character base64url secret
      * @param int $keyNumber the signing key's `key_number`
      * @param string $trunkDomain the trunk's SIP domain, such as `<id>.trunk.eu1.sip.bird.com`
-     * @param string $externalId the SIP user's external ID; Bird creates the SIP user on its first registration
+     * @param string $externalId the SIP user's external ID; Bird creates the SIP user on its first registration.
+     *   It is signed in lowercase, so IDs that differ only by case are one SIP user: name it in lowercase everywhere else, such as in routing data
      * @param int $lifetimeSeconds from 300 to 604800
      *
      * @return array{wsUrl: string, sipUri: string, authId: string, password: string, expiresAt: string}

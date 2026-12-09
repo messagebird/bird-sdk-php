@@ -14,8 +14,9 @@ use MessageBird\Wire\Model\PhoneNumberLookupRequest;
 
 $bird = new Bird(getenv('BIRD_API_KEY') ?: '');
 
-// What is this number? The base lookup always answers the country, the serving
-// network and a coarse line type, and it always bills once.
+// What is this number? The base lookup always answers a coarse line type and
+// always bills once. The country is absent for a number in no single country,
+// such as a non-geographic range, and the serving network when none is known.
 $number = $bird->lookup->phoneNumber(
     (new PhoneNumberLookupRequest())
         ->setPhoneNumber('+31612345678')

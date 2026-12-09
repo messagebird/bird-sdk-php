@@ -2,6 +2,10 @@
 
 All notable changes to `messagebird/sdk` are documented here. Versions are assigned by the surface changeset tooling; do not hand-edit this file.
 
+## 0.145.0
+
+- Add outbound and inbound WhatsApp calling rate card reads under billing rates.
+
 ## 0.144.0
 
 - Add `SipUserToken::sign()`, which signs a SIP user token credential for a browser or app with a trunk signing key, without a request to Bird, and returns the WebSocket URL, SIP address, Auth ID, password and expiry the client connects with.

@@ -2384,6 +2384,14 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
         \MessageBird\Wire\Model\BillingWhatsAppOutboundRateList::class => \MessageBird\Wire\Normalizer\BillingWhatsAppOutboundRateListNormalizer::class,
 
+        \MessageBird\Wire\Model\BillingWhatsAppCallingOutboundRate::class => \MessageBird\Wire\Normalizer\BillingWhatsAppCallingOutboundRateNormalizer::class,
+
+        \MessageBird\Wire\Model\BillingWhatsAppCallingOutboundRateList::class => \MessageBird\Wire\Normalizer\BillingWhatsAppCallingOutboundRateListNormalizer::class,
+
+        \MessageBird\Wire\Model\BillingWhatsAppCallingInboundRate::class => \MessageBird\Wire\Normalizer\BillingWhatsAppCallingInboundRateNormalizer::class,
+
+        \MessageBird\Wire\Model\BillingWhatsAppCallingInboundRateList::class => \MessageBird\Wire\Normalizer\BillingWhatsAppCallingInboundRateListNormalizer::class,
+
         \MessageBird\Wire\Model\BillingOperatorNetwork::class => \MessageBird\Wire\Normalizer\BillingOperatorNetworkNormalizer::class,
 
         \MessageBird\Wire\Model\BillingOperatorNetworkList::class => \MessageBird\Wire\Normalizer\BillingOperatorNetworkListNormalizer::class,
@@ -3927,6 +3935,10 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \MessageBird\Wire\Model\BillingVoiceOutboundRateList::class => false,
             \MessageBird\Wire\Model\BillingWhatsAppOutboundRate::class => false,
             \MessageBird\Wire\Model\BillingWhatsAppOutboundRateList::class => false,
+            \MessageBird\Wire\Model\BillingWhatsAppCallingOutboundRate::class => false,
+            \MessageBird\Wire\Model\BillingWhatsAppCallingOutboundRateList::class => false,
+            \MessageBird\Wire\Model\BillingWhatsAppCallingInboundRate::class => false,
+            \MessageBird\Wire\Model\BillingWhatsAppCallingInboundRateList::class => false,
             \MessageBird\Wire\Model\BillingOperatorNetwork::class => false,
             \MessageBird\Wire\Model\BillingOperatorNetworkList::class => false,
             \MessageBird\Wire\Model\BillingWallet::class => false,

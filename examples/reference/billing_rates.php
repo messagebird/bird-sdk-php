@@ -34,6 +34,14 @@ foreach ($bird->billingRates->whatsappOutbound(['country_code' => 'US']) as $rat
     print_r($rate);
 }
 
+foreach ($bird->billingRates->whatsappCallingOutbound(['country_code' => 'US']) as $rate) {
+    print_r($rate);
+}
+
+foreach ($bird->billingRates->whatsappCallingInbound() as $rate) {
+    print_r($rate);
+}
+
 foreach ($bird->billingRates->voiceOutbound(['country_code' => 'US']) as $rate) {
     print_r($rate);
 }

@@ -291,6 +291,8 @@ return [
     "/v1/billing/rates/mms-outbound",
     "/v1/billing/rates/mms-inbound",
     "/v1/billing/rates/whatsapp-outbound",
+    "/v1/billing/rates/whatsapp-calling-outbound",
+    "/v1/billing/rates/whatsapp-calling-inbound",
     "/v1/billing/rates/voice-outbound",
     "/v1/billing/rates/voice-inbound",
     "/v1/billing/rates/voice-features",
