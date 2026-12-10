@@ -63,6 +63,12 @@ class AMBBusinessAccountSubmission
      */
     protected $decidedBy;
     /**
+     * The brand's public website sent with this attempt, as stored. Null for attempts submitted before the website was required.
+     *
+     * @var string|null
+     */
+    protected $businessWebsite;
+    /**
      * @var \DateTime|null
      */
     protected $createdAt;
@@ -274,6 +280,28 @@ class AMBBusinessAccountSubmission
     {
         $this->initialized['decidedBy'] = true;
         $this->decidedBy = $decidedBy;
+        return $this;
+    }
+    /**
+     * The brand's public website sent with this attempt, as stored. Null for attempts submitted before the website was required.
+     *
+     * @return string|null
+     */
+    public function getBusinessWebsite(): ?string
+    {
+        return $this->businessWebsite;
+    }
+    /**
+     * The brand's public website sent with this attempt, as stored. Null for attempts submitted before the website was required.
+     *
+     * @param string|null $businessWebsite
+     *
+     * @return self
+     */
+    public function setBusinessWebsite(?string $businessWebsite): self
+    {
+        $this->initialized['businessWebsite'] = true;
+        $this->businessWebsite = $businessWebsite;
         return $this;
     }
     /**

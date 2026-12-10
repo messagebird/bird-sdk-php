@@ -14,8 +14,7 @@ use MessageBird\Exception\BirdException;
  *
  * ```php
  * $credential = SipUserToken::sign(
- *     secret: getenv('BIRD_SIP_SIGNING_KEY_SECRET'),
- *     keyNumber: 1,
+ *     secret: getenv('BIRD_SIP_SIGNING_KEY'),
  *     trunkDomain: '01kxp5bb9qf878642atrf0xy5r.trunk.eu1.sip.bird.com',
  *     externalId: 'agent-1042',
  *     lifetimeSeconds: 3600,
@@ -29,8 +28,7 @@ final class SipUserToken
     private const BASE32 = 'abcdefghijklmnopqrstuvwxyz234567';
 
     /**
-     * @param string $secret the trunk signing key's 43-character base64url secret
-     * @param int $keyNumber the signing key's `key_number`
+     * @param string $secret the signing key's secret as shown when the key was created: `bsk_<key number>_<key>`
      * @param string $trunkDomain the trunk's SIP domain, such as `<id>.trunk.eu1.sip.bird.com`
      * @param string $externalId the SIP user's external ID; Bird creates the SIP user on its first registration.
      *   It is signed in lowercase, so IDs that differ only by case are one SIP user: name it in lowercase everywhere else, such as in routing data
@@ -41,12 +39,11 @@ final class SipUserToken
      */
     public static function sign(
         #[\SensitiveParameter] string $secret,
-        int $keyNumber,
         string $trunkDomain,
         string $externalId,
         int $lifetimeSeconds = 3600,
     ): array {
-        return self::signAt($secret, $keyNumber, $trunkDomain, $externalId, $lifetimeSeconds, time());
+        return self::signAt($secret, $trunkDomain, $externalId, $lifetimeSeconds, time());
     }
 
     /**
@@ -54,15 +51,11 @@ final class SipUserToken
      */
     private static function signAt(
         #[\SensitiveParameter] string $secret,
-        int $keyNumber,
         string $trunkDomain,
         string $externalId,
         int $lifetimeSeconds,
         int $issuedAt,
     ): array {
-        if ($keyNumber < 0 || $keyNumber > 65535) {
-            throw new BirdException('keyNumber must be from 0 to 65535.');
-        }
         if ($lifetimeSeconds < 300 || $lifetimeSeconds > 604800) {
             throw new BirdException('lifetimeSeconds must be from 300 to 604800.');
         }
@@ -76,11 +69,11 @@ final class SipUserToken
             throw new BirdException("trunkDomain must be a trunk's SIP domain, like <id>.trunk.eu1.sip.bird.com.");
         }
         $datacenter = $match[1];
-        $key = preg_match('/^[A-Za-z0-9_-]{43}$/', $secret) === 1
-            ? base64_decode(strtr($secret, '-_', '+/') . '=', true)
-            : false;
-        if ($key === false || strlen($key) !== 32) {
-            throw new BirdException("secret must be the signing key's 43-character base64url secret.");
+        $parsed = preg_match('/^bsk_([0-9]{1,5})_([A-Za-z0-9_-]{43})$/D', $secret, $m) === 1 ? $m : null;
+        $key = $parsed === null ? false : base64_decode(strtr($parsed[2], '-_', '+/') . '=', true);
+        $keyNumber = $parsed === null ? -1 : (int) $parsed[1];
+        if ($key === false || strlen($key) !== 32 || $keyNumber > 65535) {
+            throw new BirdException("secret must be the signing key's secret as shown when it was created: bsk_<key number>_<key>.");
         }
 
         $expiresAt = $issuedAt + $lifetimeSeconds;

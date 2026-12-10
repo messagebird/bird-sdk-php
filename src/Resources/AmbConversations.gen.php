@@ -15,6 +15,9 @@ use MessageBird\Wire\Model\AMBConversationList;
 use MessageBird\Wire\Model\AMBConversationTypingRequest;
 use MessageBird\Wire\Model\AMBMessage;
 use MessageBird\Wire\Model\AMBMessageList;
+use MessageBird\Wire\Model\AMBPayment;
+use MessageBird\Wire\Model\AMBPaymentCreate;
+use MessageBird\Wire\Model\AMBPaymentList;
 
 class AmbConversationsBase extends Resource
 {
@@ -91,6 +94,52 @@ class AmbConversationsBase extends Resource
     public function getAuthentication(string $conversationId, string $authenticationId, ?RequestOptions $options = null): AMBAuthentication
     {
         return $this->single('GET', '/v1/amb/conversations/' . rawurlencode($conversationId) . '/authentications/' . rawurlencode($authenticationId), AMBAuthentication::class, null, null, $options);
+    }
+
+    /**
+     * @example Example
+     * $payment = $bird->amb->conversations->requestPayment(
+     *     'acv_01krdgeqcxet5s7t44vh8rt9mg',
+     *     (new Model\AMBPaymentCreate())
+     *         ->setEnvironment('test')
+     *         ->setOrderReference('FL-4821')
+     *         ->setAmount('120.00')
+     *         ->setCurrencyCode('USD')
+     *         ->setDescription('Spring bouquet'),
+     * );
+     * echo $payment->getId(), ' ', $payment->getStatus();
+     */
+    public function requestPayment(string $conversationId, AMBPaymentCreate $params, ?RequestOptions $options = null): AMBPayment
+    {
+        return $this->single('POST', '/v1/amb/conversations/' . rawurlencode($conversationId) . '/payments', AMBPayment::class, $params, null, $options);
+    }
+
+    /**
+     * @param array<string, mixed>|null $query query parameters (untyped for now)
+     *
+     * @return Page<AMBPayment>
+     *
+     * @example Example
+     * foreach ($bird->amb->conversations->listPayments('acv_01krdgeqcxet5s7t44vh8rt9mg', ['limit' => '2']) as $item) {
+     *     var_dump($item);
+     * }
+     */
+    public function listPayments(string $conversationId, ?array $query = null, ?RequestOptions $options = null): Page
+    {
+        return $this->paginate(
+            AMBPayment::class,
+            fn (?string $cursor): AMBPaymentList => $this->single('GET', '/v1/amb/conversations/' . rawurlencode($conversationId) . '/payments', AMBPaymentList::class, null, $cursor === null ? ($query ?? []) : array_merge(array_diff_key($query ?? [], ['ending_before' => true]), ['starting_after' => $cursor]), $options),
+            static function (object $page): iterable {
+                \assert($page instanceof AMBPaymentList);
+
+                return $page->getData() ?? [];
+            },
+            static function (object $page): ?string {
+                \assert($page instanceof AMBPaymentList);
+
+                return $page->getNextCursor();
+            },
+        );
     }
 
     /**

@@ -15,7 +15,7 @@ use MessageBird\Wire\Model\AMBTemplateSummary;
 class AmbTemplatesBase extends Resource
 {
     /**
-     * List workspace and built-in Apple Messages templates as a cursor page. Filter by scope, category, status, content kind, language, or a search across slug, name, and description. Read a version to retrieve content and variables.
+     * List workspace and built-in Apple Messages templates as a cursor page. Filter by scope, category, status, content kind, the live version's kind, whether the live version has required variables, language, or a search across slug, name, and description. Read a version to retrieve content and variables.
      *
      * @param array<string, mixed>|null $query query parameters (untyped for now)
      *

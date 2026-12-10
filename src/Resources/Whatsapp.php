@@ -73,15 +73,16 @@ final class Whatsapp extends WhatsappBase
     /**
      * Send one WhatsApp message and return the created message.
      *
-     * A send carries exactly one kind of content: a template, or one free-form
-     * arm — $interactive being the arm that gives the recipient something to
-     * tap, $contactCards up to five contact cards, where a card's name needs
-     * formattedName plus at least one other part and a phone number in E.164
-     * earns the card a button that opens a chat. A media arm, like a template's
-     * media header, takes a `url` or the `file_id` of a file uploaded with
+     * A send carries one kind of content: a template or one free-form message
+     * type ($interactive gives the recipient options to tap, and $contactCards
+     * carries up to five contact cards, where each card's name needs
+     * formattedName plus at least one other part and an E.164 phone number adds
+     * a chat button). Media content, like a template's media header, takes a
+     * `url` or the `file_id` of a file uploaded with
      * $bird->whatsapp->files->create() from the same $from. Free-form content is
-     * deliverable only inside an open 24-hour customer service window, and
-     * every send but a Bird-managed template needs $from. Pass
+     * deliverable only inside an open 24-hour customer service window. Sends
+     * require $from except for a Bird-managed template or a WhatsApp group
+     * (`wag_…`), where $from must be omitted. Pass
      * $inReplyToMessageId to quote an earlier message from the same
      * conversation. $bidMultiplier scales a marketing language's maximum price
      * for this message only. $parameters fills the template by name instead of

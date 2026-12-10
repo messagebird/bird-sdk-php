@@ -448,6 +448,8 @@ final class SurfaceConformanceGenTest extends TestCase
             $bird->amb->conversations->typing(...),
             $bird->amb->conversations->requestAuthentication(...),
             $bird->amb->conversations->getAuthentication(...),
+            $bird->amb->conversations->requestPayment(...),
+            $bird->amb->conversations->listPayments(...),
             $bird->amb->conversations->list(...),
             $bird->amb->listEvents(...),
             $bird->amb->get(...),
@@ -546,7 +548,7 @@ final class SurfaceConformanceGenTest extends TestCase
             $bird->billingWallets->list(...),
         ];
 
-        self::assertCount(524, $surface);
+        self::assertCount(526, $surface);
         self::assertContainsOnlyInstancesOf(\Closure::class, $surface);
     }
 }

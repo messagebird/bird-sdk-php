@@ -1498,6 +1498,30 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
         \MessageBird\Wire\Model\AMBAuthenticationCreateTemplate::class => \MessageBird\Wire\Normalizer\AMBAuthenticationCreateTemplateNormalizer::class,
 
+        \MessageBird\Wire\Model\AMBPaymentLineItem::class => \MessageBird\Wire\Normalizer\AMBPaymentLineItemNormalizer::class,
+
+        \MessageBird\Wire\Model\AMBPaymentShippingMethod::class => \MessageBird\Wire\Normalizer\AMBPaymentShippingMethodNormalizer::class,
+
+        \MessageBird\Wire\Model\AMBPaymentCheckout::class => \MessageBird\Wire\Normalizer\AMBPaymentCheckoutNormalizer::class,
+
+        \MessageBird\Wire\Model\AMBPaymentAddress::class => \MessageBird\Wire\Normalizer\AMBPaymentAddressNormalizer::class,
+
+        \MessageBird\Wire\Model\AMBPayment::class => \MessageBird\Wire\Normalizer\AMBPaymentNormalizer::class,
+
+        \MessageBird\Wire\Model\AMBPaymentShippingContact::class => \MessageBird\Wire\Normalizer\AMBPaymentShippingContactNormalizer::class,
+
+        \MessageBird\Wire\Model\AMBPaymentBillingContact::class => \MessageBird\Wire\Normalizer\AMBPaymentBillingContactNormalizer::class,
+
+        \MessageBird\Wire\Model\AMBPaymentLastError::class => \MessageBird\Wire\Normalizer\AMBPaymentLastErrorNormalizer::class,
+
+        \MessageBird\Wire\Model\AMBPaymentList::class => \MessageBird\Wire\Normalizer\AMBPaymentListNormalizer::class,
+
+        \MessageBird\Wire\Model\AMBPaymentTemplate::class => \MessageBird\Wire\Normalizer\AMBPaymentTemplateNormalizer::class,
+
+        \MessageBird\Wire\Model\AMBPaymentCreate::class => \MessageBird\Wire\Normalizer\AMBPaymentCreateNormalizer::class,
+
+        \MessageBird\Wire\Model\AMBPaymentCreateTemplate::class => \MessageBird\Wire\Normalizer\AMBPaymentCreateTemplateNormalizer::class,
+
         \MessageBird\Wire\Model\AMBConversationTypingRequest::class => \MessageBird\Wire\Normalizer\AMBConversationTypingRequestNormalizer::class,
 
         \MessageBird\Wire\Model\AMBSuppressionList::class => \MessageBird\Wire\Normalizer\AMBSuppressionListNormalizer::class,
@@ -3492,6 +3516,18 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \MessageBird\Wire\Model\AMBAuthenticationTemplate::class => false,
             \MessageBird\Wire\Model\AMBAuthenticationCreate::class => false,
             \MessageBird\Wire\Model\AMBAuthenticationCreateTemplate::class => false,
+            \MessageBird\Wire\Model\AMBPaymentLineItem::class => false,
+            \MessageBird\Wire\Model\AMBPaymentShippingMethod::class => false,
+            \MessageBird\Wire\Model\AMBPaymentCheckout::class => false,
+            \MessageBird\Wire\Model\AMBPaymentAddress::class => false,
+            \MessageBird\Wire\Model\AMBPayment::class => false,
+            \MessageBird\Wire\Model\AMBPaymentShippingContact::class => false,
+            \MessageBird\Wire\Model\AMBPaymentBillingContact::class => false,
+            \MessageBird\Wire\Model\AMBPaymentLastError::class => false,
+            \MessageBird\Wire\Model\AMBPaymentList::class => false,
+            \MessageBird\Wire\Model\AMBPaymentTemplate::class => false,
+            \MessageBird\Wire\Model\AMBPaymentCreate::class => false,
+            \MessageBird\Wire\Model\AMBPaymentCreateTemplate::class => false,
             \MessageBird\Wire\Model\AMBConversationTypingRequest::class => false,
             \MessageBird\Wire\Model\AMBSuppressionList::class => false,
             \MessageBird\Wire\Model\AMBSuppressionCreate::class => false,

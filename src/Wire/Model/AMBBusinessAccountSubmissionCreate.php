@@ -28,6 +28,12 @@ class AMBBusinessAccountSubmissionCreate
      */
     protected $videoAttachmentId;
     /**
+     * The brand's public website, as an `http` or `https` URL. Bird staff enter it on Apple's review form. Unlike `business_website` on RCS and 10DLC registrations, a host alone is accepted, because that is how people write a website, and `example.com` is stored as `https://example.com`. The 2,048-character limit counts the added `https://`.
+     *
+     * @var string|null
+     */
+    protected $businessWebsite;
+    /**
      * @return string|null
      */
     public function getReadinessAttachmentId(): ?string
@@ -79,6 +85,28 @@ class AMBBusinessAccountSubmissionCreate
     {
         $this->initialized['videoAttachmentId'] = true;
         $this->videoAttachmentId = $videoAttachmentId;
+        return $this;
+    }
+    /**
+     * The brand's public website, as an `http` or `https` URL. Bird staff enter it on Apple's review form. Unlike `business_website` on RCS and 10DLC registrations, a host alone is accepted, because that is how people write a website, and `example.com` is stored as `https://example.com`. The 2,048-character limit counts the added `https://`.
+     *
+     * @return string|null
+     */
+    public function getBusinessWebsite(): ?string
+    {
+        return $this->businessWebsite;
+    }
+    /**
+     * The brand's public website, as an `http` or `https` URL. Bird staff enter it on Apple's review form. Unlike `business_website` on RCS and 10DLC registrations, a host alone is accepted, because that is how people write a website, and `example.com` is stored as `https://example.com`. The 2,048-character limit counts the added `https://`.
+     *
+     * @param string|null $businessWebsite
+     *
+     * @return self
+     */
+    public function setBusinessWebsite(?string $businessWebsite): self
+    {
+        $this->initialized['businessWebsite'] = true;
+        $this->businessWebsite = $businessWebsite;
         return $this;
     }
 }

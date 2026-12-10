@@ -28,7 +28,8 @@ $bird->amb->businessAccounts->submissions->create(
     (new Model\AMBBusinessAccountSubmissionCreate())
         ->setReadinessAttachmentId('tca_01krdgeqcxet5s7t44vh8rt9mg')
         ->setUseCasesAttachmentId('tca_01krdgeqcxet5s7t44vh8rt9mh')
-        ->setVideoAttachmentId('tca_01krdgeqcxet5s7t44vh8rt9mj'),
+        ->setVideoAttachmentId('tca_01krdgeqcxet5s7t44vh8rt9mj')
+        ->setBusinessWebsite('https://www.example.com'),
 );
 
 
@@ -57,6 +58,21 @@ $auth = $bird->amb->conversations->requestAuthentication(
     new Model\AMBAuthenticationCreate(),
 );
 echo $auth->getId(), ' ', $auth->getStatus();
+
+$payment = $bird->amb->conversations->requestPayment(
+    'acv_01krdgeqcxet5s7t44vh8rt9mg',
+    (new Model\AMBPaymentCreate())
+        ->setEnvironment('test')
+        ->setOrderReference('FL-4821')
+        ->setAmount('120.00')
+        ->setCurrencyCode('USD')
+        ->setDescription('Spring bouquet'),
+);
+echo $payment->getId(), ' ', $payment->getStatus();
+
+foreach ($bird->amb->conversations->listPayments('acv_01krdgeqcxet5s7t44vh8rt9mg', ['limit' => '2']) as $item) {
+    var_dump($item);
+}
 
 foreach ($bird->amb->conversations->list(['business_account_id' => 'abz_01krdgeqcxet5s7t44vh8rt9mg', 'limit' => '2']) as $item) {
     var_dump($item);

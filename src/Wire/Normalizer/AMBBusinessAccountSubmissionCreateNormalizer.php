@@ -55,6 +55,12 @@ class AMBBusinessAccountSubmissionCreateNormalizer implements DenormalizerInterf
         elseif (\array_key_exists('video_attachment_id', $data) && $data['video_attachment_id'] === null) {
             $object->setVideoAttachmentId(null);
         }
+        if (\array_key_exists('business_website', $data) && $data['business_website'] !== null) {
+            $object->setBusinessWebsite($data['business_website']);
+        }
+        elseif (\array_key_exists('business_website', $data) && $data['business_website'] === null) {
+            $object->setBusinessWebsite(null);
+        }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
@@ -72,6 +78,10 @@ class AMBBusinessAccountSubmissionCreateNormalizer implements DenormalizerInterf
             throw new \MessageBird\Exception\RequestValidationException('required field AMBBusinessAccountSubmissionCreate.video_attachment_id missing');
         }
         $dataArray['video_attachment_id'] = $data->getVideoAttachmentId();
+        if (!$data->isInitialized('businessWebsite')) {
+            throw new \MessageBird\Exception\RequestValidationException('required field AMBBusinessAccountSubmissionCreate.business_website missing');
+        }
+        $dataArray['business_website'] = $data->getBusinessWebsite();
         return $dataArray;
     }
     public function getSupportedTypes(?string $format = null): array

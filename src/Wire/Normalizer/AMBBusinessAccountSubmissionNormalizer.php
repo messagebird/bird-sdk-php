@@ -97,6 +97,12 @@ class AMBBusinessAccountSubmissionNormalizer implements DenormalizerInterface, N
         elseif (\array_key_exists('decided_by', $data) && $data['decided_by'] === null) {
             $object->setDecidedBy(null);
         }
+        if (\array_key_exists('business_website', $data) && $data['business_website'] !== null) {
+            $object->setBusinessWebsite($data['business_website']);
+        }
+        elseif (\array_key_exists('business_website', $data) && $data['business_website'] === null) {
+            $object->setBusinessWebsite(null);
+        }
         if (\array_key_exists('created_at', $data) && $data['created_at'] !== null) {
             $object->setCreatedAt(new \DateTime($data['created_at']));
         }

@@ -30,8 +30,10 @@ final class Multipart
         foreach ($fields as $field => $value) {
             $body .= self::part($boundary, \sprintf('form-data; name="%s"', self::quote($field)), $value, null);
         }
+        // Appended in place: a new string here would be one more copy of a large file.
+        $body .= '--' . $boundary . "--\r\n";
 
-        return new self('multipart/form-data; boundary=' . $boundary, $body . '--' . $boundary . "--\r\n");
+        return new self('multipart/form-data; boundary=' . $boundary, $body);
     }
 
     /**

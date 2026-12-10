@@ -43,14 +43,14 @@ $message = $bird->whatsapp->send(
 );
 echo $message->getId(), ' ', $message->getStatus();
 
-$message = $bird->whatsapp->get('wamid_01krdgeqcxet5s7t44vh8rt9mg');
+$message = $bird->whatsapp->get('wam_01krdgeqcxet5s7t44vh8rt9mg');
 echo $message->getStatus();
 
 foreach ($bird->whatsapp->list(['status' => ['delivered']]) as $message) {
     echo $message->getId(), ' ', $message->getStatus(), "\n";
 }
 
-$events = $bird->whatsapp->listEvents('wamid_01krdgeqcxet5s7t44vh8rt9mg');
+$events = $bird->whatsapp->listEvents('wam_01krdgeqcxet5s7t44vh8rt9mg');
 foreach ($events->getData() ?? [] as $event) {
     echo $event->getType(), ' ', $event->getId(), "\n";
 }

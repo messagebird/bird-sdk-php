@@ -327,6 +327,7 @@ return [
     "/v1/amb/conversations/{conversation_id}/typing",
     "/v1/amb/conversations/{conversation_id}/authentications",
     "/v1/amb/conversations/{conversation_id}/authentications/{authentication_id}",
+    "/v1/amb/conversations/{conversation_id}/payments",
     "/v1/amb/conversations",
     "/v1/amb/messages/{message_id}/events",
     "/v1/amb/messages/{message_id}",

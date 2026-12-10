@@ -20,7 +20,7 @@ class WhatsappBase extends Resource
      * Get one WhatsApp message by id: current delivery status, sent/delivered/read timestamps, the one content it was built from (a template, or free-form text, image, video, audio, sticker, document, location, interactive or contact_cards, or interactive_reply on an inbound tap), and failure detail if it failed. For the per-event timeline use whatsapp_list_events.
      *
      * @example Read a message back
-     * $message = $bird->whatsapp->get('wamid_01krdgeqcxet5s7t44vh8rt9mg');
+     * $message = $bird->whatsapp->get('wam_01krdgeqcxet5s7t44vh8rt9mg');
      * echo $message->getStatus();
      */
     public function get(string $messageId, ?RequestOptions $options = null): WhatsAppMessage
@@ -64,7 +64,7 @@ class WhatsappBase extends Resource
      * @param array<string, mixed>|null $query query parameters (untyped for now)
      *
      * @example Read one message's delivery timeline
-     * $events = $bird->whatsapp->listEvents('wamid_01krdgeqcxet5s7t44vh8rt9mg');
+     * $events = $bird->whatsapp->listEvents('wam_01krdgeqcxet5s7t44vh8rt9mg');
      * foreach ($events->getData() ?? [] as $event) {
      *     echo $event->getType(), ' ', $event->getId(), "\n";
      * }

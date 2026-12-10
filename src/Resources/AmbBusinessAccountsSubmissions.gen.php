@@ -53,7 +53,8 @@ final class AmbBusinessAccountsSubmissions extends Resource
      *     (new Model\AMBBusinessAccountSubmissionCreate())
      *         ->setReadinessAttachmentId('tca_01krdgeqcxet5s7t44vh8rt9mg')
      *         ->setUseCasesAttachmentId('tca_01krdgeqcxet5s7t44vh8rt9mh')
-     *         ->setVideoAttachmentId('tca_01krdgeqcxet5s7t44vh8rt9mj'),
+     *         ->setVideoAttachmentId('tca_01krdgeqcxet5s7t44vh8rt9mj')
+     *         ->setBusinessWebsite('https://www.example.com'),
      * );
      */
     public function create(string $businessAccountId, AMBBusinessAccountSubmissionCreate $params, ?RequestOptions $options = null): AMBBusinessAccountSubmission

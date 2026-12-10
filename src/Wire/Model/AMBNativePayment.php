@@ -3,7 +3,7 @@
 namespace MessageBird\Wire\Model;
 
 /**
- * An Apple Pay request. Read-only. It appears on existing messages, and sends and templates do not accept it. Apple Pay requests are in preview. Contains no payment token or provider credentials.
+ * An Apple Pay request. Read-only. It appears on existing messages, and sends and templates do not accept it. Create one with `POST /v1/amb/conversations/{conversation_id}/payments`. Contains no payment token or provider credentials.
  */
 class AMBNativePayment
 {

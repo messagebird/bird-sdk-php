@@ -27,7 +27,7 @@ class AMBMessageKindStatsPoint
      * - form: A multi-page form.
      * - imessage_app: A custom iMessage app interaction on a compatible device.
      * - interactive: An opaque interactive reference whose subtype is unknown.
-     * - apple_pay: An Apple Pay request, the customer's response to one, or an Apple Pay message template. Apple Pay requests are in preview.
+     * - apple_pay: An Apple Pay request, the customer's response to one, or an Apple Pay message template.
      * - authenticate: A sign-in request, the customer's response to one, or a sign-in message template.
      *
      * @var string|null
@@ -66,7 +66,7 @@ class AMBMessageKindStatsPoint
      * - form: A multi-page form.
      * - imessage_app: A custom iMessage app interaction on a compatible device.
      * - interactive: An opaque interactive reference whose subtype is unknown.
-     * - apple_pay: An Apple Pay request, the customer's response to one, or an Apple Pay message template. Apple Pay requests are in preview.
+     * - apple_pay: An Apple Pay request, the customer's response to one, or an Apple Pay message template.
      * - authenticate: A sign-in request, the customer's response to one, or a sign-in message template.
      *
      * @return string|null
@@ -87,7 +87,7 @@ class AMBMessageKindStatsPoint
     - form: A multi-page form.
     - imessage_app: A custom iMessage app interaction on a compatible device.
     - interactive: An opaque interactive reference whose subtype is unknown.
-    - apple_pay: An Apple Pay request, the customer's response to one, or an Apple Pay message template. Apple Pay requests are in preview.
+    - apple_pay: An Apple Pay request, the customer's response to one, or an Apple Pay message template.
     - authenticate: A sign-in request, the customer's response to one, or a sign-in message template.
     *
     * @param string|null $messageKind
