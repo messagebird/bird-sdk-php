@@ -6,6 +6,7 @@ namespace MessageBird;
 
 use MessageBird\Exception\WebhookVerificationError;
 use MessageBird\Resources\WebhooksBase;
+use MessageBird\Resources\WebhooksOauth;
 use StandardWebhooks\Exception\WebhookVerificationException;
 use StandardWebhooks\Webhook as StandardWebhook;
 
@@ -17,11 +18,14 @@ use StandardWebhooks\Webhook as StandardWebhook;
  */
 final class Webhooks extends WebhooksBase
 {
+    public readonly WebhooksOauth $oauth;
+
     public function __construct(
         Bird $client,
         #[\SensitiveParameter] private readonly ?string $secret = null,
     ) {
         parent::__construct($client);
+        $this->oauth = new WebhooksOauth($client);
     }
 
     /**

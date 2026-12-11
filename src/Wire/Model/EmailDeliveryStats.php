@@ -7,7 +7,7 @@ namespace MessageBird\Wire\Model;
  * 
  * These counts are successive lifecycle stages, so a recipient can appear in more than one:
  * 
- * - `rejected`: Happens before any send attempt, from suppression, policy, or a generation failure.
+ * - `rejected`: Sending stopped because of suppression, policy, or a generation failure.
  * - `deferred`: A temporary in-flight delay that is still being retried.
  * - `bounced`: A delivery failure, with its own hard, soft, admin, block, and undetermined sub-types.
  * - `complained`: Post-delivery spam feedback.
@@ -67,7 +67,7 @@ class EmailDeliveryStats
      */
     protected $deferred;
     /**
-     * Distinct recipients rejected before any delivery attempt. Includes recipients on the workspace suppression list, transmissions that could not be completed, message-generation failures, and recipients refused by sending policy. The per-recipient `rejection_reason` field on `GET /v1/email/messages/{message_id}/recipients` surfaces the specific cause.
+     * Distinct recipients whose email was stopped. Includes recipients on the workspace suppression list, transmissions that could not be completed, message-generation failures, and recipients refused by sending policy. The per-recipient `rejection_reason` field on `GET /v1/email/messages/{message_id}/recipients` surfaces the specific cause.
      * 
      *
      * @var int|null
@@ -273,7 +273,7 @@ class EmailDeliveryStats
         return $this;
     }
     /**
-     * Distinct recipients rejected before any delivery attempt. Includes recipients on the workspace suppression list, transmissions that could not be completed, message-generation failures, and recipients refused by sending policy. The per-recipient `rejection_reason` field on `GET /v1/email/messages/{message_id}/recipients` surfaces the specific cause.
+     * Distinct recipients whose email was stopped. Includes recipients on the workspace suppression list, transmissions that could not be completed, message-generation failures, and recipients refused by sending policy. The per-recipient `rejection_reason` field on `GET /v1/email/messages/{message_id}/recipients` surfaces the specific cause.
      * 
      *
      * @return int|null
@@ -283,7 +283,7 @@ class EmailDeliveryStats
         return $this->rejected;
     }
     /**
-     * Distinct recipients rejected before any delivery attempt. Includes recipients on the workspace suppression list, transmissions that could not be completed, message-generation failures, and recipients refused by sending policy. The per-recipient `rejection_reason` field on `GET /v1/email/messages/{message_id}/recipients` surfaces the specific cause.
+     * Distinct recipients whose email was stopped. Includes recipients on the workspace suppression list, transmissions that could not be completed, message-generation failures, and recipients refused by sending policy. The per-recipient `rejection_reason` field on `GET /v1/email/messages/{message_id}/recipients` surfaces the specific cause.
      *
      * @param int|null $rejected
      *

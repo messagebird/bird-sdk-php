@@ -486,6 +486,12 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
         \MessageBird\Wire\Model\EmailBroadcastCreateRequestAutomaticSeeding::class => \MessageBird\Wire\Normalizer\EmailBroadcastCreateRequestAutomaticSeedingNormalizer::class,
 
+        \MessageBird\Wire\Model\EmailBroadcastLimitResolution::class => \MessageBird\Wire\Normalizer\EmailBroadcastLimitResolutionNormalizer::class,
+
+        \MessageBird\Wire\Model\EmailBroadcastCountAllowance::class => \MessageBird\Wire\Normalizer\EmailBroadcastCountAllowanceNormalizer::class,
+
+        \MessageBird\Wire\Model\EmailBroadcastConcurrencyAllowance::class => \MessageBird\Wire\Normalizer\EmailBroadcastConcurrencyAllowanceNormalizer::class,
+
         \MessageBird\Wire\Model\EmailBroadcastUpdateRequest::class => \MessageBird\Wire\Normalizer\EmailBroadcastUpdateRequestNormalizer::class,
 
         \MessageBird\Wire\Model\EmailBroadcastUpdateRequestAutomaticSeeding::class => \MessageBird\Wire\Normalizer\EmailBroadcastUpdateRequestAutomaticSeedingNormalizer::class,
@@ -493,8 +499,6 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         \MessageBird\Wire\Model\EmailBroadcastUpdateRequestTemplate::class => \MessageBird\Wire\Normalizer\EmailBroadcastUpdateRequestTemplateNormalizer::class,
 
         \MessageBird\Wire\Model\EmailBroadcastCounts::class => \MessageBird\Wire\Normalizer\EmailBroadcastCountsNormalizer::class,
-
-        \MessageBird\Wire\Model\EmailBroadcastCountAllowance::class => \MessageBird\Wire\Normalizer\EmailBroadcastCountAllowanceNormalizer::class,
 
         \MessageBird\Wire\Model\EmailBroadcastSendQuota::class => \MessageBird\Wire\Normalizer\EmailBroadcastSendQuotaNormalizer::class,
 
@@ -879,6 +883,14 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         \MessageBird\Wire\Model\VerificationCheckRequest::class => \MessageBird\Wire\Normalizer\VerificationCheckRequestNormalizer::class,
 
         \MessageBird\Wire\Model\VerificationNextChannelRequest::class => \MessageBird\Wire\Normalizer\VerificationNextChannelRequestNormalizer::class,
+
+        \MessageBird\Wire\Model\WhatsAppCallingPermissionRecipient::class => \MessageBird\Wire\Normalizer\WhatsAppCallingPermissionRecipientNormalizer::class,
+
+        \MessageBird\Wire\Model\WhatsAppCallingPermission::class => \MessageBird\Wire\Normalizer\WhatsAppCallingPermissionNormalizer::class,
+
+        \MessageBird\Wire\Model\WhatsAppCallingPermissionTo::class => \MessageBird\Wire\Normalizer\WhatsAppCallingPermissionToNormalizer::class,
+
+        \MessageBird\Wire\Model\WhatsAppCallingPermissionList::class => \MessageBird\Wire\Normalizer\WhatsAppCallingPermissionListNormalizer::class,
 
         \MessageBird\Wire\Model\WhatsAppTemplateExampleParameter::class => \MessageBird\Wire\Normalizer\WhatsAppTemplateExampleParameterNormalizer::class,
 
@@ -2238,6 +2250,22 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
         \MessageBird\Wire\Model\WebhookClientCertificateUpload::class => \MessageBird\Wire\Normalizer\WebhookClientCertificateUploadNormalizer::class,
 
+        \MessageBird\Wire\Model\WebhookCallbackOAuthHost::class => \MessageBird\Wire\Normalizer\WebhookCallbackOAuthHostNormalizer::class,
+
+        \MessageBird\Wire\Model\WebhookCallbackOAuthHostList::class => \MessageBird\Wire\Normalizer\WebhookCallbackOAuthHostListNormalizer::class,
+
+        \MessageBird\Wire\Model\WebhookCallbackOAuthHostUpsert::class => \MessageBird\Wire\Normalizer\WebhookCallbackOAuthHostUpsertNormalizer::class,
+
+        \MessageBird\Wire\Model\WebhookOAuthProfile::class => \MessageBird\Wire\Normalizer\WebhookOAuthProfileNormalizer::class,
+
+        \MessageBird\Wire\Model\WebhookOAuthProfileList::class => \MessageBird\Wire\Normalizer\WebhookOAuthProfileListNormalizer::class,
+
+        \MessageBird\Wire\Model\WebhookOAuthProfileCreate::class => \MessageBird\Wire\Normalizer\WebhookOAuthProfileCreateNormalizer::class,
+
+        \MessageBird\Wire\Model\WebhookOAuthProfileUpdate::class => \MessageBird\Wire\Normalizer\WebhookOAuthProfileUpdateNormalizer::class,
+
+        \MessageBird\Wire\Model\WebhookOAuthProfileTestResponse::class => \MessageBird\Wire\Normalizer\WebhookOAuthProfileTestResponseNormalizer::class,
+
         \MessageBird\Wire\Model\WorkspaceMTLSSettings::class => \MessageBird\Wire\Normalizer\WorkspaceMTLSSettingsNormalizer::class,
 
         \MessageBird\Wire\Model\WorkspaceMTLSSettingsUpdate::class => \MessageBird\Wire\Normalizer\WorkspaceMTLSSettingsUpdateNormalizer::class,
@@ -3010,11 +3038,13 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \MessageBird\Wire\Model\EmailBroadcastTemplateCreate::class => false,
             \MessageBird\Wire\Model\EmailBroadcastCreateRequest::class => false,
             \MessageBird\Wire\Model\EmailBroadcastCreateRequestAutomaticSeeding::class => false,
+            \MessageBird\Wire\Model\EmailBroadcastLimitResolution::class => false,
+            \MessageBird\Wire\Model\EmailBroadcastCountAllowance::class => false,
+            \MessageBird\Wire\Model\EmailBroadcastConcurrencyAllowance::class => false,
             \MessageBird\Wire\Model\EmailBroadcastUpdateRequest::class => false,
             \MessageBird\Wire\Model\EmailBroadcastUpdateRequestAutomaticSeeding::class => false,
             \MessageBird\Wire\Model\EmailBroadcastUpdateRequestTemplate::class => false,
             \MessageBird\Wire\Model\EmailBroadcastCounts::class => false,
-            \MessageBird\Wire\Model\EmailBroadcastCountAllowance::class => false,
             \MessageBird\Wire\Model\EmailBroadcastSendQuota::class => false,
             \MessageBird\Wire\Model\EmailBroadcastClickedLink::class => false,
             \MessageBird\Wire\Model\EmailBroadcastClickedLinkList::class => false,
@@ -3207,6 +3237,10 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \MessageBird\Wire\Model\VerificationCreateRequest::class => false,
             \MessageBird\Wire\Model\VerificationCheckRequest::class => false,
             \MessageBird\Wire\Model\VerificationNextChannelRequest::class => false,
+            \MessageBird\Wire\Model\WhatsAppCallingPermissionRecipient::class => false,
+            \MessageBird\Wire\Model\WhatsAppCallingPermission::class => false,
+            \MessageBird\Wire\Model\WhatsAppCallingPermissionTo::class => false,
+            \MessageBird\Wire\Model\WhatsAppCallingPermissionList::class => false,
             \MessageBird\Wire\Model\WhatsAppTemplateExampleParameter::class => false,
             \MessageBird\Wire\Model\WhatsAppTemplateSupportedApp::class => false,
             \MessageBird\Wire\Model\WhatsAppTemplateButton::class => false,
@@ -3886,6 +3920,14 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \MessageBird\Wire\Model\WebhookClientCertificateCertificate::class => false,
             \MessageBird\Wire\Model\WebhookClientCertificateUpdate::class => false,
             \MessageBird\Wire\Model\WebhookClientCertificateUpload::class => false,
+            \MessageBird\Wire\Model\WebhookCallbackOAuthHost::class => false,
+            \MessageBird\Wire\Model\WebhookCallbackOAuthHostList::class => false,
+            \MessageBird\Wire\Model\WebhookCallbackOAuthHostUpsert::class => false,
+            \MessageBird\Wire\Model\WebhookOAuthProfile::class => false,
+            \MessageBird\Wire\Model\WebhookOAuthProfileList::class => false,
+            \MessageBird\Wire\Model\WebhookOAuthProfileCreate::class => false,
+            \MessageBird\Wire\Model\WebhookOAuthProfileUpdate::class => false,
+            \MessageBird\Wire\Model\WebhookOAuthProfileTestResponse::class => false,
             \MessageBird\Wire\Model\WorkspaceMTLSSettings::class => false,
             \MessageBird\Wire\Model\WorkspaceMTLSSettingsUpdate::class => false,
             \MessageBird\Wire\Model\MTLSCertificateAuthority::class => false,

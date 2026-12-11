@@ -46,6 +46,12 @@ class WebhookEndpointCreate
      */
     protected $destination;
     /**
+     * Optional workspace OAuth profile ID (`wop_` prefix) for plain webhook destinations.
+     *
+     * @var string|null
+     */
+    protected $oauthProfileId;
+    /**
      * HTTPS URL to deliver events to, at most 2048 characters. The host must be publicly reachable: URLs on private, loopback, or link-local addresses are rejected with a `422`. Required unless `destination` is a connector, whose URL comes from the connector and its `config`; a URL given with one must equal it.
      * 
      *
@@ -156,6 +162,28 @@ class WebhookEndpointCreate
     {
         $this->initialized['destination'] = true;
         $this->destination = $destination;
+        return $this;
+    }
+    /**
+     * Optional workspace OAuth profile ID (`wop_` prefix) for plain webhook destinations.
+     *
+     * @return string|null
+     */
+    public function getOauthProfileId(): ?string
+    {
+        return $this->oauthProfileId;
+    }
+    /**
+     * Optional workspace OAuth profile ID (`wop_` prefix) for plain webhook destinations.
+     *
+     * @param string|null $oauthProfileId
+     *
+     * @return self
+     */
+    public function setOauthProfileId(?string $oauthProfileId): self
+    {
+        $this->initialized['oauthProfileId'] = true;
+        $this->oauthProfileId = $oauthProfileId;
         return $this;
     }
 }

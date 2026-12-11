@@ -60,7 +60,7 @@ class EmailRecipient
      * - `delivered`: The recipient's mail server accepted the message.
      * - `bounced`: Delivery permanently failed (see `bounce_type` for hard vs soft).
      * - `complained`: The recipient reported the message as spam.
-     * - `rejected`: Delivery was never attempted. Check `rejection_reason`, or the message status for a schedule canceled before delivery.
+     * - `rejected`: Sending to this recipient was stopped. Check `rejection_reason`, or the message status for a schedule canceled before delivery.
      * 
      *
      * @var string|null
@@ -71,7 +71,7 @@ class EmailRecipient
      * 
      * - `recipient_suppressed`: The recipient is on the workspace suppression list, so
      *   delivery was never attempted.
-     * - `transmission_failed`: The message could not be transmitted for delivery.
+     * - `transmission_failed`: Transmission to the email provider failed or was never confirmed.
      * - `generation_failure`: The message could not be built for delivery (template or
      *   content issue).
      * - `policy_rejection`: The message was refused by sending policy.
@@ -79,7 +79,7 @@ class EmailRecipient
      * - `quota_exceeded`: The organization's send quota was reached.
      * - `recipient_not_allowed`: A recipient was not permitted for this send (for shared
      *   onboarding-domain sends, recipients must be verified workspace members).
-     * - `workspace_suspended`: The workspace is suspended, so this mail was not sent and will not be sent after reactivation. Contact Bird support to reactivate the workspace.
+     * - `workspace_suspended`: The workspace is suspended, so sending this mail was stopped and it will not be sent after reactivation. Contact Bird support to reactivate the workspace.
      * 
      *
      * @var string|null
@@ -304,7 +304,7 @@ class EmailRecipient
      * - `delivered`: The recipient's mail server accepted the message.
      * - `bounced`: Delivery permanently failed (see `bounce_type` for hard vs soft).
      * - `complained`: The recipient reported the message as spam.
-     * - `rejected`: Delivery was never attempted. Check `rejection_reason`, or the message status for a schedule canceled before delivery.
+     * - `rejected`: Sending to this recipient was stopped. Check `rejection_reason`, or the message status for a schedule canceled before delivery.
      * 
      *
      * @return string|null
@@ -322,7 +322,7 @@ class EmailRecipient
     - `delivered`: The recipient's mail server accepted the message.
     - `bounced`: Delivery permanently failed (see `bounce_type` for hard vs soft).
     - `complained`: The recipient reported the message as spam.
-    - `rejected`: Delivery was never attempted. Check `rejection_reason`, or the message status for a schedule canceled before delivery.
+    - `rejected`: Sending to this recipient was stopped. Check `rejection_reason`, or the message status for a schedule canceled before delivery.
     
     *
     * @param string|null $status
@@ -340,7 +340,7 @@ class EmailRecipient
      * 
      * - `recipient_suppressed`: The recipient is on the workspace suppression list, so
      *   delivery was never attempted.
-     * - `transmission_failed`: The message could not be transmitted for delivery.
+     * - `transmission_failed`: Transmission to the email provider failed or was never confirmed.
      * - `generation_failure`: The message could not be built for delivery (template or
      *   content issue).
      * - `policy_rejection`: The message was refused by sending policy.
@@ -348,7 +348,7 @@ class EmailRecipient
      * - `quota_exceeded`: The organization's send quota was reached.
      * - `recipient_not_allowed`: A recipient was not permitted for this send (for shared
      *   onboarding-domain sends, recipients must be verified workspace members).
-     * - `workspace_suspended`: The workspace is suspended, so this mail was not sent and will not be sent after reactivation. Contact Bird support to reactivate the workspace.
+     * - `workspace_suspended`: The workspace is suspended, so sending this mail was stopped and it will not be sent after reactivation. Contact Bird support to reactivate the workspace.
      * 
      *
      * @return string|null
@@ -362,7 +362,7 @@ class EmailRecipient
     
     - `recipient_suppressed`: The recipient is on the workspace suppression list, so
      delivery was never attempted.
-    - `transmission_failed`: The message could not be transmitted for delivery.
+    - `transmission_failed`: Transmission to the email provider failed or was never confirmed.
     - `generation_failure`: The message could not be built for delivery (template or
      content issue).
     - `policy_rejection`: The message was refused by sending policy.
@@ -370,7 +370,7 @@ class EmailRecipient
     - `quota_exceeded`: The organization's send quota was reached.
     - `recipient_not_allowed`: A recipient was not permitted for this send (for shared
      onboarding-domain sends, recipients must be verified workspace members).
-    - `workspace_suspended`: The workspace is suspended, so this mail was not sent and will not be sent after reactivation. Contact Bird support to reactivate the workspace.
+    - `workspace_suspended`: The workspace is suspended, so sending this mail was stopped and it will not be sent after reactivation. Contact Bird support to reactivate the workspace.
     
     *
     * @param string|null $rejectionReason

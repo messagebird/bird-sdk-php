@@ -77,6 +77,12 @@ class WebhookEndpointUpdateNormalizer implements DenormalizerInterface, Normaliz
         elseif (\array_key_exists('status', $data) && $data['status'] === null) {
             $object->setStatus(null);
         }
+        if (\array_key_exists('oauth_profile_id', $data) && $data['oauth_profile_id'] !== null) {
+            $object->setOauthProfileId($data['oauth_profile_id']);
+        }
+        elseif (\array_key_exists('oauth_profile_id', $data) && $data['oauth_profile_id'] === null) {
+            $object->setOauthProfileId(null);
+        }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
@@ -103,6 +109,9 @@ class WebhookEndpointUpdateNormalizer implements DenormalizerInterface, Normaliz
         }
         if ($data->isInitialized('status') && null !== $data->getStatus()) {
             $dataArray['status'] = $data->getStatus();
+        }
+        if ($data->isInitialized('oauthProfileId')) {
+            $dataArray['oauth_profile_id'] = $data->getOauthProfileId();
         }
         return $dataArray;
     }

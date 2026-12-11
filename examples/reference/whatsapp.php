@@ -430,6 +430,20 @@ echo $suppression->getId(), ' ', $suppression->getAppliesTo();
 // to reverse. The record is kept and still reads back by id.
 $bird->whatsapp->suppressions->remove('was_01krdgeqcxet5s7t44vh8rt9mg');
 
+// A live permission means the contact agreed to calls from that number. An empty page
+// only means none matches this identifier: try their other one (phone number or BSUID)
+// before asking again.
+foreach ($bird->whatsapp->callingPermissions->list([
+    'from' => '+15550001234', // your WhatsApp number
+    'to' => '+15550001111', // the contact's phone number or BSUID
+]) as $permission) {
+    echo $permission->getId(), ' ', $permission->getIsPermanent() ? 'permanent' : $permission->getExpiresAt()?->format(DATE_ATOM), PHP_EOL;
+}
+
+// A rejected, withdrawn or expired permission is not found.
+$permission = $bird->whatsapp->callingPermissions->get('wacp_01kc3m9z7ffqsv5d0c4cwg8xhn');
+echo $permission->getFrom(), ' ', $permission->getExpiresAt()?->format(DATE_ATOM) ?? 'permanent';
+
 // The agent decides whether and how to tell the contact. The answer reads
 // accepted; read it back to see whether the agent acted on it.
 $notification = $bird->whatsapp->agents->notifications->create(

@@ -9,7 +9,7 @@ namespace MessageBird\Wire\Model;
  * 
  * Use `can_start` to check whether the email limits let this broadcast start. If the balance runs out during sending, the broadcast waits up to 20 minutes and can continue automatically if enough funds become available during that wait. Otherwise it pauses until you resume it. It checks for funds once a minute. This does not enable automatic top-up or initiate a payment.
  * 
- * `limit_reason` is present only when `limited_by` is `monthly` and you have `org:billing` read access. The reason can reveal the organization's payment state. `broadcasts` is present only for a draft when the organization has a broadcast count limit.
+ * `limit_reason` is present only when `limited_by` is `monthly` and you have `org:billing` read access. The reason can reveal the organization's payment state. `broadcasts` is present only for a draft when the organization has a broadcast count limit. `concurrent` is present when a limit on broadcasts in progress at once applies.
  */
 class EmailBroadcastSendQuota
 {
@@ -92,14 +92,23 @@ class EmailBroadcastSendQuota
      */
     protected $limitReason;
     /**
-     * The organization's broadcast count allowance for the current window. This counts broadcasts rather than emails. The window is the billing period, or the UTC day when no current billing period is available.
+     * How many broadcasts you can send in the current period, and how many you have left. Each broadcast counts as one, however many emails it sends. The period is your billing period, or the current UTC day when you don't have a current billing period.
      * 
-     * Sending or scheduling a draft uses one broadcast from the window current when you submit the request. The scheduled send time does not determine the window. Sending an already scheduled broadcast again uses no additional broadcast allowance. `send_at` on the send-quota request does not change this allowance.
+     * Sending or scheduling a broadcast for the first time, including creating it with `send`, uses one broadcast from the period you're in when you make the request, whatever its scheduled send time. Sending a broadcast that's already scheduled doesn't use another. `send_at` on the send-quota request doesn't change these numbers.
      * 
      *
      * @var EmailBroadcastCountAllowance|null
      */
     protected $broadcasts;
+    /**
+     * How many broadcasts can be in progress at once, and how many are in progress now. A broadcast's send quota leaves that broadcast out of the count. A broadcast is in progress from when it's accepted to send until it finishes, is canceled or pauses. That includes time spent waiting for funds or for an email sending limit. A scheduled broadcast isn't in progress until its send time.
+     * 
+     * When `active` reaches `limit`, sending a broadcast now returns `E10011`. A scheduled broadcast checks again at its send time and waits while the limit is reached. A `limit` of 0 means no broadcast can start until the limit is raised.
+     * 
+     *
+     * @var EmailBroadcastConcurrencyAllowance|null
+     */
+    protected $concurrent;
     /**
      * Whether the organization's email limits let this broadcast start at `send_at`, or now if you omit it. This ignores a temporary funding restriction, including exhausted included volume when paid overage is available. It still checks daily limits and the monthly limit that applies after funding is restored.
      * 
@@ -317,9 +326,9 @@ class EmailBroadcastSendQuota
         return $this;
     }
     /**
-     * The organization's broadcast count allowance for the current window. This counts broadcasts rather than emails. The window is the billing period, or the UTC day when no current billing period is available.
+     * How many broadcasts you can send in the current period, and how many you have left. Each broadcast counts as one, however many emails it sends. The period is your billing period, or the current UTC day when you don't have a current billing period.
      * 
-     * Sending or scheduling a draft uses one broadcast from the window current when you submit the request. The scheduled send time does not determine the window. Sending an already scheduled broadcast again uses no additional broadcast allowance. `send_at` on the send-quota request does not change this allowance.
+     * Sending or scheduling a broadcast for the first time, including creating it with `send`, uses one broadcast from the period you're in when you make the request, whatever its scheduled send time. Sending a broadcast that's already scheduled doesn't use another. `send_at` on the send-quota request doesn't change these numbers.
      * 
      *
      * @return EmailBroadcastCountAllowance|null
@@ -329,9 +338,9 @@ class EmailBroadcastSendQuota
         return $this->broadcasts;
     }
     /**
-    * The organization's broadcast count allowance for the current window. This counts broadcasts rather than emails. The window is the billing period, or the UTC day when no current billing period is available.
+    * How many broadcasts you can send in the current period, and how many you have left. Each broadcast counts as one, however many emails it sends. The period is your billing period, or the current UTC day when you don't have a current billing period.
     
-    Sending or scheduling a draft uses one broadcast from the window current when you submit the request. The scheduled send time does not determine the window. Sending an already scheduled broadcast again uses no additional broadcast allowance. `send_at` on the send-quota request does not change this allowance.
+    Sending or scheduling a broadcast for the first time, including creating it with `send`, uses one broadcast from the period you're in when you make the request, whatever its scheduled send time. Sending a broadcast that's already scheduled doesn't use another. `send_at` on the send-quota request doesn't change these numbers.
     
     *
     * @param EmailBroadcastCountAllowance|null $broadcasts
@@ -342,6 +351,34 @@ class EmailBroadcastSendQuota
     {
         $this->initialized['broadcasts'] = true;
         $this->broadcasts = $broadcasts;
+        return $this;
+    }
+    /**
+     * How many broadcasts can be in progress at once, and how many are in progress now. A broadcast's send quota leaves that broadcast out of the count. A broadcast is in progress from when it's accepted to send until it finishes, is canceled or pauses. That includes time spent waiting for funds or for an email sending limit. A scheduled broadcast isn't in progress until its send time.
+     * 
+     * When `active` reaches `limit`, sending a broadcast now returns `E10011`. A scheduled broadcast checks again at its send time and waits while the limit is reached. A `limit` of 0 means no broadcast can start until the limit is raised.
+     * 
+     *
+     * @return EmailBroadcastConcurrencyAllowance|null
+     */
+    public function getConcurrent(): ?EmailBroadcastConcurrencyAllowance
+    {
+        return $this->concurrent;
+    }
+    /**
+    * How many broadcasts can be in progress at once, and how many are in progress now. A broadcast's send quota leaves that broadcast out of the count. A broadcast is in progress from when it's accepted to send until it finishes, is canceled or pauses. That includes time spent waiting for funds or for an email sending limit. A scheduled broadcast isn't in progress until its send time.
+    
+    When `active` reaches `limit`, sending a broadcast now returns `E10011`. A scheduled broadcast checks again at its send time and waits while the limit is reached. A `limit` of 0 means no broadcast can start until the limit is raised.
+    
+    *
+    * @param EmailBroadcastConcurrencyAllowance|null $concurrent
+    *
+    * @return self
+    */
+    public function setConcurrent(?EmailBroadcastConcurrencyAllowance $concurrent): self
+    {
+        $this->initialized['concurrent'] = true;
+        $this->concurrent = $concurrent;
         return $this;
     }
     /**

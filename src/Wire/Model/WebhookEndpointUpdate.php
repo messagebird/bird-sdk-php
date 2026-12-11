@@ -53,6 +53,12 @@ class WebhookEndpointUpdate
      */
     protected $status;
     /**
+     * Replace the linked workspace OAuth profile ID (`wop_` prefix). Omit to keep unchanged, or send null to unlink.
+     *
+     * @var string|null
+     */
+    protected $oauthProfileId;
+    /**
      * Replacement delivery URL. Same rules as at creation: HTTPS, at most 2048 characters, and the host must be publicly reachable (private, loopback, and link-local addresses return a `422`). Omit to keep the current URL. A connector endpoint's URL comes from its connector and cannot be replaced: any value returns a `422`.
      * 
      *
@@ -186,6 +192,28 @@ class WebhookEndpointUpdate
     {
         $this->initialized['status'] = true;
         $this->status = $status;
+        return $this;
+    }
+    /**
+     * Replace the linked workspace OAuth profile ID (`wop_` prefix). Omit to keep unchanged, or send null to unlink.
+     *
+     * @return string|null
+     */
+    public function getOauthProfileId(): ?string
+    {
+        return $this->oauthProfileId;
+    }
+    /**
+     * Replace the linked workspace OAuth profile ID (`wop_` prefix). Omit to keep unchanged, or send null to unlink.
+     *
+     * @param string|null $oauthProfileId
+     *
+     * @return self
+     */
+    public function setOauthProfileId(?string $oauthProfileId): self
+    {
+        $this->initialized['oauthProfileId'] = true;
+        $this->oauthProfileId = $oauthProfileId;
         return $this;
     }
 }

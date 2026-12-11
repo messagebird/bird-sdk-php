@@ -22,7 +22,7 @@ class SMSSendOptions
      */
     protected $smartEncoding = false;
     /**
-     * Send even if the recipient is suppressed for the sender, including after replying STOP: Bird skips every suppression reason and records the flag on the message, while communication preferences the recipient revoked still apply. Only `authentication` and `transactional` messages take it; `true` on a `marketing` or `service` message returns `422`, as does any use before Bird enables it for your workspace. Omit it to use the setting of the profile in `messaging_profile_id`.
+     * Send even if the recipient is suppressed for the sender, including after replying STOP: Bird skips every suppression reason and records the flag on the message, while communication preferences the recipient revoked still apply. Only `authentication` and `transactional` messages take it; an effective `true` on a `marketing` or `service` message returns `422`. Available only to Enterprise workspaces under a signed agreement accepting full compliance and legal responsibility for messages sent to opted-out recipients; any send whose effective `ignore_suppression` is `true` (set on the request or inherited from `messaging_profile_id`) returns `422` without that workspace grant. Self-managed STOP confirmations do not need this option: leave it unset or `false` (or set `false` explicitly to override a profile's `true`), because a fresh `keyword_stop` suppression does not itself block a `transactional` reply from the number the subscriber texted for 60 seconds after `last_asserted_at` (other suppressions, revoked preferences, and normal send checks still apply). Omit it to use the setting of the profile in `messaging_profile_id`.
      *
      * @var bool|null
      */
@@ -68,7 +68,7 @@ class SMSSendOptions
         return $this;
     }
     /**
-     * Send even if the recipient is suppressed for the sender, including after replying STOP: Bird skips every suppression reason and records the flag on the message, while communication preferences the recipient revoked still apply. Only `authentication` and `transactional` messages take it; `true` on a `marketing` or `service` message returns `422`, as does any use before Bird enables it for your workspace. Omit it to use the setting of the profile in `messaging_profile_id`.
+     * Send even if the recipient is suppressed for the sender, including after replying STOP: Bird skips every suppression reason and records the flag on the message, while communication preferences the recipient revoked still apply. Only `authentication` and `transactional` messages take it; an effective `true` on a `marketing` or `service` message returns `422`. Available only to Enterprise workspaces under a signed agreement accepting full compliance and legal responsibility for messages sent to opted-out recipients; any send whose effective `ignore_suppression` is `true` (set on the request or inherited from `messaging_profile_id`) returns `422` without that workspace grant. Self-managed STOP confirmations do not need this option: leave it unset or `false` (or set `false` explicitly to override a profile's `true`), because a fresh `keyword_stop` suppression does not itself block a `transactional` reply from the number the subscriber texted for 60 seconds after `last_asserted_at` (other suppressions, revoked preferences, and normal send checks still apply). Omit it to use the setting of the profile in `messaging_profile_id`.
      *
      * @return bool|null
      */
@@ -77,7 +77,7 @@ class SMSSendOptions
         return $this->ignoreSuppression;
     }
     /**
-     * Send even if the recipient is suppressed for the sender, including after replying STOP: Bird skips every suppression reason and records the flag on the message, while communication preferences the recipient revoked still apply. Only `authentication` and `transactional` messages take it; `true` on a `marketing` or `service` message returns `422`, as does any use before Bird enables it for your workspace. Omit it to use the setting of the profile in `messaging_profile_id`.
+     * Send even if the recipient is suppressed for the sender, including after replying STOP: Bird skips every suppression reason and records the flag on the message, while communication preferences the recipient revoked still apply. Only `authentication` and `transactional` messages take it; an effective `true` on a `marketing` or `service` message returns `422`. Available only to Enterprise workspaces under a signed agreement accepting full compliance and legal responsibility for messages sent to opted-out recipients; any send whose effective `ignore_suppression` is `true` (set on the request or inherited from `messaging_profile_id`) returns `422` without that workspace grant. Self-managed STOP confirmations do not need this option: leave it unset or `false` (or set `false` explicitly to override a profile's `true`), because a fresh `keyword_stop` suppression does not itself block a `transactional` reply from the number the subscriber texted for 60 seconds after `last_asserted_at` (other suppressions, revoked preferences, and normal send checks still apply). Omit it to use the setting of the profile in `messaging_profile_id`.
      *
      * @param bool|null $ignoreSuppression
      *

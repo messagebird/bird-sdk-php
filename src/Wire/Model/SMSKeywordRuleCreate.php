@@ -70,7 +70,7 @@ class SMSKeywordRuleCreate
      */
     protected $reply;
     /**
-     * Set this with `reply: null` to confirm you send this reply from your own system, which switches Bird's auto-reply off for the rule. Required to send no reply, and rejected when a reply is given, so the two can never disagree.
+     * Set this with `reply: null` to confirm you send this reply from your own system, which switches Bird's auto-reply off for the rule while keeping suppression tracking active. For `stop` rules, the fresh `keyword_stop` suppression does not itself block a `transactional` reply from the number the subscriber texted for 60 seconds after `last_asserted_at`, so your application can send its own opt-out confirmation without `options.ignore_suppression` (other suppressions such as `manual` or `carrier_opted_out`, revoked preferences, and normal send checks still apply). Required to send no reply, and rejected when a reply is given, so the two can never disagree.
      * 
      *
      * @var bool|null
@@ -246,7 +246,7 @@ class SMSKeywordRuleCreate
         return $this;
     }
     /**
-     * Set this with `reply: null` to confirm you send this reply from your own system, which switches Bird's auto-reply off for the rule. Required to send no reply, and rejected when a reply is given, so the two can never disagree.
+     * Set this with `reply: null` to confirm you send this reply from your own system, which switches Bird's auto-reply off for the rule while keeping suppression tracking active. For `stop` rules, the fresh `keyword_stop` suppression does not itself block a `transactional` reply from the number the subscriber texted for 60 seconds after `last_asserted_at`, so your application can send its own opt-out confirmation without `options.ignore_suppression` (other suppressions such as `manual` or `carrier_opted_out`, revoked preferences, and normal send checks still apply). Required to send no reply, and rejected when a reply is given, so the two can never disagree.
      * 
      *
      * @return bool|null
@@ -256,7 +256,7 @@ class SMSKeywordRuleCreate
         return $this->confirmedSelfManaged;
     }
     /**
-     * Set this with `reply: null` to confirm you send this reply from your own system, which switches Bird's auto-reply off for the rule. Required to send no reply, and rejected when a reply is given, so the two can never disagree.
+     * Set this with `reply: null` to confirm you send this reply from your own system, which switches Bird's auto-reply off for the rule while keeping suppression tracking active. For `stop` rules, the fresh `keyword_stop` suppression does not itself block a `transactional` reply from the number the subscriber texted for 60 seconds after `last_asserted_at`, so your application can send its own opt-out confirmation without `options.ignore_suppression` (other suppressions such as `manual` or `carrier_opted_out`, revoked preferences, and normal send checks still apply). Required to send no reply, and rejected when a reply is given, so the two can never disagree.
      *
      * @param bool|null $confirmedSelfManaged
      *

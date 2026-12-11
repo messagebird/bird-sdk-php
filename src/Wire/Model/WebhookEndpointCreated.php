@@ -73,6 +73,12 @@ class WebhookEndpointCreated extends \ArrayObject
      */
     protected $next;
     /**
+     * Linked workspace OAuth profile ID (`wop_` prefix), or null when unlinked.
+     *
+     * @var string|null
+     */
+    protected $oauthProfileId;
+    /**
      * @var \DateTime|null
      */
     protected $createdAt;
@@ -284,6 +290,28 @@ class WebhookEndpointCreated extends \ArrayObject
     {
         $this->initialized['next'] = true;
         $this->next = $next;
+        return $this;
+    }
+    /**
+     * Linked workspace OAuth profile ID (`wop_` prefix), or null when unlinked.
+     *
+     * @return string|null
+     */
+    public function getOauthProfileId(): ?string
+    {
+        return $this->oauthProfileId;
+    }
+    /**
+     * Linked workspace OAuth profile ID (`wop_` prefix), or null when unlinked.
+     *
+     * @param string|null $oauthProfileId
+     *
+     * @return self
+     */
+    public function setOauthProfileId(?string $oauthProfileId): self
+    {
+        $this->initialized['oauthProfileId'] = true;
+        $this->oauthProfileId = $oauthProfileId;
         return $this;
     }
     /**

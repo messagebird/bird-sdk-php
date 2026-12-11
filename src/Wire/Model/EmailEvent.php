@@ -28,7 +28,7 @@ class EmailEvent
      * - `email.delivered`: The recipient's mail server accepted the message.
      * - `email.bounced`: Delivery permanently failed at the recipient's mail server.
      * - `email.out_of_band_bounce`: A bounce notification arrived after the message had already been accepted for delivery.
-     * - `email.rejected`: We rejected the message before attempting delivery, for example because the recipient is suppressed.
+     * - `email.rejected`: We stopped sending the message, for example because the recipient is suppressed.
      * - `email.canceled`: A scheduled send was canceled before it fired. Fires once for each message regardless of its recipient count.
      * - `email.opened`: The recipient opened the message. Can fire more than once per recipient.
      * - `email.clicked`: The recipient clicked a tracked link in the message. Can fire more than once per recipient.
@@ -97,13 +97,13 @@ class EmailEvent
      * Specific cause of rejection. Present on `email.rejected` events only.
      * 
      * - `recipient_suppressed`: The recipient is on the workspace suppression list.
-     * - `transmission_failed`: The message could not be transmitted for delivery.
+     * - `transmission_failed`: Transmission to the email provider failed or was never confirmed.
      * - `generation_failure`: The message could not be built for delivery, because of a template or content issue.
      * - `policy_rejection`: The message was refused by sending policy.
      * - `domain_unverified`: The sending domain was not verified.
      * - `quota_exceeded`: The organization's send quota was reached.
      * - `recipient_not_allowed`: This recipient was not allowed for this send. For a send from the shared onboarding domain, every recipient has to be a verified member of the workspace.
-     * - `workspace_suspended`: The workspace is suspended, so this mail was not sent and will not be sent after reactivation. Contact Bird support to reactivate the workspace.
+     * - `workspace_suspended`: The workspace is suspended, so sending this mail was stopped and it will not be sent after reactivation. Contact Bird support to reactivate the workspace.
      * 
      *
      * @var string|null
@@ -199,7 +199,7 @@ class EmailEvent
      * - `email.delivered`: The recipient's mail server accepted the message.
      * - `email.bounced`: Delivery permanently failed at the recipient's mail server.
      * - `email.out_of_band_bounce`: A bounce notification arrived after the message had already been accepted for delivery.
-     * - `email.rejected`: We rejected the message before attempting delivery, for example because the recipient is suppressed.
+     * - `email.rejected`: We stopped sending the message, for example because the recipient is suppressed.
      * - `email.canceled`: A scheduled send was canceled before it fired. Fires once for each message regardless of its recipient count.
      * - `email.opened`: The recipient opened the message. Can fire more than once per recipient.
      * - `email.clicked`: The recipient clicked a tracked link in the message. Can fire more than once per recipient.
@@ -226,7 +226,7 @@ class EmailEvent
     - `email.delivered`: The recipient's mail server accepted the message.
     - `email.bounced`: Delivery permanently failed at the recipient's mail server.
     - `email.out_of_band_bounce`: A bounce notification arrived after the message had already been accepted for delivery.
-    - `email.rejected`: We rejected the message before attempting delivery, for example because the recipient is suppressed.
+    - `email.rejected`: We stopped sending the message, for example because the recipient is suppressed.
     - `email.canceled`: A scheduled send was canceled before it fired. Fires once for each message regardless of its recipient count.
     - `email.opened`: The recipient opened the message. Can fire more than once per recipient.
     - `email.clicked`: The recipient clicked a tracked link in the message. Can fire more than once per recipient.
@@ -420,13 +420,13 @@ class EmailEvent
      * Specific cause of rejection. Present on `email.rejected` events only.
      * 
      * - `recipient_suppressed`: The recipient is on the workspace suppression list.
-     * - `transmission_failed`: The message could not be transmitted for delivery.
+     * - `transmission_failed`: Transmission to the email provider failed or was never confirmed.
      * - `generation_failure`: The message could not be built for delivery, because of a template or content issue.
      * - `policy_rejection`: The message was refused by sending policy.
      * - `domain_unverified`: The sending domain was not verified.
      * - `quota_exceeded`: The organization's send quota was reached.
      * - `recipient_not_allowed`: This recipient was not allowed for this send. For a send from the shared onboarding domain, every recipient has to be a verified member of the workspace.
-     * - `workspace_suspended`: The workspace is suspended, so this mail was not sent and will not be sent after reactivation. Contact Bird support to reactivate the workspace.
+     * - `workspace_suspended`: The workspace is suspended, so sending this mail was stopped and it will not be sent after reactivation. Contact Bird support to reactivate the workspace.
      * 
      *
      * @return string|null
@@ -439,13 +439,13 @@ class EmailEvent
     * Specific cause of rejection. Present on `email.rejected` events only.
     
     - `recipient_suppressed`: The recipient is on the workspace suppression list.
-    - `transmission_failed`: The message could not be transmitted for delivery.
+    - `transmission_failed`: Transmission to the email provider failed or was never confirmed.
     - `generation_failure`: The message could not be built for delivery, because of a template or content issue.
     - `policy_rejection`: The message was refused by sending policy.
     - `domain_unverified`: The sending domain was not verified.
     - `quota_exceeded`: The organization's send quota was reached.
     - `recipient_not_allowed`: This recipient was not allowed for this send. For a send from the shared onboarding domain, every recipient has to be a verified member of the workspace.
-    - `workspace_suspended`: The workspace is suspended, so this mail was not sent and will not be sent after reactivation. Contact Bird support to reactivate the workspace.
+    - `workspace_suspended`: The workspace is suspended, so sending this mail was stopped and it will not be sent after reactivation. Contact Bird support to reactivate the workspace.
     
     *
     * @param string|null $rejectionReason

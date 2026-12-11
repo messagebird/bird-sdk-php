@@ -3,9 +3,9 @@
 namespace MessageBird\Wire\Model;
 
 /**
- * The organization's broadcast count allowance for the current window. This counts broadcasts rather than emails. The window is the billing period, or the UTC day when no current billing period is available.
+ * How many broadcasts you can send in the current period, and how many you have left. Each broadcast counts as one, however many emails it sends. The period is your billing period, or the current UTC day when you don't have a current billing period.
  * 
- * Sending or scheduling a draft uses one broadcast from the window current when you submit the request. The scheduled send time does not determine the window. Sending an already scheduled broadcast again uses no additional broadcast allowance. `send_at` on the send-quota request does not change this allowance.
+ * Sending or scheduling a broadcast for the first time, including creating it with `send`, uses one broadcast from the period you're in when you make the request, whatever its scheduled send time. Sending a broadcast that's already scheduled doesn't use another. `send_at` on the send-quota request doesn't change these numbers.
  */
 class EmailBroadcastCountAllowance
 {
@@ -18,28 +18,37 @@ class EmailBroadcastCountAllowance
         return array_key_exists($property, $this->initialized);
     }
     /**
-     * Maximum number of broadcasts the organization can send in this window.
+     * Maximum number of broadcasts you can send in this period.
      * 
      *
      * @var int|null
      */
     protected $limit;
     /**
-     * Number of broadcasts remaining in this window. At 0, you cannot send or schedule a draft.
+     * Number of broadcasts you have left in this period. At 0, you can't send or schedule a new broadcast until `resets_at`. A `limit` of 0 doesn't reset, so it has to be raised first.
      * 
      *
      * @var int|null
      */
     protected $remaining;
     /**
-     * When the window ends and broadcast usage resets to 0. This is the end of the billing period, or the end of the UTC day when no current billing period is available.
+     * When this period ends and your broadcast count starts again from 0. This is the end of your billing period, or the end of the UTC day when you don't have a current billing period.
      * 
      *
      * @var \DateTime|null
      */
     protected $resetsAt;
     /**
-     * Maximum number of broadcasts the organization can send in this window.
+     * A suggestion for raising this limit, based on your current plan and our published plans. A custom limit that holds your organization's limit regardless of plan gets `contact_sales`, because a plan change won't raise it. The limit is checked again when you send.
+     * 
+     * Included once you reach the limit, if you can read billing. It can be missing while billing data is unavailable. Try again later to get it.
+     * 
+     *
+     * @var EmailBroadcastLimitResolution|null
+     */
+    protected $resolution;
+    /**
+     * Maximum number of broadcasts you can send in this period.
      * 
      *
      * @return int|null
@@ -49,7 +58,7 @@ class EmailBroadcastCountAllowance
         return $this->limit;
     }
     /**
-     * Maximum number of broadcasts the organization can send in this window.
+     * Maximum number of broadcasts you can send in this period.
      *
      * @param int|null $limit
      *
@@ -62,7 +71,7 @@ class EmailBroadcastCountAllowance
         return $this;
     }
     /**
-     * Number of broadcasts remaining in this window. At 0, you cannot send or schedule a draft.
+     * Number of broadcasts you have left in this period. At 0, you can't send or schedule a new broadcast until `resets_at`. A `limit` of 0 doesn't reset, so it has to be raised first.
      * 
      *
      * @return int|null
@@ -72,7 +81,7 @@ class EmailBroadcastCountAllowance
         return $this->remaining;
     }
     /**
-     * Number of broadcasts remaining in this window. At 0, you cannot send or schedule a draft.
+     * Number of broadcasts you have left in this period. At 0, you can't send or schedule a new broadcast until `resets_at`. A `limit` of 0 doesn't reset, so it has to be raised first.
      *
      * @param int|null $remaining
      *
@@ -85,7 +94,7 @@ class EmailBroadcastCountAllowance
         return $this;
     }
     /**
-     * When the window ends and broadcast usage resets to 0. This is the end of the billing period, or the end of the UTC day when no current billing period is available.
+     * When this period ends and your broadcast count starts again from 0. This is the end of your billing period, or the end of the UTC day when you don't have a current billing period.
      * 
      *
      * @return \DateTime|null
@@ -95,7 +104,7 @@ class EmailBroadcastCountAllowance
         return $this->resetsAt;
     }
     /**
-     * When the window ends and broadcast usage resets to 0. This is the end of the billing period, or the end of the UTC day when no current billing period is available.
+     * When this period ends and your broadcast count starts again from 0. This is the end of your billing period, or the end of the UTC day when you don't have a current billing period.
      *
      * @param \DateTime|null $resetsAt
      *
@@ -105,6 +114,34 @@ class EmailBroadcastCountAllowance
     {
         $this->initialized['resetsAt'] = true;
         $this->resetsAt = $resetsAt;
+        return $this;
+    }
+    /**
+     * A suggestion for raising this limit, based on your current plan and our published plans. A custom limit that holds your organization's limit regardless of plan gets `contact_sales`, because a plan change won't raise it. The limit is checked again when you send.
+     * 
+     * Included once you reach the limit, if you can read billing. It can be missing while billing data is unavailable. Try again later to get it.
+     * 
+     *
+     * @return EmailBroadcastLimitResolution|null
+     */
+    public function getResolution(): ?EmailBroadcastLimitResolution
+    {
+        return $this->resolution;
+    }
+    /**
+    * A suggestion for raising this limit, based on your current plan and our published plans. A custom limit that holds your organization's limit regardless of plan gets `contact_sales`, because a plan change won't raise it. The limit is checked again when you send.
+    
+    Included once you reach the limit, if you can read billing. It can be missing while billing data is unavailable. Try again later to get it.
+    
+    *
+    * @param EmailBroadcastLimitResolution|null $resolution
+    *
+    * @return self
+    */
+    public function setResolution(?EmailBroadcastLimitResolution $resolution): self
+    {
+        $this->initialized['resolution'] = true;
+        $this->resolution = $resolution;
         return $this;
     }
 }

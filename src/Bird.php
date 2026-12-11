@@ -43,6 +43,7 @@ use MessageBird\Resources\SmsSuppressions;
 use MessageBird\Resources\SmsTemplates;
 use MessageBird\Resources\Suppressions;
 use MessageBird\Resources\Verify;
+use MessageBird\Resources\WebhookCallbacks;
 use MessageBird\Resources\Voice;
 use MessageBird\Resources\Whatsapp;
 use Symfony\Component\HttpClient\HttpClient;
@@ -120,6 +121,7 @@ final class Bird
     public readonly SmsSenders $smsSenders;
     public readonly ComplianceDocumentTemplates $complianceDocumentTemplates;
     public readonly Webhooks $webhooks;
+    public readonly WebhookCallbacks $webhookCallbacks;
     public readonly Realtime $realtime;
 
     /**
@@ -209,6 +211,7 @@ final class Bird
         $this->smsSenders = new SmsSenders($this);
         $this->complianceDocumentTemplates = new ComplianceDocumentTemplates($this);
         $this->webhooks = new Webhooks($this, $webhookSecret);
+        $this->webhookCallbacks = new WebhookCallbacks($this);
         // Extra credentials some operations require, keyed by the security scheme that
         // names them: [header, value, how-to-supply]. A generated method names its
         // schemes; this client resolves them.

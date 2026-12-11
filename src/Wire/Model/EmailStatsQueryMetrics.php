@@ -88,7 +88,7 @@ class EmailStatsQueryMetrics
      */
     protected $deferred;
     /**
-     * Distinct message recipients rejected before provider delivery.
+     * Distinct message recipients with a rejection event.
      *
      * @var int|null
      */
@@ -514,7 +514,7 @@ class EmailStatsQueryMetrics
         return $this;
     }
     /**
-     * Distinct message recipients rejected before provider delivery.
+     * Distinct message recipients with a rejection event.
      *
      * @return int|null
      */
@@ -523,7 +523,7 @@ class EmailStatsQueryMetrics
         return $this->rejected;
     }
     /**
-     * Distinct message recipients rejected before provider delivery.
+     * Distinct message recipients with a rejection event.
      *
      * @param int|null $rejected
      *

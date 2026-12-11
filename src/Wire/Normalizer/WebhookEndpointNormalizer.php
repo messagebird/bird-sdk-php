@@ -101,6 +101,13 @@ class WebhookEndpointNormalizer implements DenormalizerInterface, NormalizerInte
         elseif (\array_key_exists('next', $data) && $data['next'] === null) {
             $object->setNext(null);
         }
+        if (\array_key_exists('oauth_profile_id', $data) && $data['oauth_profile_id'] !== null) {
+            $object->setOauthProfileId($data['oauth_profile_id']);
+            unset($data['oauth_profile_id']);
+        }
+        elseif (\array_key_exists('oauth_profile_id', $data) && $data['oauth_profile_id'] === null) {
+            $object->setOauthProfileId(null);
+        }
         if (\array_key_exists('created_at', $data) && $data['created_at'] !== null) {
             $object->setCreatedAt(new \DateTime($data['created_at']));
             unset($data['created_at']);
@@ -150,6 +157,9 @@ class WebhookEndpointNormalizer implements DenormalizerInterface, NormalizerInte
         $dataArray['events'] = $values;
         if ($data->isInitialized('destination') && null !== $data->getDestination()) {
             $dataArray['destination'] = $data->getDestination();
+        }
+        if ($data->isInitialized('oauthProfileId')) {
+            $dataArray['oauth_profile_id'] = $data->getOauthProfileId();
         }
         foreach ($data as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {

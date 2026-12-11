@@ -47,6 +47,8 @@ final class Whatsapp extends WhatsappBase
 
     public readonly WhatsappSuppressions $suppressions;
 
+    public readonly WhatsappCallingPermissions $callingPermissions;
+
     public readonly WhatsappAgents $agents;
 
     public readonly WhatsappConversations $conversations;
@@ -65,6 +67,7 @@ final class Whatsapp extends WhatsappBase
         $this->businessAccounts = new WhatsappBusinessAccounts($client);
         $this->keywordRules = new WhatsappKeywordRules($client);
         $this->suppressions = new WhatsappSuppressions($client);
+        $this->callingPermissions = new WhatsappCallingPermissions($client);
         $this->agents = new WhatsappAgents($client);
         $this->conversations = new WhatsappConversations($client);
         $this->files = new WhatsappFiles($client);

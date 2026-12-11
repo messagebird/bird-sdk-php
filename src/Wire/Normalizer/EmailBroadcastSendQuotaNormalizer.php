@@ -88,6 +88,12 @@ class EmailBroadcastSendQuotaNormalizer implements DenormalizerInterface, Normal
         elseif (\array_key_exists('broadcasts', $data) && $data['broadcasts'] === null) {
             $object->setBroadcasts(null);
         }
+        if (\array_key_exists('concurrent', $data) && $data['concurrent'] !== null) {
+            $object->setConcurrent($this->denormalizer->denormalize($data['concurrent'], \MessageBird\Wire\Model\EmailBroadcastConcurrencyAllowance::class, 'json', $context));
+        }
+        elseif (\array_key_exists('concurrent', $data) && $data['concurrent'] === null) {
+            $object->setConcurrent(null);
+        }
         if (\array_key_exists('can_start', $data) && $data['can_start'] !== null) {
             $object->setCanStart($data['can_start']);
         }

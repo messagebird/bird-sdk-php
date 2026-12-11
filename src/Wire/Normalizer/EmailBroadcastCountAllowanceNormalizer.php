@@ -55,6 +55,12 @@ class EmailBroadcastCountAllowanceNormalizer implements DenormalizerInterface, N
         elseif (\array_key_exists('resets_at', $data) && $data['resets_at'] === null) {
             $object->setResetsAt(null);
         }
+        if (\array_key_exists('resolution', $data) && $data['resolution'] !== null) {
+            $object->setResolution($this->denormalizer->denormalize($data['resolution'], \MessageBird\Wire\Model\EmailBroadcastLimitResolution::class, 'json', $context));
+        }
+        elseif (\array_key_exists('resolution', $data) && $data['resolution'] === null) {
+            $object->setResolution(null);
+        }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null

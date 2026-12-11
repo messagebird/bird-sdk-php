@@ -111,7 +111,7 @@ class EmailMessage
      */
     protected $deferredCount = 0;
     /**
-     * Number of recipients rejected before delivery. Read the per-recipient `rejection_reason` field on `GET /v1/email/messages/{message_id}/recipients` for the specific cause.
+     * Number of recipients whose email was stopped. Read the per-recipient `rejection_reason` field on `GET /v1/email/messages/{message_id}/recipients` for the specific cause.
      * 
      *
      * @var int|null
@@ -612,7 +612,7 @@ class EmailMessage
         return $this;
     }
     /**
-     * Number of recipients rejected before delivery. Read the per-recipient `rejection_reason` field on `GET /v1/email/messages/{message_id}/recipients` for the specific cause.
+     * Number of recipients whose email was stopped. Read the per-recipient `rejection_reason` field on `GET /v1/email/messages/{message_id}/recipients` for the specific cause.
      * 
      *
      * @return int|null
@@ -622,7 +622,7 @@ class EmailMessage
         return $this->rejectedCount;
     }
     /**
-     * Number of recipients rejected before delivery. Read the per-recipient `rejection_reason` field on `GET /v1/email/messages/{message_id}/recipients` for the specific cause.
+     * Number of recipients whose email was stopped. Read the per-recipient `rejection_reason` field on `GET /v1/email/messages/{message_id}/recipients` for the specific cause.
      *
      * @param int|null $rejectedCount
      *

@@ -7,7 +7,7 @@ namespace MessageBird\Wire\Model;
  * 
  * These counts are successive lifecycle stages, so a recipient can appear in more than one:
  * 
- * - `rejected`: Happens before any send attempt, from suppression, policy, or a generation failure.
+ * - `rejected`: Sending stopped because of suppression, policy, or a generation failure.
  * - `deferred`: A temporary in-flight delay that is still being retried.
  * - `bounced`: A delivery failure, with its own hard, soft, admin, block, and undetermined sub-types.
  * - `complained`: Post-delivery spam feedback.
