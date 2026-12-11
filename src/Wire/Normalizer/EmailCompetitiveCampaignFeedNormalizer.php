@@ -43,6 +43,9 @@ class EmailCompetitiveCampaignFeedNormalizer implements DenormalizerInterface, N
         if (\array_key_exists('truncated', $data) && \is_int($data['truncated'])) {
             $data['truncated'] = (bool) $data['truncated'];
         }
+        if (\array_key_exists('replayed', $data) && \is_int($data['replayed'])) {
+            $data['replayed'] = (bool) $data['replayed'];
+        }
         if (\array_key_exists('period', $data) && $data['period'] !== null) {
             $object->setPeriod($this->denormalizer->denormalize($data['period'], \MessageBird\Wire\Model\EmailCompetitivePeriod::class, 'json', $context));
             unset($data['period']);
@@ -110,6 +113,27 @@ class EmailCompetitiveCampaignFeedNormalizer implements DenormalizerInterface, N
         elseif (\array_key_exists('refresh_cursor', $data) && $data['refresh_cursor'] === null) {
             $object->setRefreshCursor(null);
         }
+        if (\array_key_exists('fetched_at', $data) && $data['fetched_at'] !== null) {
+            $object->setFetchedAt(new \DateTime($data['fetched_at']));
+            unset($data['fetched_at']);
+        }
+        elseif (\array_key_exists('fetched_at', $data) && $data['fetched_at'] === null) {
+            $object->setFetchedAt(null);
+        }
+        if (\array_key_exists('replayed', $data) && $data['replayed'] !== null) {
+            $object->setReplayed($data['replayed']);
+            unset($data['replayed']);
+        }
+        elseif (\array_key_exists('replayed', $data) && $data['replayed'] === null) {
+            $object->setReplayed(null);
+        }
+        if (\array_key_exists('cost', $data) && $data['cost'] !== null) {
+            $object->setCost($this->denormalizer->denormalize($data['cost'], \MessageBird\Wire\Model\EmailCompetitiveCost::class, 'json', $context));
+            unset($data['cost']);
+        }
+        elseif (\array_key_exists('cost', $data) && $data['cost'] === null) {
+            $object->setCost(null);
+        }
         foreach ($data as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $object[$key] = $value_1;
@@ -140,6 +164,10 @@ class EmailCompetitiveCampaignFeedNormalizer implements DenormalizerInterface, N
             throw new \MessageBird\Exception\RequestValidationException('required field EmailCompetitiveCampaignFeed.refresh_cursor missing');
         }
         $dataArray['refresh_cursor'] = $data->getRefreshCursor();
+        if (!$data->isInitialized('cost')) {
+            throw new \MessageBird\Exception\RequestValidationException('required field EmailCompetitiveCampaignFeed.cost missing');
+        }
+        $dataArray['cost'] = $this->normalizer->normalize($data->getCost(), 'json', $context);
         foreach ($data as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;

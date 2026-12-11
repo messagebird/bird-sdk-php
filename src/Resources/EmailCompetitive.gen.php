@@ -7,12 +7,13 @@ declare(strict_types=1);
 namespace MessageBird\Resources;
 
 use MessageBird\RequestOptions;
+use MessageBird\Wire\Model\EmailCompetitivePricingEstimate;
 use MessageBird\Wire\Model\EmailCompetitiveVolumeSeries;
 
 class EmailCompetitiveBase extends Resource
 {
     /**
-     * Accepts up to 20 distinct watchlist entry IDs from `email.competitive.watchlist.get`. Omitting brand_ids requests the workspace's own line. Competitor lines retain the requested order after the workspace line, when present. Each line's source distinguishes estimated panel volume from the workspace's accepted sends. Returns daily series without pagination.
+     * Accepts up to 20 distinct watchlist entry IDs from `email.competitive.watchlist.get`. Omitting brand_ids requests the workspace's own line. Competitor lines retain the requested order after the workspace line, when present. Each line's source distinguishes estimated panel volume from the workspace's accepted sends. Returns daily series without pagination. Charged per covered brand once its monthly included requests run out, even when the answer holds no data; answers a panel failure cut short are free. A repeat within 24 hours replays free (`replayed`); only pass `refresh=true` when newer figures are needed. `cost` reports each request's charge. `402` means the wallet cannot pay, or `E24007` that the caller's monthly spend cap would be passed.
      *
      * @param array<string, mixed>|null $query query parameters (untyped for now)
      *
@@ -37,5 +38,22 @@ class EmailCompetitiveBase extends Resource
         $query = self::joinCsv($query, ['brand_ids']);
 
         return $this->single('GET', '/v1/email/competitive/volume-series', EmailCompetitiveVolumeSeries::class, null, $query, $options);
+    }
+
+    /**
+     * Call before a read that may be charged, such as a brand profile or a whole watchlist, when a person should agree to the cost first. `operation` names the read; pass `watchlist_brand_ids` for `volume_series` (the ids to plot) and for single-brand reads (exactly one). Use ids you already have, such as the one `email.competitive.watchlist.brands.create` returned; otherwise estimate `watchlist`, which takes no ids, and read it with the person's agreement to find them. `status` is `covered` when the read would be free, `priced` with `price.gross_amount` as the expected wallet debit, or `no_price`. Ask the person before reads costing more than 1 in the wallet's own currency (USD 1 or EUR 1) in total.
+     *
+     * @param array<string, mixed>|null $query query parameters (untyped for now)
+     *
+     * @example Estimate the cost of a watchlist read
+     * // Requires competitive:read permission in the target workspace.
+     * $estimate = $bird->email->competitive->pricingEstimate(['operation' => 'watchlist']);
+     * var_dump($estimate);
+     */
+    public function pricingEstimate(?array $query = null, ?RequestOptions $options = null): EmailCompetitivePricingEstimate
+    {
+        $query = self::joinCsv($query, ['watchlist_brand_ids']);
+
+        return $this->single('GET', '/v1/email/competitive/pricing-estimate', EmailCompetitivePricingEstimate::class, null, $query, $options);
     }
 }

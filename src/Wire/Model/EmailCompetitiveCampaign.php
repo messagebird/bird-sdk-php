@@ -3,7 +3,7 @@
 namespace MessageBird\Wire\Model;
 
 /**
- * The most recent campaign observed for a brand in the period.
+ * What the panel estimated about one campaign it observed.
  */
 class EmailCompetitiveCampaign extends \ArrayObject
 {

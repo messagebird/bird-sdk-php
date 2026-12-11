@@ -63,6 +63,27 @@ class EmailCompetitiveWatchlistSummary
      */
     protected $peerInboxPlacementMedianRate;
     /**
+     * Where your inbox placement ranks among the brands in that median and your own sending, 1 being the highest. Brands whose placements round to the same tenth of a percent, halves rounding up, share a rank. `null` when you have no placement figure or no watched brand has one.
+     * 
+     *
+     * @var int|null
+     */
+    protected $inboxPlacementRank;
+    /**
+     * How many placements that rank is out of, your own included. `null` exactly when the rank is.
+     * 
+     *
+     * @var int|null
+     */
+    protected $inboxPlacementRankedBrands;
+    /**
+     * Your inbox placement minus the peer median, in percentage points and not rounded. A placement of 0.921 against a median of 0.892 is 2.9. `null` when either figure is.
+     * 
+     *
+     * @var float|null
+     */
+    protected $inboxPlacementGapPoints;
+    /**
      * Your share of everything the watched set sent over the period, your own sending included in the total. Your half of the ratio is an exact count of your own sending while the rest is the panel's estimate, so the two sides are measured differently.
      * 
      *
@@ -197,6 +218,75 @@ class EmailCompetitiveWatchlistSummary
     {
         $this->initialized['peerInboxPlacementMedianRate'] = true;
         $this->peerInboxPlacementMedianRate = $peerInboxPlacementMedianRate;
+        return $this;
+    }
+    /**
+     * Where your inbox placement ranks among the brands in that median and your own sending, 1 being the highest. Brands whose placements round to the same tenth of a percent, halves rounding up, share a rank. `null` when you have no placement figure or no watched brand has one.
+     * 
+     *
+     * @return int|null
+     */
+    public function getInboxPlacementRank(): ?int
+    {
+        return $this->inboxPlacementRank;
+    }
+    /**
+     * Where your inbox placement ranks among the brands in that median and your own sending, 1 being the highest. Brands whose placements round to the same tenth of a percent, halves rounding up, share a rank. `null` when you have no placement figure or no watched brand has one.
+     *
+     * @param int|null $inboxPlacementRank
+     *
+     * @return self
+     */
+    public function setInboxPlacementRank(?int $inboxPlacementRank): self
+    {
+        $this->initialized['inboxPlacementRank'] = true;
+        $this->inboxPlacementRank = $inboxPlacementRank;
+        return $this;
+    }
+    /**
+     * How many placements that rank is out of, your own included. `null` exactly when the rank is.
+     * 
+     *
+     * @return int|null
+     */
+    public function getInboxPlacementRankedBrands(): ?int
+    {
+        return $this->inboxPlacementRankedBrands;
+    }
+    /**
+     * How many placements that rank is out of, your own included. `null` exactly when the rank is.
+     *
+     * @param int|null $inboxPlacementRankedBrands
+     *
+     * @return self
+     */
+    public function setInboxPlacementRankedBrands(?int $inboxPlacementRankedBrands): self
+    {
+        $this->initialized['inboxPlacementRankedBrands'] = true;
+        $this->inboxPlacementRankedBrands = $inboxPlacementRankedBrands;
+        return $this;
+    }
+    /**
+     * Your inbox placement minus the peer median, in percentage points and not rounded. A placement of 0.921 against a median of 0.892 is 2.9. `null` when either figure is.
+     * 
+     *
+     * @return float|null
+     */
+    public function getInboxPlacementGapPoints(): ?float
+    {
+        return $this->inboxPlacementGapPoints;
+    }
+    /**
+     * Your inbox placement minus the peer median, in percentage points and not rounded. A placement of 0.921 against a median of 0.892 is 2.9. `null` when either figure is.
+     *
+     * @param float|null $inboxPlacementGapPoints
+     *
+     * @return self
+     */
+    public function setInboxPlacementGapPoints(?float $inboxPlacementGapPoints): self
+    {
+        $this->initialized['inboxPlacementGapPoints'] = true;
+        $this->inboxPlacementGapPoints = $inboxPlacementGapPoints;
         return $this;
     }
 }

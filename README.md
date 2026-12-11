@@ -18,7 +18,7 @@ The official PHP SDK for the [Bird](https://bird.com) API. Send email, SMS, and 
 
 ## Requirements
 
-PHP 8.2 or newer. Any [PSR-18](https://www.php-fig.org/psr/psr-18/) HTTP client (Guzzle, Symfony HttpClient, and so on) is discovered automatically, so you do not need to configure one.
+PHP 8.2 or newer. A fresh install with Composer 2.9 or newer needs PHP 8.3 or newer: on PHP 8.2, Composer's default security-advisory check blocks a dependency. Any [PSR-18](https://www.php-fig.org/psr/psr-18/) HTTP client (Guzzle, Symfony HttpClient, and so on) is discovered automatically, so you do not need to configure one.
 
 ## Install
 

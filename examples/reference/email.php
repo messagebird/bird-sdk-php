@@ -503,6 +503,39 @@ $report = $bird->email->competitive->volumeSeries(['range' => 30, 'brand_ids' =>
 var_dump($report);
 
 // Requires competitive:read permission in the target workspace.
+$estimate = $bird->email->competitive->pricingEstimate(['operation' => 'watchlist']);
+var_dump($estimate);
+
+// Requires competitive:read permission in the target workspace.
+$declaration = $bird->email->competitive->declaration->get();
+var_dump($declaration);
+
+// Requires competitive:read permission in the target workspace.
+$found = $bird->email->competitive->declaration->suggestions();
+foreach ($found->getSuggestions() ?? [] as $company) {
+    echo $company->getCompanyId(), ' ', $company->getCompanyName(), PHP_EOL;
+}
+
+// Requires competitive:write permission in the target workspace.
+$found = $bird->email->competitive->declaration->suggestions();
+$company = null;
+foreach ($found->getSuggestions() ?? [] as $suggestion) {
+    if ($suggestion->getCompanyName() === 'Acme Group') {
+        $company = $suggestion;
+        break;
+    }
+}
+if ($company === null) {
+    throw new \RuntimeException('Acme Group is not among the suggestions');
+}
+$params = (new \MessageBird\Wire\Model\EmailCompetitiveDeclarationUpdate())
+    ->setStatus('in_panel')
+    ->setCompanyId($company->getCompanyId())
+    ->setAnchorDomain(($company->getAnchorDomains() ?? [])[0]);
+$declaration = $bird->email->competitive->declaration->set($params);
+var_dump($declaration);
+
+// Requires competitive:read permission in the target workspace.
 $watchlist = $bird->email->competitive->watchlist->get(['range' => 30]);
 $watchlistBrandId = null;
 foreach ($watchlist->getData() ?? [] as $row) {
@@ -674,6 +707,17 @@ if ($sendingDomain === null) {
 }
 $report = $bird->email->inboxInsights->seedTests->configuration->get(['sending_domain' => $sendingDomain]);
 var_dump($report);
+
+// Requires inbox_insights:read permission in the target workspace. Spends no allowance.
+$preview = $bird->email->inboxInsights->seedTests->preview([
+    'sending_domain' => 'mail.example.com',
+    'list_type' => 'private',
+    'engagement_profile' => 'all',
+    'regions' => ['Primary Webmail', 'Europe - UK'],
+]);
+foreach ($preview->getProviders() ?? [] as $provider) {
+    echo $provider->getMailboxProvider(), ' ', $provider->getSeedCount(), PHP_EOL;
+}
 
 // Requires inbox_insights:read permission in the target workspace.
 $sendingDomain = null;

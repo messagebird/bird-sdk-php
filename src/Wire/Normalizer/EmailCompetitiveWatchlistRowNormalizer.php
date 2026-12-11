@@ -61,6 +61,12 @@ class EmailCompetitiveWatchlistRowNormalizer implements DenormalizerInterface, N
         elseif (\array_key_exists('watchlist_brand_id', $data) && $data['watchlist_brand_id'] === null) {
             $object->setWatchlistBrandId(null);
         }
+        if (\array_key_exists('brand_id', $data) && $data['brand_id'] !== null) {
+            $object->setBrandId($data['brand_id']);
+        }
+        elseif (\array_key_exists('brand_id', $data) && $data['brand_id'] === null) {
+            $object->setBrandId(null);
+        }
         if (\array_key_exists('is_workspace', $data) && $data['is_workspace'] !== null) {
             $object->setIsWorkspace($data['is_workspace']);
         }
@@ -154,6 +160,12 @@ class EmailCompetitiveWatchlistRowNormalizer implements DenormalizerInterface, N
         }
         elseif (\array_key_exists('provenance', $data) && $data['provenance'] === null) {
             $object->setProvenance(null);
+        }
+        if (\array_key_exists('rental', $data) && $data['rental'] !== null) {
+            $object->setRental($this->denormalizer->denormalize($data['rental'], \MessageBird\Wire\Model\EmailCompetitiveWatchlistRowRental::class, 'json', $context));
+        }
+        elseif (\array_key_exists('rental', $data) && $data['rental'] === null) {
+            $object->setRental(null);
         }
         return $object;
     }

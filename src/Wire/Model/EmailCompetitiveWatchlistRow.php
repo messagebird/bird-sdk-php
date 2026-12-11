@@ -32,6 +32,12 @@ class EmailCompetitiveWatchlistRow
      */
     protected $watchlistBrandId;
     /**
+     * The brand's panel ID, as brand search returns it. Adding it again keeps a removed brand before its paid month ends. Absent on your own row.
+     *
+     * @var string|null
+     */
+    protected $brandId;
+    /**
      * True on the row describing your own workspace's sending.
      *
      * @var bool|null
@@ -146,6 +152,13 @@ class EmailCompetitiveWatchlistRow
      */
     protected $provenance;
     /**
+     * The brand's monthly rental: whether it renews or is held until its paid month ends after being removed. Null on your own row, which is not rented.
+     * 
+     *
+     * @var EmailCompetitiveWatchlistRowRental|null
+     */
+    protected $rental;
+    /**
      * @return string|null
      */
     public function getWatchlistBrandId(): ?string
@@ -161,6 +174,28 @@ class EmailCompetitiveWatchlistRow
     {
         $this->initialized['watchlistBrandId'] = true;
         $this->watchlistBrandId = $watchlistBrandId;
+        return $this;
+    }
+    /**
+     * The brand's panel ID, as brand search returns it. Adding it again keeps a removed brand before its paid month ends. Absent on your own row.
+     *
+     * @return string|null
+     */
+    public function getBrandId(): ?string
+    {
+        return $this->brandId;
+    }
+    /**
+     * The brand's panel ID, as brand search returns it. Adding it again keeps a removed brand before its paid month ends. Absent on your own row.
+     *
+     * @param string|null $brandId
+     *
+     * @return self
+     */
+    public function setBrandId(?string $brandId): self
+    {
+        $this->initialized['brandId'] = true;
+        $this->brandId = $brandId;
         return $this;
     }
     /**
@@ -532,6 +567,29 @@ class EmailCompetitiveWatchlistRow
     {
         $this->initialized['provenance'] = true;
         $this->provenance = $provenance;
+        return $this;
+    }
+    /**
+     * The brand's monthly rental: whether it renews or is held until its paid month ends after being removed. Null on your own row, which is not rented.
+     * 
+     *
+     * @return EmailCompetitiveWatchlistRowRental|null
+     */
+    public function getRental(): ?EmailCompetitiveWatchlistRowRental
+    {
+        return $this->rental;
+    }
+    /**
+     * The brand's monthly rental: whether it renews or is held until its paid month ends after being removed. Null on your own row, which is not rented.
+     *
+     * @param EmailCompetitiveWatchlistRowRental|null $rental
+     *
+     * @return self
+     */
+    public function setRental(?EmailCompetitiveWatchlistRowRental $rental): self
+    {
+        $this->initialized['rental'] = true;
+        $this->rental = $rental;
         return $this;
     }
 }

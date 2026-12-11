@@ -52,6 +52,9 @@ class EmailCompetitiveWatchlistSummaryNormalizer implements DenormalizerInterfac
         if (\array_key_exists('peer_inbox_placement_median_rate', $data) && \is_int($data['peer_inbox_placement_median_rate'])) {
             $data['peer_inbox_placement_median_rate'] = (float) $data['peer_inbox_placement_median_rate'];
         }
+        if (\array_key_exists('inbox_placement_gap_points', $data) && \is_int($data['inbox_placement_gap_points'])) {
+            $data['inbox_placement_gap_points'] = (float) $data['inbox_placement_gap_points'];
+        }
         if (\array_key_exists('share_of_volume_percent', $data) && $data['share_of_volume_percent'] !== null) {
             $object->setShareOfVolumePercent($data['share_of_volume_percent']);
         }
@@ -87,6 +90,24 @@ class EmailCompetitiveWatchlistSummaryNormalizer implements DenormalizerInterfac
         }
         elseif (\array_key_exists('peer_inbox_placement_median_rate', $data) && $data['peer_inbox_placement_median_rate'] === null) {
             $object->setPeerInboxPlacementMedianRate(null);
+        }
+        if (\array_key_exists('inbox_placement_rank', $data) && $data['inbox_placement_rank'] !== null) {
+            $object->setInboxPlacementRank($data['inbox_placement_rank']);
+        }
+        elseif (\array_key_exists('inbox_placement_rank', $data) && $data['inbox_placement_rank'] === null) {
+            $object->setInboxPlacementRank(null);
+        }
+        if (\array_key_exists('inbox_placement_ranked_brands', $data) && $data['inbox_placement_ranked_brands'] !== null) {
+            $object->setInboxPlacementRankedBrands($data['inbox_placement_ranked_brands']);
+        }
+        elseif (\array_key_exists('inbox_placement_ranked_brands', $data) && $data['inbox_placement_ranked_brands'] === null) {
+            $object->setInboxPlacementRankedBrands(null);
+        }
+        if (\array_key_exists('inbox_placement_gap_points', $data) && $data['inbox_placement_gap_points'] !== null) {
+            $object->setInboxPlacementGapPoints($data['inbox_placement_gap_points']);
+        }
+        elseif (\array_key_exists('inbox_placement_gap_points', $data) && $data['inbox_placement_gap_points'] === null) {
+            $object->setInboxPlacementGapPoints(null);
         }
         return $object;
     }

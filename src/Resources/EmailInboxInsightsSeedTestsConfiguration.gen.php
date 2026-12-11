@@ -12,7 +12,7 @@ use MessageBird\Wire\Model\EmailInboxInsightsSeedTestConfiguration;
 final class EmailInboxInsightsSeedTestsConfiguration extends Resource
 {
     /**
-     * Read available seed pools, regions and engagement profiles for an owned sending domain before `email.inbox_insights.seed_tests.create`. Use only available pools and preserve region strings exactly.
+     * Read available seed pools, regions and engagement profiles for an owned sending domain before `email.inbox_insights.seed_tests.create`. Use only available pools and preserve region strings exactly. Regions include mailbox-provider groups such as Primary Webmail; check providers with `email.inbox_insights.seed_tests.preview`.
      *
      * @param array<string, mixed>|null $query query parameters (untyped for now)
      *

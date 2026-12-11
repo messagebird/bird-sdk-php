@@ -143,6 +143,27 @@ foreach ($bird->amb->suppressions->list(['business_account_id' => 'abz_01krdgeqc
 
 $bird->amb->suppressions->add((new Model\AMBSuppressionCreate())->setAddress('opaque-customer')->setAddressType('opaque_user_id'));
 
+foreach ($bird->amb->invitations->list(['business_account_id' => 'abz_01krdgeqcxet5s7t44vh8rt9mg', 'limit' => '2']) as $item) {
+    var_dump($item);
+}
+
+$bird->amb->invitations->get('ain_01krdgeqcxet5s7t44vh8rt9mg');
+
+$bird->amb->invitations->send(
+    (new Model\AMBInvitationCreate())
+        ->setFrom('b52d6267-2b62-4f8a-8842-0533d0f1dc07')
+        ->setTo('+14155550100')
+        ->setNotification(
+            (new Model\AMBInvitationNotification())
+                ->setTemplateId('binaryChoice.engage.withImage')
+                ->setReferenceId('case-1009273616')
+                ->setParameters([
+                    'brandName' => 'Acme Retail',
+                    'brandLogo' => 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=',
+                ])
+        )
+);
+
 foreach ($bird->amb->templates->list(['scope' => 'system']) as $template) {
     echo $template->getId(), ' ', $template->getSlug(), "\n";
 }

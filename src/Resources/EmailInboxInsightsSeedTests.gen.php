@@ -7,6 +7,7 @@ declare(strict_types=1);
 namespace MessageBird\Resources;
 
 use MessageBird\RequestOptions;
+use MessageBird\Wire\Model\EmailInboxInsightsSeedTestCoverage;
 use MessageBird\Wire\Model\EmailInboxInsightsSeedTestCreate;
 use MessageBird\Wire\Model\EmailInboxInsightsSeedTestRegistration;
 use MessageBird\Wire\Model\EmailInboxInsightsSeedTests;
@@ -14,7 +15,29 @@ use MessageBird\Wire\Model\EmailInboxInsightsSeedTests;
 class EmailInboxInsightsSeedTestsResourceBase extends Resource
 {
     /**
-     * Register only when the intended send is ready. Read `email.inbox_insights.seed_tests.configuration.get` for supported options. CLI and MCP registration require OAuth login and browser confirmation: a signed-in person registers the test from the review page. Direct API and SDK calls register immediately. Registration spends organization-wide allowance and returns addresses; it sends no email. Use a separately authorized send to deliver the intended message to those addresses. Keep the same explicit Idempotency-Key and body after a lost response. On 409 E27008, contact support with the request ID and domain before starting another test. A new CLI or MCP invocation can create another proposal; executing it can register another batch. registration_id is for support, not a history lookup. The person reviewing a CLI or MCP proposal needs write access to the workspace.
+     * Count seed addresses per mailbox provider for a pool, engagement profile and regions before `email.inbox_insights.seed_tests.create` or `email.seeding.settings.update`. Spends no allowance. Regions include provider groups: Gmail is in Primary Webmail, not a country region.
+     *
+     * @param array<string, mixed>|null $query query parameters (untyped for now)
+     *
+     * @example Preview a seed test's mailbox providers
+     * // Requires inbox_insights:read permission in the target workspace. Spends no allowance.
+     * $preview = $bird->email->inboxInsights->seedTests->preview([
+     *     'sending_domain' => 'mail.example.com',
+     *     'list_type' => 'private',
+     *     'engagement_profile' => 'all',
+     *     'regions' => ['Primary Webmail', 'Europe - UK'],
+     * ]);
+     * foreach ($preview->getProviders() ?? [] as $provider) {
+     *     echo $provider->getMailboxProvider(), ' ', $provider->getSeedCount(), PHP_EOL;
+     * }
+     */
+    public function preview(?array $query = null, ?RequestOptions $options = null): EmailInboxInsightsSeedTestCoverage
+    {
+        return $this->single('GET', '/v1/email/inbox-insights/seed-tests/coverage', EmailInboxInsightsSeedTestCoverage::class, null, $query, $options);
+    }
+
+    /**
+     * Register only when the intended send is ready. Read `email.inbox_insights.seed_tests.configuration.get` for supported options, then check providers with `email.inbox_insights.seed_tests.preview`: regions include provider groups, and Gmail is in Primary Webmail. The preview spends no allowance. CLI and MCP registration require OAuth login and browser confirmation: a signed-in person registers the test from the review page. Direct API and SDK calls register immediately. Registration spends organization-wide allowance and returns addresses; it sends no email. Use a separately authorized send to deliver the intended message to those addresses. Keep the same explicit Idempotency-Key and body after a lost response. On 409 E27008, contact support with the request ID and domain before starting another test. A new CLI or MCP invocation can create another proposal; executing it can register another batch. registration_id is for support, not a history lookup. The person reviewing a CLI or MCP proposal needs write access to the workspace.
      *
      * @example Register addresses for a ready send
      * // Requires inbox_insights:write permission in the target workspace.

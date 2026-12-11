@@ -24,6 +24,12 @@ jobs:
         # The declared floor and a current release: the package must install and
         # pass on 8.2 (composer.json's `php` constraint) and not rot on newer.
         php: ["8.2", "8.4"]
+        jane: ["locked"]
+        include:
+          # The lock pins the 7.x runtime for the 8.2 floor, but a fresh install
+          # on PHP 8.3+ resolves 8.x, so the suite must pass on that line too.
+          - php: "8.4"
+            jane: "8"
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: shivammathur/setup-php@2.40.0
@@ -37,6 +43,14 @@ jobs:
       # `composer install` only warns on a stale lock).
       - run: composer validate --strict
       - run: composer install --no-interaction --no-progress
+      # Only the generator oracle (dev) pins the 7.x runtime, and the platform
+      # override pins 8.2.
+      - if: matrix.jane == '8'
+        run: |
+          composer config --unset platform.php
+          composer remove --dev jane-php/open-api-3 --no-update --no-interaction
+          composer update 'jane-php/*' --with-all-dependencies --no-interaction --no-progress
+          composer show jane-php/json-schema-runtime | grep -E '^versions : .*v?8\.'
       - run: composer lint --no-interaction
       - run: composer analyse --no-interaction
       - run: composer test --no-interaction

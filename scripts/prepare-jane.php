@@ -296,9 +296,38 @@ $wrapperOpen = static function (string $name, array $seen = []) use (&$wrapperOp
     }
     return ($originalSchemas[$name]['additionalProperties'] ?? true) !== false;
 };
-$prepareWrappers = static function (array $schema, string $owner) use (&$prepareWrappers, &$document, $collisions, $wrapperBases, $wrapperOpen): array {
+$standaloneRefs = [];
+$collectStandaloneRefs = static function (array $node) use (&$collectStandaloneRefs, &$standaloneRefs): void {
+    if (isset($node['$ref']) && is_string($node['$ref'])) {
+        $standaloneRefs[$node['$ref']] = true;
+    }
+    foreach ($node as $key => $value) {
+        if (!is_array($value)) {
+            continue;
+        }
+        if (!in_array($key, ['allOf', 'oneOf', 'anyOf'], true)) {
+            $collectStandaloneRefs($value);
+            continue;
+        }
+        foreach ($value as $arm) {
+            if (is_array($arm)) {
+                unset($arm['$ref']);
+                $collectStandaloneRefs($arm);
+            }
+        }
+    }
+};
+$collectStandaloneRefs($original);
+$prepareWrappers = static function (array $schema, string $owner) use (&$prepareWrappers, &$document, $collisions, $wrapperBases, $wrapperOpen, $standaloneRefs, $originalSchemas): array {
     if (isset($wrapperBases[$owner])) {
         $schema['additionalProperties'] = $wrapperOpen($owner);
+    }
+    // A nullable reference's class takes its owner+field name, which can be its target's. The emitter keeps the
+    // target class when something references it bare; the default open wrapper would overwrite that class here.
+    $reference = '#/components/schemas/' . $owner;
+    if (count($schema['allOf'] ?? []) === 1 && ($schema['allOf'][0]['$ref'] ?? null) === $reference
+        && isset($standaloneRefs[$reference]) && ($originalSchemas[$owner]['additionalProperties'] ?? true) === false) {
+        $schema['additionalProperties'] = false;
     }
     foreach ($schema['properties'] ?? [] as $field => $property) {
         $name = $owner . str_replace(' ', '', ucwords(str_replace(['_', '-'], ' ', $field)));

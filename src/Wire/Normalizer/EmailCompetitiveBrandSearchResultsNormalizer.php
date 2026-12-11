@@ -37,6 +37,9 @@ class EmailCompetitiveBrandSearchResultsNormalizer implements DenormalizerInterf
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
+        if (\array_key_exists('own_results_excluded', $data) && \is_int($data['own_results_excluded'])) {
+            $data['own_results_excluded'] = (bool) $data['own_results_excluded'];
+        }
         if (\array_key_exists('data', $data) && $data['data'] !== null) {
             $values = [];
             foreach ($data['data'] as $value) {
@@ -46,6 +49,12 @@ class EmailCompetitiveBrandSearchResultsNormalizer implements DenormalizerInterf
         }
         elseif (\array_key_exists('data', $data) && $data['data'] === null) {
             $object->setData(null);
+        }
+        if (\array_key_exists('own_results_excluded', $data) && $data['own_results_excluded'] !== null) {
+            $object->setOwnResultsExcluded($data['own_results_excluded']);
+        }
+        elseif (\array_key_exists('own_results_excluded', $data) && $data['own_results_excluded'] === null) {
+            $object->setOwnResultsExcluded(null);
         }
         return $object;
     }

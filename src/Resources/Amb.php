@@ -10,6 +10,7 @@ final class Amb extends AmbBase
 {
     public readonly AmbBusinessAccounts $businessAccounts;
     public readonly AmbConversations $conversations;
+    public readonly AmbInvitations $invitations;
     public readonly AmbRoutingRules $routingRules;
     public readonly AmbStats $stats;
     public readonly AmbSuppressions $suppressions;
@@ -20,6 +21,7 @@ final class Amb extends AmbBase
         parent::__construct($client);
         $this->businessAccounts = new AmbBusinessAccounts($client);
         $this->conversations = new AmbConversations($client);
+        $this->invitations = new AmbInvitations($client);
         $this->routingRules = new AmbRoutingRules($client);
         $this->stats = new AmbStats($client);
         $this->suppressions = new AmbSuppressions($client);

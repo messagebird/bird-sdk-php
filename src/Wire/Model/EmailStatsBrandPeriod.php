@@ -28,7 +28,8 @@ class EmailStatsBrandPeriod
      */
     protected $to;
     /**
-     * Always `null` for Brand breakdowns because they read retained reporting events directly rather than asynchronous rollups.
+     * The best-effort refresh time of the statistics in this response; when they come from several rollups, it is the oldest of their latest refreshes. Events recorded before roughly this time are usually reflected, while more recent events may not be yet. Statistics are served from rolling aggregations that usually refresh within a minute, so a response can trail the latest events by a minute or more. Use this field to label data freshness (for example "as of 14:03") rather than assuming the numbers are up to the second. Null when the freshness boundary is not being reported.
+     * 
      *
      * @var \DateTime|null
      */
@@ -78,7 +79,8 @@ class EmailStatsBrandPeriod
         return $this;
     }
     /**
-     * Always `null` for Brand breakdowns because they read retained reporting events directly rather than asynchronous rollups.
+     * The best-effort refresh time of the statistics in this response; when they come from several rollups, it is the oldest of their latest refreshes. Events recorded before roughly this time are usually reflected, while more recent events may not be yet. Statistics are served from rolling aggregations that usually refresh within a minute, so a response can trail the latest events by a minute or more. Use this field to label data freshness (for example "as of 14:03") rather than assuming the numbers are up to the second. Null when the freshness boundary is not being reported.
+     * 
      *
      * @return \DateTime|null
      */
@@ -87,7 +89,7 @@ class EmailStatsBrandPeriod
         return $this->dataAsOf;
     }
     /**
-     * Always `null` for Brand breakdowns because they read retained reporting events directly rather than asynchronous rollups.
+     * The best-effort refresh time of the statistics in this response; when they come from several rollups, it is the oldest of their latest refreshes. Events recorded before roughly this time are usually reflected, while more recent events may not be yet. Statistics are served from rolling aggregations that usually refresh within a minute, so a response can trail the latest events by a minute or more. Use this field to label data freshness (for example "as of 14:03") rather than assuming the numbers are up to the second. Null when the freshness boundary is not being reported.
      *
      * @param \DateTime|null $dataAsOf
      *

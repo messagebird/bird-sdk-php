@@ -40,6 +40,9 @@ class EmailCompetitiveNotableFeedNormalizer implements DenormalizerInterface, No
         if (\array_key_exists('truncated', $data) && \is_int($data['truncated'])) {
             $data['truncated'] = (bool) $data['truncated'];
         }
+        if (\array_key_exists('replayed', $data) && \is_int($data['replayed'])) {
+            $data['replayed'] = (bool) $data['replayed'];
+        }
         if (\array_key_exists('period', $data) && $data['period'] !== null) {
             $object->setPeriod($this->denormalizer->denormalize($data['period'], \MessageBird\Wire\Model\EmailCompetitivePeriod::class, 'json', $context));
         }
@@ -68,6 +71,24 @@ class EmailCompetitiveNotableFeedNormalizer implements DenormalizerInterface, No
         elseif (\array_key_exists('truncated', $data) && $data['truncated'] === null) {
             $object->setTruncated(null);
         }
+        if (\array_key_exists('fetched_at', $data) && $data['fetched_at'] !== null) {
+            $object->setFetchedAt(new \DateTime($data['fetched_at']));
+        }
+        elseif (\array_key_exists('fetched_at', $data) && $data['fetched_at'] === null) {
+            $object->setFetchedAt(null);
+        }
+        if (\array_key_exists('replayed', $data) && $data['replayed'] !== null) {
+            $object->setReplayed($data['replayed']);
+        }
+        elseif (\array_key_exists('replayed', $data) && $data['replayed'] === null) {
+            $object->setReplayed(null);
+        }
+        if (\array_key_exists('cost', $data) && $data['cost'] !== null) {
+            $object->setCost($this->denormalizer->denormalize($data['cost'], \MessageBird\Wire\Model\EmailCompetitiveCost::class, 'json', $context));
+        }
+        elseif (\array_key_exists('cost', $data) && $data['cost'] === null) {
+            $object->setCost(null);
+        }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
@@ -81,6 +102,10 @@ class EmailCompetitiveNotableFeedNormalizer implements DenormalizerInterface, No
             throw new \MessageBird\Exception\RequestValidationException('required field EmailCompetitiveNotableFeed.panel_status missing');
         }
         $dataArray['panel_status'] = $data->getPanelStatus();
+        if (!$data->isInitialized('cost')) {
+            throw new \MessageBird\Exception\RequestValidationException('required field EmailCompetitiveNotableFeed.cost missing');
+        }
+        $dataArray['cost'] = $this->normalizer->normalize($data->getCost(), 'json', $context);
         return $dataArray;
     }
     public function getSupportedTypes(?string $format = null): array

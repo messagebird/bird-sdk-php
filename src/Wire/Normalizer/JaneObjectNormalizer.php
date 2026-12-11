@@ -1140,8 +1140,6 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
         \MessageBird\Wire\Model\WhatsAppConversationLastMessage::class => \MessageBird\Wire\Normalizer\WhatsAppConversationLastMessageNormalizer::class,
 
-        \MessageBird\Wire\Model\WhatsAppConversationReferral::class => \MessageBird\Wire\Normalizer\WhatsAppConversationReferralNormalizer::class,
-
         \MessageBird\Wire\Model\WhatsAppConversation::class => \MessageBird\Wire\Normalizer\WhatsAppConversationNormalizer::class,
 
         \MessageBird\Wire\Model\WhatsAppConversationList::class => \MessageBird\Wire\Normalizer\WhatsAppConversationListNormalizer::class,
@@ -1480,6 +1478,14 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
         \MessageBird\Wire\Model\AMBMessageEventList::class => \MessageBird\Wire\Normalizer\AMBMessageEventListNormalizer::class,
 
+        \MessageBird\Wire\Model\AMBInvitationNotification::class => \MessageBird\Wire\Normalizer\AMBInvitationNotificationNormalizer::class,
+
+        \MessageBird\Wire\Model\AMBInvitation::class => \MessageBird\Wire\Normalizer\AMBInvitationNormalizer::class,
+
+        \MessageBird\Wire\Model\AMBInvitationList::class => \MessageBird\Wire\Normalizer\AMBInvitationListNormalizer::class,
+
+        \MessageBird\Wire\Model\AMBInvitationCreate::class => \MessageBird\Wire\Normalizer\AMBInvitationCreateNormalizer::class,
+
         \MessageBird\Wire\Model\AMBConversationRecipient::class => \MessageBird\Wire\Normalizer\AMBConversationRecipientNormalizer::class,
 
         \MessageBird\Wire\Model\AMBConversationRouting::class => \MessageBird\Wire\Normalizer\AMBConversationRoutingNormalizer::class,
@@ -1784,6 +1790,10 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
         \MessageBird\Wire\Model\EmailInboxInsightsSeedTestConfiguration::class => \MessageBird\Wire\Normalizer\EmailInboxInsightsSeedTestConfigurationNormalizer::class,
 
+        \MessageBird\Wire\Model\EmailInboxInsightsSeedProviderCoverage::class => \MessageBird\Wire\Normalizer\EmailInboxInsightsSeedProviderCoverageNormalizer::class,
+
+        \MessageBird\Wire\Model\EmailInboxInsightsSeedTestCoverage::class => \MessageBird\Wire\Normalizer\EmailInboxInsightsSeedTestCoverageNormalizer::class,
+
         \MessageBird\Wire\Model\EmailInboxInsightsDomain::class => \MessageBird\Wire\Normalizer\EmailInboxInsightsDomainNormalizer::class,
 
         \MessageBird\Wire\Model\EmailInboxInsightsDomains::class => \MessageBird\Wire\Normalizer\EmailInboxInsightsDomainsNormalizer::class,
@@ -1968,9 +1978,17 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
         \MessageBird\Wire\Model\EmailCompetitiveWatchlistRowProvenance::class => \MessageBird\Wire\Normalizer\EmailCompetitiveWatchlistRowProvenanceNormalizer::class,
 
+        \MessageBird\Wire\Model\EmailCompetitiveRental::class => \MessageBird\Wire\Normalizer\EmailCompetitiveRentalNormalizer::class,
+
         \MessageBird\Wire\Model\EmailCompetitiveWatchlistRow::class => \MessageBird\Wire\Normalizer\EmailCompetitiveWatchlistRowNormalizer::class,
 
         \MessageBird\Wire\Model\EmailCompetitiveWatchlistRowLastCampaign::class => \MessageBird\Wire\Normalizer\EmailCompetitiveWatchlistRowLastCampaignNormalizer::class,
+
+        \MessageBird\Wire\Model\EmailCompetitiveWatchlistRowRental::class => \MessageBird\Wire\Normalizer\EmailCompetitiveWatchlistRowRentalNormalizer::class,
+
+        \MessageBird\Wire\Model\EmailCompetitiveWatchlistBrand::class => \MessageBird\Wire\Normalizer\EmailCompetitiveWatchlistBrandNormalizer::class,
+
+        \MessageBird\Wire\Model\EmailCompetitiveCost::class => \MessageBird\Wire\Normalizer\EmailCompetitiveCostNormalizer::class,
 
         \MessageBird\Wire\Model\EmailCompetitiveWatchlist::class => \MessageBird\Wire\Normalizer\EmailCompetitiveWatchlistNormalizer::class,
 
@@ -1986,13 +2004,13 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
         \MessageBird\Wire\Model\EmailCompetitiveWatchlistBrandCreate::class => \MessageBird\Wire\Normalizer\EmailCompetitiveWatchlistBrandCreateNormalizer::class,
 
-        \MessageBird\Wire\Model\EmailCompetitiveWatchlistBrand::class => \MessageBird\Wire\Normalizer\EmailCompetitiveWatchlistBrandNormalizer::class,
-
         \MessageBird\Wire\Model\EmailCompetitiveProviderPlacement::class => \MessageBird\Wire\Normalizer\EmailCompetitiveProviderPlacementNormalizer::class,
 
         \MessageBird\Wire\Model\EmailCompetitiveBrandProfile::class => \MessageBird\Wire\Normalizer\EmailCompetitiveBrandProfileNormalizer::class,
 
         \MessageBird\Wire\Model\EmailCompetitiveCampaignFeed::class => \MessageBird\Wire\Normalizer\EmailCompetitiveCampaignFeedNormalizer::class,
+
+        \MessageBird\Wire\Model\EmailCompetitiveCampaignDetail::class => \MessageBird\Wire\Normalizer\EmailCompetitiveCampaignDetailNormalizer::class,
 
         \MessageBird\Wire\Model\EmailCompetitiveSendTimeCell::class => \MessageBird\Wire\Normalizer\EmailCompetitiveSendTimeCellNormalizer::class,
 
@@ -2009,6 +2027,22 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         \MessageBird\Wire\Model\EmailCompetitiveBrandSeries::class => \MessageBird\Wire\Normalizer\EmailCompetitiveBrandSeriesNormalizer::class,
 
         \MessageBird\Wire\Model\EmailCompetitiveVolumeSeries::class => \MessageBird\Wire\Normalizer\EmailCompetitiveVolumeSeriesNormalizer::class,
+
+        \MessageBird\Wire\Model\EmailCompetitivePricingEstimatePrice::class => \MessageBird\Wire\Normalizer\EmailCompetitivePricingEstimatePriceNormalizer::class,
+
+        \MessageBird\Wire\Model\EmailCompetitivePricingEstimate::class => \MessageBird\Wire\Normalizer\EmailCompetitivePricingEstimateNormalizer::class,
+
+        \MessageBird\Wire\Model\EmailCompetitiveExcludedDomain::class => \MessageBird\Wire\Normalizer\EmailCompetitiveExcludedDomainNormalizer::class,
+
+        \MessageBird\Wire\Model\EmailCompetitiveCompanyBrand::class => \MessageBird\Wire\Normalizer\EmailCompetitiveCompanyBrandNormalizer::class,
+
+        \MessageBird\Wire\Model\EmailCompetitiveDeclaration::class => \MessageBird\Wire\Normalizer\EmailCompetitiveDeclarationNormalizer::class,
+
+        \MessageBird\Wire\Model\EmailCompetitiveDeclarationUpdate::class => \MessageBird\Wire\Normalizer\EmailCompetitiveDeclarationUpdateNormalizer::class,
+
+        \MessageBird\Wire\Model\EmailCompetitiveDeclarationSuggestion::class => \MessageBird\Wire\Normalizer\EmailCompetitiveDeclarationSuggestionNormalizer::class,
+
+        \MessageBird\Wire\Model\EmailCompetitiveDeclarationSuggestions::class => \MessageBird\Wire\Normalizer\EmailCompetitiveDeclarationSuggestionsNormalizer::class,
 
         \MessageBird\Wire\Model\EmailBlock::class => \MessageBird\Wire\Normalizer\EmailBlockNormalizer::class,
 
@@ -3365,7 +3399,6 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \MessageBird\Wire\Model\WhatsAppConversationRecipient::class => false,
             \MessageBird\Wire\Model\WhatsAppConversationServiceWindow::class => false,
             \MessageBird\Wire\Model\WhatsAppConversationLastMessage::class => false,
-            \MessageBird\Wire\Model\WhatsAppConversationReferral::class => false,
             \MessageBird\Wire\Model\WhatsAppConversation::class => false,
             \MessageBird\Wire\Model\WhatsAppConversationList::class => false,
             \MessageBird\Wire\Model\WhatsAppConversationUpdateRequest::class => false,
@@ -3535,6 +3568,10 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \MessageBird\Wire\Model\AMBMessageSendRequestTemplate::class => false,
             \MessageBird\Wire\Model\AMBMessageEvent::class => false,
             \MessageBird\Wire\Model\AMBMessageEventList::class => false,
+            \MessageBird\Wire\Model\AMBInvitationNotification::class => false,
+            \MessageBird\Wire\Model\AMBInvitation::class => false,
+            \MessageBird\Wire\Model\AMBInvitationList::class => false,
+            \MessageBird\Wire\Model\AMBInvitationCreate::class => false,
             \MessageBird\Wire\Model\AMBConversationRecipient::class => false,
             \MessageBird\Wire\Model\AMBConversationRouting::class => false,
             \MessageBird\Wire\Model\AMBConversationRoutingChange::class => false,
@@ -3687,6 +3724,8 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \MessageBird\Wire\Model\EmailInboxInsightsSeedRegionOption::class => false,
             \MessageBird\Wire\Model\EmailInboxInsightsSeedEngagementProfileOption::class => false,
             \MessageBird\Wire\Model\EmailInboxInsightsSeedTestConfiguration::class => false,
+            \MessageBird\Wire\Model\EmailInboxInsightsSeedProviderCoverage::class => false,
+            \MessageBird\Wire\Model\EmailInboxInsightsSeedTestCoverage::class => false,
             \MessageBird\Wire\Model\EmailInboxInsightsDomain::class => false,
             \MessageBird\Wire\Model\EmailInboxInsightsDomains::class => false,
             \MessageBird\Wire\Model\EmailInboxInsightsDomainUpdate::class => false,
@@ -3779,8 +3818,12 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \MessageBird\Wire\Model\EmailCompetitivePeriod::class => false,
             \MessageBird\Wire\Model\EmailCompetitiveWatchlistSummary::class => false,
             \MessageBird\Wire\Model\EmailCompetitiveWatchlistRowProvenance::class => false,
+            \MessageBird\Wire\Model\EmailCompetitiveRental::class => false,
             \MessageBird\Wire\Model\EmailCompetitiveWatchlistRow::class => false,
             \MessageBird\Wire\Model\EmailCompetitiveWatchlistRowLastCampaign::class => false,
+            \MessageBird\Wire\Model\EmailCompetitiveWatchlistRowRental::class => false,
+            \MessageBird\Wire\Model\EmailCompetitiveWatchlistBrand::class => false,
+            \MessageBird\Wire\Model\EmailCompetitiveCost::class => false,
             \MessageBird\Wire\Model\EmailCompetitiveWatchlist::class => false,
             \MessageBird\Wire\Model\EmailCompetitiveNotableEvidence::class => false,
             \MessageBird\Wire\Model\EmailCompetitiveCampaign::class => false,
@@ -3788,10 +3831,10 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \MessageBird\Wire\Model\EmailCompetitiveNotableCampaignClaim::class => false,
             \MessageBird\Wire\Model\EmailCompetitiveNotableFeed::class => false,
             \MessageBird\Wire\Model\EmailCompetitiveWatchlistBrandCreate::class => false,
-            \MessageBird\Wire\Model\EmailCompetitiveWatchlistBrand::class => false,
             \MessageBird\Wire\Model\EmailCompetitiveProviderPlacement::class => false,
             \MessageBird\Wire\Model\EmailCompetitiveBrandProfile::class => false,
             \MessageBird\Wire\Model\EmailCompetitiveCampaignFeed::class => false,
+            \MessageBird\Wire\Model\EmailCompetitiveCampaignDetail::class => false,
             \MessageBird\Wire\Model\EmailCompetitiveSendTimeCell::class => false,
             \MessageBird\Wire\Model\EmailCompetitiveSendTimeGrid::class => false,
             \MessageBird\Wire\Model\EmailCompetitiveSendTimeGridPeakSendWindow::class => false,
@@ -3800,6 +3843,14 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \MessageBird\Wire\Model\EmailCompetitiveVolumePoint::class => false,
             \MessageBird\Wire\Model\EmailCompetitiveBrandSeries::class => false,
             \MessageBird\Wire\Model\EmailCompetitiveVolumeSeries::class => false,
+            \MessageBird\Wire\Model\EmailCompetitivePricingEstimatePrice::class => false,
+            \MessageBird\Wire\Model\EmailCompetitivePricingEstimate::class => false,
+            \MessageBird\Wire\Model\EmailCompetitiveExcludedDomain::class => false,
+            \MessageBird\Wire\Model\EmailCompetitiveCompanyBrand::class => false,
+            \MessageBird\Wire\Model\EmailCompetitiveDeclaration::class => false,
+            \MessageBird\Wire\Model\EmailCompetitiveDeclarationUpdate::class => false,
+            \MessageBird\Wire\Model\EmailCompetitiveDeclarationSuggestion::class => false,
+            \MessageBird\Wire\Model\EmailCompetitiveDeclarationSuggestions::class => false,
             \MessageBird\Wire\Model\EmailBlock::class => false,
             \MessageBird\Wire\Model\EmailBlockList::class => false,
             \MessageBird\Wire\Model\EmailBlockFragment::class => false,

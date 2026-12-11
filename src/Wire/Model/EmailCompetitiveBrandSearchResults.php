@@ -23,6 +23,12 @@ class EmailCompetitiveBrandSearchResults
      */
     protected $data;
     /**
+     * Whether brands that send from the workspace's own domains were left out, or the query was one of those domains. Own sending is outside Competitive Insights; Inbox Insights covers the workspace's verified sending domains.
+     *
+     * @var bool|null
+     */
+    protected $ownResultsExcluded;
+    /**
      * Watchable matches returned for this query. A capped search or an unresolved sending domain can omit a brand; an empty result does not establish that the panel has never observed it.
      * 
      *
@@ -43,6 +49,28 @@ class EmailCompetitiveBrandSearchResults
     {
         $this->initialized['data'] = true;
         $this->data = $data;
+        return $this;
+    }
+    /**
+     * Whether brands that send from the workspace's own domains were left out, or the query was one of those domains. Own sending is outside Competitive Insights; Inbox Insights covers the workspace's verified sending domains.
+     *
+     * @return bool|null
+     */
+    public function getOwnResultsExcluded(): ?bool
+    {
+        return $this->ownResultsExcluded;
+    }
+    /**
+     * Whether brands that send from the workspace's own domains were left out, or the query was one of those domains. Own sending is outside Competitive Insights; Inbox Insights covers the workspace's verified sending domains.
+     *
+     * @param bool|null $ownResultsExcluded
+     *
+     * @return self
+     */
+    public function setOwnResultsExcluded(?bool $ownResultsExcluded): self
+    {
+        $this->initialized['ownResultsExcluded'] = true;
+        $this->ownResultsExcluded = $ownResultsExcluded;
         return $this;
     }
 }

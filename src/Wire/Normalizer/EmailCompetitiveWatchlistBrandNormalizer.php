@@ -90,6 +90,13 @@ class EmailCompetitiveWatchlistBrandNormalizer implements DenormalizerInterface,
         elseif (\array_key_exists('sending_domains', $data) && $data['sending_domains'] === null) {
             $object->setSendingDomains(null);
         }
+        if (\array_key_exists('rental', $data) && $data['rental'] !== null) {
+            $object->setRental($this->denormalizer->denormalize($data['rental'], \MessageBird\Wire\Model\EmailCompetitiveRental::class, 'json', $context));
+            unset($data['rental']);
+        }
+        elseif (\array_key_exists('rental', $data) && $data['rental'] === null) {
+            $object->setRental(null);
+        }
         foreach ($data as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $object[$key] = $value_1;
@@ -104,6 +111,10 @@ class EmailCompetitiveWatchlistBrandNormalizer implements DenormalizerInterface,
             throw new \MessageBird\Exception\RequestValidationException('required field EmailCompetitiveWatchlistBrand.id missing');
         }
         $dataArray['id'] = $data->getId();
+        if (!$data->isInitialized('rental')) {
+            throw new \MessageBird\Exception\RequestValidationException('required field EmailCompetitiveWatchlistBrand.rental missing');
+        }
+        $dataArray['rental'] = $this->normalizer->normalize($data->getRental(), 'json', $context);
         foreach ($data as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;

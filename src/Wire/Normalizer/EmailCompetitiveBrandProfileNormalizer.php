@@ -37,6 +37,9 @@ class EmailCompetitiveBrandProfileNormalizer implements DenormalizerInterface, N
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
+        if (\array_key_exists('replayed', $data) && \is_int($data['replayed'])) {
+            $data['replayed'] = (bool) $data['replayed'];
+        }
         if (\array_key_exists('period', $data) && $data['period'] !== null) {
             $object->setPeriod($this->denormalizer->denormalize($data['period'], \MessageBird\Wire\Model\EmailCompetitivePeriod::class, 'json', $context));
         }
@@ -59,6 +62,24 @@ class EmailCompetitiveBrandProfileNormalizer implements DenormalizerInterface, N
         elseif (\array_key_exists('providers', $data) && $data['providers'] === null) {
             $object->setProviders(null);
         }
+        if (\array_key_exists('fetched_at', $data) && $data['fetched_at'] !== null) {
+            $object->setFetchedAt(new \DateTime($data['fetched_at']));
+        }
+        elseif (\array_key_exists('fetched_at', $data) && $data['fetched_at'] === null) {
+            $object->setFetchedAt(null);
+        }
+        if (\array_key_exists('replayed', $data) && $data['replayed'] !== null) {
+            $object->setReplayed($data['replayed']);
+        }
+        elseif (\array_key_exists('replayed', $data) && $data['replayed'] === null) {
+            $object->setReplayed(null);
+        }
+        if (\array_key_exists('cost', $data) && $data['cost'] !== null) {
+            $object->setCost($this->denormalizer->denormalize($data['cost'], \MessageBird\Wire\Model\EmailCompetitiveCost::class, 'json', $context));
+        }
+        elseif (\array_key_exists('cost', $data) && $data['cost'] === null) {
+            $object->setCost(null);
+        }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
@@ -72,6 +93,10 @@ class EmailCompetitiveBrandProfileNormalizer implements DenormalizerInterface, N
             throw new \MessageBird\Exception\RequestValidationException('required field EmailCompetitiveBrandProfile.brand missing');
         }
         $dataArray['brand'] = $this->normalizer->normalize($data->getBrand(), 'json', $context);
+        if (!$data->isInitialized('cost')) {
+            throw new \MessageBird\Exception\RequestValidationException('required field EmailCompetitiveBrandProfile.cost missing');
+        }
+        $dataArray['cost'] = $this->normalizer->normalize($data->getCost(), 'json', $context);
         return $dataArray;
     }
     public function getSupportedTypes(?string $format = null): array

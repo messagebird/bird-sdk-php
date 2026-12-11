@@ -29,6 +29,12 @@ class BillingWallet
      */
     protected $balance;
     /**
+     * Balance available for purchases, in currency units, after deducting funds reserved for usage and renewals. Add `credit_limit` when checking purchase capacity. Unspent funds reserved for sending remain excluded until released. The balance can change before a purchase is accepted.
+     *
+     * @var string|null
+     */
+    protected $purchaseBalance;
+    /**
      * Settled wallet balance in currency units, before active reservations are deducted.
      *
      * @var string|null
@@ -159,6 +165,28 @@ class BillingWallet
     {
         $this->initialized['balance'] = true;
         $this->balance = $balance;
+        return $this;
+    }
+    /**
+     * Balance available for purchases, in currency units, after deducting funds reserved for usage and renewals. Add `credit_limit` when checking purchase capacity. Unspent funds reserved for sending remain excluded until released. The balance can change before a purchase is accepted.
+     *
+     * @return string|null
+     */
+    public function getPurchaseBalance(): ?string
+    {
+        return $this->purchaseBalance;
+    }
+    /**
+     * Balance available for purchases, in currency units, after deducting funds reserved for usage and renewals. Add `credit_limit` when checking purchase capacity. Unspent funds reserved for sending remain excluded until released. The balance can change before a purchase is accepted.
+     *
+     * @param string|null $purchaseBalance
+     *
+     * @return self
+     */
+    public function setPurchaseBalance(?string $purchaseBalance): self
+    {
+        $this->initialized['purchaseBalance'] = true;
+        $this->purchaseBalance = $purchaseBalance;
         return $this;
     }
     /**

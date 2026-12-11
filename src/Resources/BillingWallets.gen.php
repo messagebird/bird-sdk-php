@@ -12,7 +12,7 @@ use MessageBird\Wire\Model\BillingWalletList;
 final class BillingWallets extends Resource
 {
     /**
-     * Read wallet balances for the organization authorized by your delegated user OAuth token. Requires org:billing:read; workspace and master API keys cannot read organization wallets.
+     * Read wallet balances for the organization authorized by your organization master API key or delegated user OAuth token. Requires org:billing:read; workspace API keys cannot read organization wallets.
      */
     public function list(?RequestOptions $options = null): BillingWalletList
     {

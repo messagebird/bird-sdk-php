@@ -58,6 +58,12 @@ class BillingWalletNormalizer implements DenormalizerInterface, NormalizerInterf
         elseif (\array_key_exists('balance', $data) && $data['balance'] === null) {
             $object->setBalance(null);
         }
+        if (\array_key_exists('purchase_balance', $data) && $data['purchase_balance'] !== null) {
+            $object->setPurchaseBalance($data['purchase_balance']);
+        }
+        elseif (\array_key_exists('purchase_balance', $data) && $data['purchase_balance'] === null) {
+            $object->setPurchaseBalance(null);
+        }
         if (\array_key_exists('settled_balance', $data) && $data['settled_balance'] !== null) {
             $object->setSettledBalance($data['settled_balance']);
         }
@@ -147,6 +153,9 @@ class BillingWalletNormalizer implements DenormalizerInterface, NormalizerInterf
             throw new \MessageBird\Exception\RequestValidationException('required field BillingWallet.balance missing');
         }
         $dataArray['balance'] = $data->getBalance();
+        if ($data->isInitialized('purchaseBalance') && null !== $data->getPurchaseBalance()) {
+            $dataArray['purchase_balance'] = $data->getPurchaseBalance();
+        }
         if (!$data->isInitialized('settledBalance')) {
             throw new \MessageBird\Exception\RequestValidationException('required field BillingWallet.settled_balance missing');
         }

@@ -15,7 +15,7 @@ use MessageBird\Wire\Model\EmailCompetitiveWatchlistBrandCreate;
 class EmailCompetitiveWatchlistBrandsBase extends Resource
 {
     /**
-     * Add a brand using the panel brand_id returned by brand search. The response id identifies the new workspace watchlist entry for reads and removal. Each entry uses one place in the organization-wide allowance and tracks the brand's highest-volume sending domain. Reuse an idempotency key when retrying the same addition.
+     * Add a brand using the panel brand_id returned by brand search. Watching a brand is a monthly rental charged to the organization's wallet unless the plan includes it, so a person confirms the addition before it runs. The response id identifies the watchlist entry for reads and removal. Adding a removed (held) brand again before its paid month ends keeps it at no charge; adding a paused brand again buys it, charging the wallet. A `held` response means a declaration made the brand the workspace's own during the addition: the month stays charged and the brand will not renew. Reuse an idempotency key when retrying the same addition.
      *
      * @example Add the brand returned by search
      * // Requires competitive:write permission in the target workspace.
@@ -40,7 +40,7 @@ class EmailCompetitiveWatchlistBrandsBase extends Resource
     }
 
     /**
-     * Remove the workspace watchlist entry using its cwb_ ID. This frees one place in the organization-wide allowance. Adding the brand again creates a new entry; removal does not delete campaign data from eDataSource.
+     * Remove the workspace watchlist entry using its cwb_ ID; repeating the call is safe. An active brand stops renewing, with no refund, and stays on the watchlist as held, still using its slot, until its paid month ends. Removing a held brand again changes nothing, and adding it again before its paid month ends keeps it at no charge. A paused brand is removed at once.
      *
      * @example Remove the selected competitor
      * // Requires competitive:write permission in the target workspace.
@@ -63,7 +63,7 @@ class EmailCompetitiveWatchlistBrandsBase extends Resource
     }
 
     /**
-     * Read one watched brand using the `watchlist_brand_id` from `email.competitive.watchlist.get`; the panel `brand_id` returned by `email.competitive.brands.search` is not accepted. The response includes headline figures and a mailbox-provider breakdown, plus ESP and estimated list size. The watchlist already supplies headline comparisons. Rates are fractions. Interpret nulls by field: unavailable rates, no observed last campaign, or no overlap returned by the panel. Panel read rate differs from open rate. Tracked domains can cover only part of a brand's program.
+     * Read one watched brand using the `watchlist_brand_id` from `email.competitive.watchlist.get`; the panel `brand_id` returned by `email.competitive.brands.search` is not accepted. The response includes headline figures and a mailbox-provider breakdown, plus ESP and estimated list size. The watchlist already supplies headline comparisons. Rates are fractions. Interpret nulls by field: unavailable rates, no observed last campaign, or no overlap returned by the panel. Panel read rate differs from open rate. Tracked domains can cover only part of a brand's program. A paused brand returns 404 until it is bought again. Charged per covered brand once its monthly included requests run out, even when the answer holds no data; answers a panel failure cut short are free. A repeat within 24 hours replays free (`replayed`); only pass `refresh=true` when newer figures are needed. `cost` reports each request's charge. `402` means the wallet cannot pay, or `E24007` that the caller's monthly spend cap would be passed.
      *
      * @param array<string, mixed>|null $query query parameters (untyped for now)
      *
@@ -89,7 +89,7 @@ class EmailCompetitiveWatchlistBrandsBase extends Resource
     }
 
     /**
-     * Takes a watchlist_brand_id from `email.competitive.watchlist.get` and an optional IANA timezone. Covers the last 90 days, with no range parameter. Cells describe observed sending activity, not arrival, reading or subscriber availability. The returned period and timezone label the grid; the panel caches it for a day, so it can lag other reports. sample_days counts days available for observation, not campaigns or independent recipients. peak_send_window can be null when no sending was observed. This describes a competitor's schedule, not a best time for your audience; timing hypotheses need your own controlled test and engagement evidence.
+     * Takes a watchlist_brand_id from `email.competitive.watchlist.get` and an optional IANA timezone. Covers the last 90 days, with no range parameter. Cells describe observed sending activity, not arrival, reading or subscriber availability. The returned period and timezone label the grid; the panel caches it for a day, so it can lag other reports. sample_days counts days available for observation, not campaigns or independent recipients. peak_send_window can be null when no sending was observed. This describes a competitor's schedule, not a best time for your audience; timing hypotheses need your own controlled test and engagement evidence. Charged per covered brand once its monthly included requests run out, even when the answer holds no data; answers a panel failure cut short are free. A repeat within 24 hours replays free (`replayed`); only pass `refresh=true` when newer figures are needed. `cost` reports each request's charge. `402` means the wallet cannot pay, or `E24007` that the caller's monthly spend cap would be passed.
      *
      * @param array<string, mixed>|null $query query parameters (untyped for now)
      *

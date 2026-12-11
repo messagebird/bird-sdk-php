@@ -54,6 +54,10 @@ final class SurfaceConformanceGenTest extends TestCase
             $bird->email->competitive->watchlist->notable(...),
             $bird->email->competitive->watchlist->brands->sendTime(...),
             $bird->email->competitive->volumeSeries(...),
+            $bird->email->competitive->pricingEstimate(...),
+            $bird->email->competitive->declaration->get(...),
+            $bird->email->competitive->declaration->suggestions(...),
+            $bird->email->competitive->declaration->set(...),
             $bird->email->inboxInsights->domains->list(...),
             $bird->email->inboxInsights->placement(...),
             $bird->email->inboxInsights->authentication(...),
@@ -64,6 +68,7 @@ final class SurfaceConformanceGenTest extends TestCase
             $bird->email->inboxInsights->domains->update(...),
             $bird->email->inboxInsights->domainMonitoring->upsert(...),
             $bird->email->inboxInsights->seedTests->configuration->get(...),
+            $bird->email->inboxInsights->seedTests->preview(...),
             $bird->email->inboxInsights->seedTests->create(...),
             $bird->email->inboxInsights->seedTests->list(...),
             $bird->email->seeding->settings->get(...),
@@ -466,6 +471,9 @@ final class SurfaceConformanceGenTest extends TestCase
             $bird->amb->get(...),
             $bird->amb->list(...),
             $bird->amb->send(...),
+            $bird->amb->invitations->list(...),
+            $bird->amb->invitations->get(...),
+            $bird->amb->invitations->send(...),
             $bird->amb->routingRules->get(...),
             $bird->amb->routingRules->update(...),
             $bird->amb->routingRules->delete(...),
@@ -559,7 +567,7 @@ final class SurfaceConformanceGenTest extends TestCase
             $bird->billingWallets->list(...),
         ];
 
-        self::assertCount(537, $surface);
+        self::assertCount(545, $surface);
         self::assertContainsOnlyInstancesOf(\Closure::class, $surface);
     }
 }

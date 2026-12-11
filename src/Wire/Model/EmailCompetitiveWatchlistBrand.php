@@ -52,6 +52,15 @@ class EmailCompetitiveWatchlistBrand extends \ArrayObject
      */
     protected $sendingDomains;
     /**
+     * The watched brand's monthly rental, paid from the organization's wallet unless
+     * it is one of the brands your plan includes. A paid month starts on the day the
+     * brand was bought, or bought again after a pause.
+     * 
+     *
+     * @var EmailCompetitiveRental|null
+     */
+    protected $rental;
+    /**
      * @return \DateTime|null
      */
     public function getCreatedAt(): ?\DateTime
@@ -189,6 +198,34 @@ class EmailCompetitiveWatchlistBrand extends \ArrayObject
     {
         $this->initialized['sendingDomains'] = true;
         $this->sendingDomains = $sendingDomains;
+        return $this;
+    }
+    /**
+     * The watched brand's monthly rental, paid from the organization's wallet unless
+     * it is one of the brands your plan includes. A paid month starts on the day the
+     * brand was bought, or bought again after a pause.
+     * 
+     *
+     * @return EmailCompetitiveRental|null
+     */
+    public function getRental(): ?EmailCompetitiveRental
+    {
+        return $this->rental;
+    }
+    /**
+    * The watched brand's monthly rental, paid from the organization's wallet unless
+    it is one of the brands your plan includes. A paid month starts on the day the
+    brand was bought, or bought again after a pause.
+    
+    *
+    * @param EmailCompetitiveRental|null $rental
+    *
+    * @return self
+    */
+    public function setRental(?EmailCompetitiveRental $rental): self
+    {
+        $this->initialized['rental'] = true;
+        $this->rental = $rental;
         return $this;
     }
 }

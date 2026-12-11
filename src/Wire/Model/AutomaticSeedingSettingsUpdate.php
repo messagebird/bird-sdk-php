@@ -42,7 +42,7 @@ class AutomaticSeedingSettingsUpdate
      */
     protected $engagementProfile;
     /**
-     * Regions to place seeds in. Use `regions[].value` exactly as returned by `GET /v1/email/inbox-insights/seed-tests/configuration` for the sending domain your examples come from. Whitespace-only names are rejected, but names are not checked against that list when saved; a name it does not offer makes a later run end with `selection_unavailable`.
+     * Regions to place seeds in. Use `regions[].value` exactly as returned by `GET /v1/email/inbox-insights/seed-tests/configuration` for the sending domain your examples come from. Whitespace-only names are rejected, but names are not checked against that list when saved; a name it does not offer makes a later run end with `selection_unavailable`. Regions include mailbox-provider groups such as Primary Webmail, which holds Gmail; check which providers a selection covers with `GET /v1/email/inbox-insights/seed-tests/coverage` before saving. Runs created after saving use these regions, while existing runs keep the ones they captured.
      *
      * @var list<string>|null
      */
@@ -138,7 +138,7 @@ class AutomaticSeedingSettingsUpdate
         return $this;
     }
     /**
-     * Regions to place seeds in. Use `regions[].value` exactly as returned by `GET /v1/email/inbox-insights/seed-tests/configuration` for the sending domain your examples come from. Whitespace-only names are rejected, but names are not checked against that list when saved; a name it does not offer makes a later run end with `selection_unavailable`.
+     * Regions to place seeds in. Use `regions[].value` exactly as returned by `GET /v1/email/inbox-insights/seed-tests/configuration` for the sending domain your examples come from. Whitespace-only names are rejected, but names are not checked against that list when saved; a name it does not offer makes a later run end with `selection_unavailable`. Regions include mailbox-provider groups such as Primary Webmail, which holds Gmail; check which providers a selection covers with `GET /v1/email/inbox-insights/seed-tests/coverage` before saving. Runs created after saving use these regions, while existing runs keep the ones they captured.
      *
      * @return list<string>|null
      */
@@ -147,7 +147,7 @@ class AutomaticSeedingSettingsUpdate
         return $this->regions;
     }
     /**
-     * Regions to place seeds in. Use `regions[].value` exactly as returned by `GET /v1/email/inbox-insights/seed-tests/configuration` for the sending domain your examples come from. Whitespace-only names are rejected, but names are not checked against that list when saved; a name it does not offer makes a later run end with `selection_unavailable`.
+     * Regions to place seeds in. Use `regions[].value` exactly as returned by `GET /v1/email/inbox-insights/seed-tests/configuration` for the sending domain your examples come from. Whitespace-only names are rejected, but names are not checked against that list when saved; a name it does not offer makes a later run end with `selection_unavailable`. Regions include mailbox-provider groups such as Primary Webmail, which holds Gmail; check which providers a selection covers with `GET /v1/email/inbox-insights/seed-tests/coverage` before saving. Runs created after saving use these regions, while existing runs keep the ones they captured.
      *
      * @param list<string>|null $regions
      *
