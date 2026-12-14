@@ -267,6 +267,8 @@ $bird->email->send(from: 'Bird <onboarding@messagebird.dev>', to: ['delivered@me
     options: new RequestOptions(maxRetries: 0));
 ```
 
+The SDK waits up to 8 seconds for a retry advised by the server. If the server asks for longer, the SDK throws the original `ApiException` immediately. Its `$retryAfter` property gives the minimum delay in seconds, even when retries are disabled or exhausted. A missing or invalid `Retry-After` header leaves `$retryAfter` as `null`.
+
 A per-request **timeout** is the injected PSR-18 client's responsibility (PSR-18 has no portable timeout). Configure it on the client you pass to `Bird`, such as a Guzzle client with a `timeout`.
 
 ## Errors

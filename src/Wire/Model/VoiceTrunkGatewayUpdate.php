@@ -68,6 +68,12 @@ class VoiceTrunkGatewayUpdate
      */
     protected $destinationFormat;
     /**
+     * A label for this gateway, shown wherever the trunk's inbound routing refers to it. `null` removes it.
+     *
+     * @var string|null
+     */
+    protected $name;
+    /**
      * SIP URI an inbound call to this trunk should be forwarded to. Give the host only, with an optional port: which number is dialed there comes from `destination_format`, so a URI carrying a user part is rejected.
      * 
      *
@@ -207,6 +213,28 @@ class VoiceTrunkGatewayUpdate
     {
         $this->initialized['destinationFormat'] = true;
         $this->destinationFormat = $destinationFormat;
+        return $this;
+    }
+    /**
+     * A label for this gateway, shown wherever the trunk's inbound routing refers to it. `null` removes it.
+     *
+     * @return string|null
+     */
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    /**
+     * A label for this gateway, shown wherever the trunk's inbound routing refers to it. `null` removes it.
+     *
+     * @param string|null $name
+     *
+     * @return self
+     */
+    public function setName(?string $name): self
+    {
+        $this->initialized['name'] = true;
+        $this->name = $name;
         return $this;
     }
 }

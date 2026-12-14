@@ -61,6 +61,12 @@ class VoiceTrunkGatewayUpdateNormalizer implements DenormalizerInterface, Normal
         elseif (\array_key_exists('destination_format', $data) && $data['destination_format'] === null) {
             $object->setDestinationFormat(null);
         }
+        if (\array_key_exists('name', $data) && $data['name'] !== null) {
+            $object->setName($data['name']);
+        }
+        elseif (\array_key_exists('name', $data) && $data['name'] === null) {
+            $object->setName(null);
+        }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
@@ -77,6 +83,9 @@ class VoiceTrunkGatewayUpdateNormalizer implements DenormalizerInterface, Normal
         }
         if ($data->isInitialized('destinationFormat') && null !== $data->getDestinationFormat()) {
             $dataArray['destination_format'] = $data->getDestinationFormat();
+        }
+        if ($data->isInitialized('name')) {
+            $dataArray['name'] = $data->getName();
         }
         return $dataArray;
     }

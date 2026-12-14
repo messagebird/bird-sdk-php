@@ -463,6 +463,7 @@ final class Bird
 
         while (true) {
             $response = null;
+            $retryAfter = null;
             try {
                 // PSR-18 does not require the client to rewind a consumed body,
                 // so seek it home first or a retry re-sends an empty stream and
@@ -483,15 +484,25 @@ final class Bird
                 if ($status < 400) {
                     return $response;
                 }
-                if ($retriesLeft <= 0 || !self::isRetryable($status)) {
-                    throw ApiException::fromResponse($status, (string) $response->getBody(), $response->getHeaderLine('X-Request-Id'));
+                $retryAfter = self::parseRetryAfter($response);
+                if (
+                    $retriesLeft <= 0
+                    || !self::isRetryable($status)
+                    || ($retryAfter !== null && $retryAfter > self::MAX_RETRY_DELAY)
+                ) {
+                    throw ApiException::fromResponse(
+                        $status,
+                        (string) $response->getBody(),
+                        $response->getHeaderLine('X-Request-Id'),
+                        $retryAfter,
+                    );
                 }
                 // Release the abandoned body before backing off: a streaming
                 // client otherwise keeps the connection busy across the sleep.
                 $response->getBody()->close();
             }
 
-            usleep((int) (self::retryDelay($attempt, $response) * 1_000_000));
+            usleep((int) (($retryAfter ?? self::backoffDelay($attempt)) * 1_000_000));
             --$retriesLeft;
             ++$attempt;
         }
@@ -676,15 +687,8 @@ final class Bird
         return $status === 408 || $status === 429 || ($status >= 500 && $status < 600 && $status !== 501);
     }
 
-    private static function retryDelay(int $attempt, ?ResponseInterface $response): float
+    private static function backoffDelay(int $attempt): float
     {
-        if ($response !== null) {
-            $advised = self::parseRetryAfter($response);
-            if ($advised !== null) {
-                return min($advised, self::MAX_RETRY_DELAY);
-            }
-        }
-
         $delay = min(self::INITIAL_RETRY_DELAY * (2 ** $attempt), self::MAX_RETRY_DELAY);
 
         return $delay * (1.0 + (mt_rand() / mt_getrandmax()) * 0.25);
@@ -694,26 +698,44 @@ final class Bird
      * A `Retry-After` value as seconds — delta-seconds or an HTTP-date. A
      * negative or unparseable value returns null: a negative wait is meaningless.
      */
-    private static function parseRetryAfter(ResponseInterface $response): ?float
+    private static function parseRetryAfter(ResponseInterface $response): ?int
     {
-        $value = $response->getHeaderLine('Retry-After');
+        $value = trim($response->getHeaderLine('Retry-After'));
         if ($value === '') {
             return null;
         }
-        if (preg_match('/^-?\d+$/', $value) === 1) {
-            $seconds = (float) $value;
-        } else {
-            $when = strtotime($value);
-            if ($when === false) {
-                return null;
-            }
-            $seconds = (float) ($when - time());
+        if (ctype_digit($value)) {
+            // PHP casts some oversized decimal strings to zero, which would allow an immediate retry.
+            $digits = ltrim($value, '0');
+
+            return strlen($digits) > strlen((string) PHP_INT_MAX) ? PHP_INT_MAX : (int) $digits;
         }
 
-        // One non-negative rule for both forms, so a date whose delta is exactly
-        // zero is honored like the delta-seconds `0` it means, and the two shapes
-        // cannot drift apart again.
-        return $seconds >= 0 ? $seconds : null;
+        // Accept the three HTTP-date formats. PHP's free-form date parser also
+        // accepts relative phrases such as "tomorrow", which are invalid here.
+        $utc = new \DateTimeZone('UTC');
+        // asctime's day of month may be space-padded or zero-padded. PHP has no
+        // space-padded day format, so that form is rebuilt with sprintf.
+        $formats = [
+            \DateTimeInterface::RFC7231 => null,
+            // DateTimeInterface::RFC850 accepts any zone, but an HTTP-date is always GMT.
+            'l, d-M-y H:i:s \G\M\T' => null,
+            'D M d H:i:s Y' => null,
+            'D M j H:i:s Y' => static fn (\DateTimeImmutable $when): string => $when->format('D M ').sprintf('%2d', (int) $when->format('j')).$when->format(' H:i:s Y'),
+        ];
+        foreach ($formats as $format => $render) {
+            $when = \DateTimeImmutable::createFromFormat($format, $value, $utc);
+            // PHP moves a mismatched weekday to its next occurrence and tolerates
+            // irregular spacing. An exact round-trip rejects both.
+            if ($when !== false && \DateTimeImmutable::getLastErrors() === false && ($render === null ? $when->format($format) : $render($when)) === $value) {
+                // A timestamp beyond 2038 can still give a representable delay on 32-bit PHP.
+                $seconds = (float) $when->format('U') - floor(microtime(true));
+
+                return $seconds >= 0 ? (int) min(PHP_INT_MAX, $seconds) : null;
+            }
+        }
+
+        return null;
     }
 
     private static function isReservedHeader(string $name): bool

@@ -2044,6 +2044,68 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
         \MessageBird\Wire\Model\EmailCompetitiveDeclarationSuggestions::class => \MessageBird\Wire\Normalizer\EmailCompetitiveDeclarationSuggestionsNormalizer::class,
 
+        \MessageBird\Wire\Model\EmailCompetitiveExploreBrandRef::class => \MessageBird\Wire\Normalizer\EmailCompetitiveExploreBrandRefNormalizer::class,
+
+        \MessageBird\Wire\Model\EmailCompetitiveExploreCompanyRef::class => \MessageBird\Wire\Normalizer\EmailCompetitiveExploreCompanyRefNormalizer::class,
+
+        \MessageBird\Wire\Model\EmailCompetitiveExploreEspRef::class => \MessageBird\Wire\Normalizer\EmailCompetitiveExploreEspRefNormalizer::class,
+
+        \MessageBird\Wire\Model\EmailCompetitiveExploreIndustryRef::class => \MessageBird\Wire\Normalizer\EmailCompetitiveExploreIndustryRefNormalizer::class,
+
+        \MessageBird\Wire\Model\EmailCompetitiveExploreEntities::class => \MessageBird\Wire\Normalizer\EmailCompetitiveExploreEntitiesNormalizer::class,
+
+        \MessageBird\Wire\Model\EmailCompetitiveExploreBrandDomain::class => \MessageBird\Wire\Normalizer\EmailCompetitiveExploreBrandDomainNormalizer::class,
+
+        \MessageBird\Wire\Model\EmailCompetitiveExploreBrand::class => \MessageBird\Wire\Normalizer\EmailCompetitiveExploreBrandNormalizer::class,
+
+        \MessageBird\Wire\Model\EmailCompetitiveExploreBrandList::class => \MessageBird\Wire\Normalizer\EmailCompetitiveExploreBrandListNormalizer::class,
+
+        \MessageBird\Wire\Model\EmailCompetitiveExplorePeriod::class => \MessageBird\Wire\Normalizer\EmailCompetitiveExplorePeriodNormalizer::class,
+
+        \MessageBird\Wire\Model\EmailCompetitiveExploreVolumeTotal::class => \MessageBird\Wire\Normalizer\EmailCompetitiveExploreVolumeTotalNormalizer::class,
+
+        \MessageBird\Wire\Model\EmailCompetitiveExploreVolumeBucket::class => \MessageBird\Wire\Normalizer\EmailCompetitiveExploreVolumeBucketNormalizer::class,
+
+        \MessageBird\Wire\Model\EmailCompetitiveExploreVolume::class => \MessageBird\Wire\Normalizer\EmailCompetitiveExploreVolumeNormalizer::class,
+
+        \MessageBird\Wire\Model\EmailCompetitiveExplorePlacementRow::class => \MessageBird\Wire\Normalizer\EmailCompetitiveExplorePlacementRowNormalizer::class,
+
+        \MessageBird\Wire\Model\EmailCompetitiveExplorePlacement::class => \MessageBird\Wire\Normalizer\EmailCompetitiveExplorePlacementNormalizer::class,
+
+        \MessageBird\Wire\Model\EmailCompetitiveExploreCadence::class => \MessageBird\Wire\Normalizer\EmailCompetitiveExploreCadenceNormalizer::class,
+
+        \MessageBird\Wire\Model\EmailCompetitiveExploreReadRate::class => \MessageBird\Wire\Normalizer\EmailCompetitiveExploreReadRateNormalizer::class,
+
+        \MessageBird\Wire\Model\EmailCompetitiveExploreEsp::class => \MessageBird\Wire\Normalizer\EmailCompetitiveExploreEspNormalizer::class,
+
+        \MessageBird\Wire\Model\EmailCompetitiveExploreMeasures::class => \MessageBird\Wire\Normalizer\EmailCompetitiveExploreMeasuresNormalizer::class,
+
+        \MessageBird\Wire\Model\EmailCompetitiveExploreCampaign::class => \MessageBird\Wire\Normalizer\EmailCompetitiveExploreCampaignNormalizer::class,
+
+        \MessageBird\Wire\Model\EmailCompetitiveExploreCampaignList::class => \MessageBird\Wire\Normalizer\EmailCompetitiveExploreCampaignListNormalizer::class,
+
+        \MessageBird\Wire\Model\EmailCompetitiveExploreCampaignSearchList::class => \MessageBird\Wire\Normalizer\EmailCompetitiveExploreCampaignSearchListNormalizer::class,
+
+        \MessageBird\Wire\Model\EmailCompetitiveExploreCampaignDetail::class => \MessageBird\Wire\Normalizer\EmailCompetitiveExploreCampaignDetailNormalizer::class,
+
+        \MessageBird\Wire\Model\EmailCompetitiveExplorationTarget::class => \MessageBird\Wire\Normalizer\EmailCompetitiveExplorationTargetNormalizer::class,
+
+        \MessageBird\Wire\Model\EmailCompetitiveExploration::class => \MessageBird\Wire\Normalizer\EmailCompetitiveExplorationNormalizer::class,
+
+        \MessageBird\Wire\Model\EmailCompetitiveExploreEstimate::class => \MessageBird\Wire\Normalizer\EmailCompetitiveExploreEstimateNormalizer::class,
+
+        \MessageBird\Wire\Model\EmailCompetitiveExploreIpPlacementRow::class => \MessageBird\Wire\Normalizer\EmailCompetitiveExploreIpPlacementRowNormalizer::class,
+
+        \MessageBird\Wire\Model\EmailCompetitiveExploreIpSampleCampaign::class => \MessageBird\Wire\Normalizer\EmailCompetitiveExploreIpSampleCampaignNormalizer::class,
+
+        \MessageBird\Wire\Model\EmailCompetitiveExploreIp::class => \MessageBird\Wire\Normalizer\EmailCompetitiveExploreIpNormalizer::class,
+
+        \MessageBird\Wire\Model\EmailCompetitiveExploreIpRangeTotal::class => \MessageBird\Wire\Normalizer\EmailCompetitiveExploreIpRangeTotalNormalizer::class,
+
+        \MessageBird\Wire\Model\EmailCompetitiveExploreIpRow::class => \MessageBird\Wire\Normalizer\EmailCompetitiveExploreIpRowNormalizer::class,
+
+        \MessageBird\Wire\Model\EmailCompetitiveExploreIpRangeScan::class => \MessageBird\Wire\Normalizer\EmailCompetitiveExploreIpRangeScanNormalizer::class,
+
         \MessageBird\Wire\Model\EmailBlock::class => \MessageBird\Wire\Normalizer\EmailBlockNormalizer::class,
 
         \MessageBird\Wire\Model\EmailBlockList::class => \MessageBird\Wire\Normalizer\EmailBlockListNormalizer::class,
@@ -3851,6 +3913,37 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \MessageBird\Wire\Model\EmailCompetitiveDeclarationUpdate::class => false,
             \MessageBird\Wire\Model\EmailCompetitiveDeclarationSuggestion::class => false,
             \MessageBird\Wire\Model\EmailCompetitiveDeclarationSuggestions::class => false,
+            \MessageBird\Wire\Model\EmailCompetitiveExploreBrandRef::class => false,
+            \MessageBird\Wire\Model\EmailCompetitiveExploreCompanyRef::class => false,
+            \MessageBird\Wire\Model\EmailCompetitiveExploreEspRef::class => false,
+            \MessageBird\Wire\Model\EmailCompetitiveExploreIndustryRef::class => false,
+            \MessageBird\Wire\Model\EmailCompetitiveExploreEntities::class => false,
+            \MessageBird\Wire\Model\EmailCompetitiveExploreBrandDomain::class => false,
+            \MessageBird\Wire\Model\EmailCompetitiveExploreBrand::class => false,
+            \MessageBird\Wire\Model\EmailCompetitiveExploreBrandList::class => false,
+            \MessageBird\Wire\Model\EmailCompetitiveExplorePeriod::class => false,
+            \MessageBird\Wire\Model\EmailCompetitiveExploreVolumeTotal::class => false,
+            \MessageBird\Wire\Model\EmailCompetitiveExploreVolumeBucket::class => false,
+            \MessageBird\Wire\Model\EmailCompetitiveExploreVolume::class => false,
+            \MessageBird\Wire\Model\EmailCompetitiveExplorePlacementRow::class => false,
+            \MessageBird\Wire\Model\EmailCompetitiveExplorePlacement::class => false,
+            \MessageBird\Wire\Model\EmailCompetitiveExploreCadence::class => false,
+            \MessageBird\Wire\Model\EmailCompetitiveExploreReadRate::class => false,
+            \MessageBird\Wire\Model\EmailCompetitiveExploreEsp::class => false,
+            \MessageBird\Wire\Model\EmailCompetitiveExploreMeasures::class => false,
+            \MessageBird\Wire\Model\EmailCompetitiveExploreCampaign::class => false,
+            \MessageBird\Wire\Model\EmailCompetitiveExploreCampaignList::class => false,
+            \MessageBird\Wire\Model\EmailCompetitiveExploreCampaignSearchList::class => false,
+            \MessageBird\Wire\Model\EmailCompetitiveExploreCampaignDetail::class => false,
+            \MessageBird\Wire\Model\EmailCompetitiveExplorationTarget::class => false,
+            \MessageBird\Wire\Model\EmailCompetitiveExploration::class => false,
+            \MessageBird\Wire\Model\EmailCompetitiveExploreEstimate::class => false,
+            \MessageBird\Wire\Model\EmailCompetitiveExploreIpPlacementRow::class => false,
+            \MessageBird\Wire\Model\EmailCompetitiveExploreIpSampleCampaign::class => false,
+            \MessageBird\Wire\Model\EmailCompetitiveExploreIp::class => false,
+            \MessageBird\Wire\Model\EmailCompetitiveExploreIpRangeTotal::class => false,
+            \MessageBird\Wire\Model\EmailCompetitiveExploreIpRow::class => false,
+            \MessageBird\Wire\Model\EmailCompetitiveExploreIpRangeScan::class => false,
             \MessageBird\Wire\Model\EmailBlock::class => false,
             \MessageBird\Wire\Model\EmailBlockList::class => false,
             \MessageBird\Wire\Model\EmailBlockFragment::class => false,

@@ -72,6 +72,13 @@ class VoiceTrunkGateway extends \ArrayObject
      */
     protected $destinationFormat;
     /**
+     * A label for this gateway, shown wherever the trunk's inbound routing refers to it. `null` when none was given.
+     * 
+     *
+     * @var string|null
+     */
+    protected $name;
+    /**
      * @var \DateTime|null
      */
     protected $createdAt;
@@ -247,6 +254,29 @@ class VoiceTrunkGateway extends \ArrayObject
     {
         $this->initialized['destinationFormat'] = true;
         $this->destinationFormat = $destinationFormat;
+        return $this;
+    }
+    /**
+     * A label for this gateway, shown wherever the trunk's inbound routing refers to it. `null` when none was given.
+     * 
+     *
+     * @return string|null
+     */
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    /**
+     * A label for this gateway, shown wherever the trunk's inbound routing refers to it. `null` when none was given.
+     *
+     * @param string|null $name
+     *
+     * @return self
+     */
+    public function setName(?string $name): self
+    {
+        $this->initialized['name'] = true;
+        $this->name = $name;
         return $this;
     }
     /**

@@ -58,6 +58,18 @@ final class SurfaceConformanceGenTest extends TestCase
             $bird->email->competitive->declaration->get(...),
             $bird->email->competitive->declaration->suggestions(...),
             $bird->email->competitive->declaration->set(...),
+            $bird->email->competitive->explore->search(...),
+            $bird->email->competitive->explore->brands->get(...),
+            $bird->email->competitive->explore->companies->brands->list(...),
+            $bird->email->competitive->explore->industries->brands->list(...),
+            $bird->email->competitive->explore->domains->measures->get(...),
+            $bird->email->competitive->explore->domains->campaigns->list(...),
+            $bird->email->competitive->explore->campaigns->get(...),
+            $bird->email->competitive->explore->campaigns->search(...),
+            $bird->email->competitive->explore->estimate(...),
+            $bird->email->competitive->explore->ips->get(...),
+            $bird->email->competitive->explore->ipRanges->total->get(...),
+            $bird->email->competitive->explore->ipRanges->ips->list(...),
             $bird->email->inboxInsights->domains->list(...),
             $bird->email->inboxInsights->placement(...),
             $bird->email->inboxInsights->authentication(...),
@@ -567,7 +579,7 @@ final class SurfaceConformanceGenTest extends TestCase
             $bird->billingWallets->list(...),
         ];
 
-        self::assertCount(545, $surface);
+        self::assertCount(557, $surface);
         self::assertContainsOnlyInstancesOf(\Closure::class, $surface);
     }
 }

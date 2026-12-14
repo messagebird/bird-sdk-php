@@ -536,6 +536,87 @@ $declaration = $bird->email->competitive->declaration->set($params);
 var_dump($declaration);
 
 // Requires competitive:read permission in the target workspace.
+$found = $bird->email->competitive->explore->search(['q' => 'J Crew']);
+foreach ($found->getBrands() ?? [] as $brand) {
+    echo $brand->getBrandId(), ' ', $brand->getName(), PHP_EOL;
+}
+
+// Requires competitive:read permission in the target workspace.
+$brand = $bird->email->competitive->explore->brands->get('7558');
+foreach ($brand->getDomains() ?? [] as $domain) {
+    echo $domain->getDomain(), ' ', $domain->getProjectedVolume(), PHP_EOL;
+}
+
+// Requires competitive:read permission in the target workspace.
+foreach ($bird->email->competitive->explore->companies->brands->list('5048', ['limit' => 25]) as $brand) {
+    echo $brand->getBrandId(), ' ', $brand->getName(), PHP_EOL;
+}
+
+// Requires competitive:read permission in the target workspace.
+// An industry can hold over a thousand brands; this stops after the first hundred.
+$seen = 0;
+foreach ($bird->email->competitive->explore->industries->brands->list('8', ['limit' => 100]) as $brand) {
+    echo $brand->getBrandId(), ' ', $brand->getName(), PHP_EOL;
+    if (++$seen === 100) {
+        break;
+    }
+}
+
+// Requires competitive:read permission in the target workspace.
+$estimate = $bird->email->competitive->explore->estimate([
+    'operation' => 'measure',
+    'domain' => 'e.jcrew.com',
+    'metrics' => ['volume', 'placement'],
+]);
+if ($estimate->getBlockedBy() !== null) {
+    echo 'the run would be refused: ', $estimate->getBlockedBy(), PHP_EOL;
+}
+var_dump($estimate->getPrice());
+
+// Requires competitive:read permission in the target workspace.
+// Charged one unit per metric: price it first with explore->estimate.
+$measures = $bird->email->competitive->explore->domains->measures->get('e.jcrew.com', ['metrics' => ['volume', 'placement']]);
+var_dump($measures->getVolume(), $measures->getPlacement());
+
+// Requires competitive:read permission in the target workspace.
+// Each page is charged one unit: price it first with explore->estimate, then read one page.
+$page = $bird->email->competitive->explore->domains->campaigns->list('e.jcrew.com', ['limit' => 25])->fetch();
+foreach ($page->data as $campaign) {
+    echo $campaign->getId(), ' ', $campaign->getSubject(), PHP_EOL;
+}
+// The next page is another charged read: pass $page->nextCursor as starting_after to buy it.
+
+// Requires competitive:read permission in the target workspace.
+// Charged one unit: the campaign list already carries these figures.
+$campaign = $bird->email->competitive->explore->campaigns->get('3914827265');
+echo $campaign->getSubject(), PHP_EOL;
+
+// Requires competitive:read permission in the target workspace.
+// Reads one page, charged one unit: price it first with explore->estimate. Own campaigns
+// are left out, so a page can hold fewer rows than its size.
+$page = $bird->email->competitive->explore->campaigns->search(['subject' => 'winter sale', 'only_commercial' => true, 'limit' => 25])->fetch();
+foreach ($page->data as $campaign) {
+    echo $campaign->getSendingDomain(), ' ', $campaign->getSubject(), PHP_EOL;
+}
+
+// Requires competitive:read permission in the target workspace.
+// Charged one unit: price it first with explore->estimate.
+$ip = $bird->email->competitive->explore->ips->get('13.110.210.245');
+var_dump($ip->getDomains(), $ip->getPlacement(), $ip->getSampleCampaigns());
+
+// Requires competitive:read permission in the target workspace.
+// Charged one unit: price it first with explore->estimate.
+$total = $bird->email->competitive->explore->ipRanges->total->get('13.110.210.0', ['last_block' => 255]);
+var_dump($total->getProjectedInbox(), $total->getProjectedSpam());
+
+// Requires competitive:read permission in the target workspace.
+// Charged one unit for the whole range: price it first with explore->estimate.
+$scan = $bird->email->competitive->explore->ipRanges->ips->list('13.110.210.0', ['last_block' => 255]);
+foreach ($scan->getData() ?? [] as $row) {
+    var_dump($row->getIp(), $row->getDomains());
+}
+
+// Requires competitive:read permission in the target workspace.
 $watchlist = $bird->email->competitive->watchlist->get(['range' => 30]);
 $watchlistBrandId = null;
 foreach ($watchlist->getData() ?? [] as $row) {

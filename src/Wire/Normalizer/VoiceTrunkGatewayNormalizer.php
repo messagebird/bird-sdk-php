@@ -79,6 +79,13 @@ class VoiceTrunkGatewayNormalizer implements DenormalizerInterface, NormalizerIn
         elseif (\array_key_exists('destination_format', $data) && $data['destination_format'] === null) {
             $object->setDestinationFormat(null);
         }
+        if (\array_key_exists('name', $data) && $data['name'] !== null) {
+            $object->setName($data['name']);
+            unset($data['name']);
+        }
+        elseif (\array_key_exists('name', $data) && $data['name'] === null) {
+            $object->setName(null);
+        }
         if (\array_key_exists('created_at', $data) && $data['created_at'] !== null) {
             $object->setCreatedAt(new \DateTime($data['created_at']));
             unset($data['created_at']);
@@ -127,6 +134,9 @@ class VoiceTrunkGatewayNormalizer implements DenormalizerInterface, NormalizerIn
             throw new \MessageBird\Exception\RequestValidationException('required field VoiceTrunkGateway.destination_format missing');
         }
         $dataArray['destination_format'] = $data->getDestinationFormat();
+        if ($data->isInitialized('name')) {
+            $dataArray['name'] = $data->getName();
+        }
         foreach ($data as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;

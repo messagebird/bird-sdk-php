@@ -42,6 +42,8 @@ final class ApiException extends BirdException
      *                                     carried none, such as one from a proxy.
      * @param string|null $vendorCode      a verbatim code from an external system, such as an
      *                                     SMTP reply or a payment decline code.
+     * @param int|null $retryAfter         the server's minimum retry delay in seconds,
+     *                                     or null when the response has no usable Retry-After header.
      */
     public function __construct(
         string $message,
@@ -58,6 +60,7 @@ final class ApiException extends BirdException
         public readonly ?string $requestId = null,
         public readonly ?string $docUrl = null,
         public readonly ?string $vendorCode = null,
+        public readonly ?int $retryAfter = null,
     ) {
         parent::__construct($message);
     }
@@ -66,7 +69,7 @@ final class ApiException extends BirdException
      * @param string $requestIdHeader the `X-Request-Id` response header, used when the body
      *                                carries no `request_id` (a proxy's error has no Bird body)
      */
-    public static function fromResponse(int $status, string $body, string $requestIdHeader = ''): self
+    public static function fromResponse(int $status, string $body, string $requestIdHeader = '', ?int $retryAfter = null): self
     {
         $type = null;
         $errorCode = null;
@@ -100,7 +103,7 @@ final class ApiException extends BirdException
             $details = self::wireList($serializer, $error['details'] ?? null, ErrorDetail::class);
         }
 
-        return new self($message, $status, $type, $errorCode, $remediation, $next, $quota, $rateLimit, $param, $details, $requestId, $docUrl, $vendorCode);
+        return new self($message, $status, $type, $errorCode, $remediation, $next, $quota, $rateLimit, $param, $details, $requestId, $docUrl, $vendorCode, $retryAfter);
     }
 
     /** @param array<mixed> $error */
