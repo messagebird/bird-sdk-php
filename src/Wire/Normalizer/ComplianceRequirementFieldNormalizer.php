@@ -46,6 +46,16 @@ class ComplianceRequirementFieldNormalizer implements DenormalizerInterface, Nor
         if (\array_key_exists('editable_for_verifier_repair', $data) && \is_int($data['editable_for_verifier_repair'])) {
             $data['editable_for_verifier_repair'] = (bool) $data['editable_for_verifier_repair'];
         }
+        if (\array_key_exists('reusable_documents', $data) && $data['reusable_documents'] !== null) {
+            $values = [];
+            foreach ($data['reusable_documents'] as $value) {
+                $values[] = $this->denormalizer->denormalize($value, \MessageBird\Wire\Model\ComplianceReusableDocument::class, 'json', $context);
+            }
+            $object->setReusableDocuments($values);
+        }
+        elseif (\array_key_exists('reusable_documents', $data) && $data['reusable_documents'] === null) {
+            $object->setReusableDocuments(null);
+        }
         if (\array_key_exists('parent_key', $data) && $data['parent_key'] !== null) {
             $object->setParentKey($data['parent_key']);
         }
@@ -113,11 +123,11 @@ class ComplianceRequirementFieldNormalizer implements DenormalizerInterface, Nor
             $object->setSectionLabel(null);
         }
         if (\array_key_exists('options', $data) && $data['options'] !== null) {
-            $values = [];
-            foreach ($data['options'] as $value) {
-                $values[] = $this->denormalizer->denormalize($value, \MessageBird\Wire\Model\ComplianceRequirementFieldOption::class, 'json', $context);
+            $values_1 = [];
+            foreach ($data['options'] as $value_1) {
+                $values_1[] = $this->denormalizer->denormalize($value_1, \MessageBird\Wire\Model\ComplianceRequirementFieldOption::class, 'json', $context);
             }
-            $object->setOptions($values);
+            $object->setOptions($values_1);
         }
         elseif (\array_key_exists('options', $data) && $data['options'] === null) {
             $object->setOptions(null);
@@ -159,21 +169,21 @@ class ComplianceRequirementFieldNormalizer implements DenormalizerInterface, Nor
             $object->setAttachmentId(null);
         }
         if (\array_key_exists('values', $data) && $data['values'] !== null) {
-            $values_1 = [];
-            foreach ($data['values'] as $value_1) {
-                $values_1[] = $value_1;
+            $values_2 = [];
+            foreach ($data['values'] as $value_2) {
+                $values_2[] = $value_2;
             }
-            $object->setValues($values_1);
+            $object->setValues($values_2);
         }
         elseif (\array_key_exists('values', $data) && $data['values'] === null) {
             $object->setValues(null);
         }
         if (\array_key_exists('attachment_ids', $data) && $data['attachment_ids'] !== null) {
-            $values_2 = [];
-            foreach ($data['attachment_ids'] as $value_2) {
-                $values_2[] = $value_2;
+            $values_3 = [];
+            foreach ($data['attachment_ids'] as $value_3) {
+                $values_3[] = $value_3;
             }
-            $object->setAttachmentIds($values_2);
+            $object->setAttachmentIds($values_3);
         }
         elseif (\array_key_exists('attachment_ids', $data) && $data['attachment_ids'] === null) {
             $object->setAttachmentIds(null);

@@ -136,6 +136,16 @@ class BillingWalletNormalizer implements DenormalizerInterface, NormalizerInterf
         elseif (\array_key_exists('updated_at', $data) && $data['updated_at'] === null) {
             $object->setUpdatedAt(null);
         }
+        if (\array_key_exists('payments_under_review', $data) && $data['payments_under_review'] !== null) {
+            $values = [];
+            foreach ($data['payments_under_review'] as $value) {
+                $values[] = $this->denormalizer->denormalize($value, \MessageBird\Wire\Model\BillingWalletPaymentUnderReview::class, 'json', $context);
+            }
+            $object->setPaymentsUnderReview($values);
+        }
+        elseif (\array_key_exists('payments_under_review', $data) && $data['payments_under_review'] === null) {
+            $object->setPaymentsUnderReview(null);
+        }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
@@ -204,6 +214,14 @@ class BillingWalletNormalizer implements DenormalizerInterface, NormalizerInterf
             throw new \MessageBird\Exception\RequestValidationException('required field BillingWallet.updated_at missing');
         }
         $dataArray['updated_at'] = $data->getUpdatedAt()->format('Y-m-d\TH:i:sP');
+        if (!$data->isInitialized('paymentsUnderReview')) {
+            throw new \MessageBird\Exception\RequestValidationException('required field BillingWallet.payments_under_review missing');
+        }
+        $values = [];
+        foreach ($data->getPaymentsUnderReview() as $value) {
+            $values[] = $this->normalizer->normalize($value, 'json', $context);
+        }
+        $dataArray['payments_under_review'] = $values;
         return $dataArray;
     }
     public function getSupportedTypes(?string $format = null): array

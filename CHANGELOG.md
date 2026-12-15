@@ -2,6 +2,13 @@
 
 All notable changes to `messagebird/sdk` are documented here. Versions are assigned by the surface changeset tooling; do not hand-edit this file.
 
+## 0.150.0
+
+- Add `payments_under_review` to billing wallets: the payments Bird is reviewing, which reach the balance only if the review approves them. Each lists its `amount`, `currency_code`, saved card details when a saved card paid, and `decides_by`.
+- Compliance requirements now identify the business used for the returned answers and offer `reusable_documents` for eligible fields. Select existing attachments when submitting a registration; availability and approval are checked again on submission.
+- Contact creates past the contacts quota now fail with error E10034, and a failed batch entry names the quota that refused it in `quota`.
+- Expose eSIM balance check time and confirmed unavailability separately from the last measurement.
+
 ## 0.149.0
 
 - Add `ApiException::$retryAfter` with the server-advised wait in seconds when a failed response includes a valid Retry-After header.

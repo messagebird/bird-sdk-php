@@ -71,6 +71,12 @@ class ContactUpsertErrorNormalizer implements DenormalizerInterface, NormalizerI
         elseif (\array_key_exists('details', $data) && $data['details'] === null) {
             $object->setDetails(null);
         }
+        if (\array_key_exists('quota', $data) && $data['quota'] !== null) {
+            $object->setQuota($this->denormalizer->denormalize($data['quota'], \MessageBird\Wire\Model\QuotaErrorContext::class, 'json', $context));
+        }
+        elseif (\array_key_exists('quota', $data) && $data['quota'] === null) {
+            $object->setQuota(null);
+        }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
@@ -97,6 +103,9 @@ class ContactUpsertErrorNormalizer implements DenormalizerInterface, NormalizerI
                 $values[] = $this->normalizer->normalize($value, 'json', $context);
             }
             $dataArray['details'] = $values;
+        }
+        if ($data->isInitialized('quota') && null !== $data->getQuota()) {
+            $dataArray['quota'] = $this->normalizer->normalize($data->getQuota(), 'json', $context);
         }
         return $dataArray;
     }

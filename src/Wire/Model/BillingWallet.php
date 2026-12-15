@@ -106,6 +106,12 @@ class BillingWallet
      */
     protected $updatedAt;
     /**
+     * Payments Bird is reviewing. Bird adds a payment to the balance only if the review approves it. Empty when there are none.
+     *
+     * @var list<BillingWalletPaymentUnderReview>|null
+     */
+    protected $paymentsUnderReview;
+    /**
      * @return string|null
      */
     public function getId(): ?string
@@ -449,6 +455,28 @@ class BillingWallet
     {
         $this->initialized['updatedAt'] = true;
         $this->updatedAt = $updatedAt;
+        return $this;
+    }
+    /**
+     * Payments Bird is reviewing. Bird adds a payment to the balance only if the review approves it. Empty when there are none.
+     *
+     * @return list<BillingWalletPaymentUnderReview>|null
+     */
+    public function getPaymentsUnderReview(): ?array
+    {
+        return $this->paymentsUnderReview;
+    }
+    /**
+     * Payments Bird is reviewing. Bird adds a payment to the balance only if the review approves it. Empty when there are none.
+     *
+     * @param list<BillingWalletPaymentUnderReview>|null $paymentsUnderReview
+     *
+     * @return self
+     */
+    public function setPaymentsUnderReview(?array $paymentsUnderReview): self
+    {
+        $this->initialized['paymentsUnderReview'] = true;
+        $this->paymentsUnderReview = $paymentsUnderReview;
         return $this;
     }
 }

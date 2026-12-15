@@ -684,6 +684,8 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
         \MessageBird\Wire\Model\SMSKeywordRuleUpdate::class => \MessageBird\Wire\Normalizer\SMSKeywordRuleUpdateNormalizer::class,
 
+        \MessageBird\Wire\Model\ComplianceReusableDocument::class => \MessageBird\Wire\Normalizer\ComplianceReusableDocumentNormalizer::class,
+
         \MessageBird\Wire\Model\ComplianceRequirementFieldOptionCondition::class => \MessageBird\Wire\Normalizer\ComplianceRequirementFieldOptionConditionNormalizer::class,
 
         \MessageBird\Wire\Model\ComplianceRequirementFieldOption::class => \MessageBird\Wire\Normalizer\ComplianceRequirementFieldOptionNormalizer::class,
@@ -2544,6 +2546,8 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
         \MessageBird\Wire\Model\BillingOperatorNetworkList::class => \MessageBird\Wire\Normalizer\BillingOperatorNetworkListNormalizer::class,
 
+        \MessageBird\Wire\Model\BillingWalletPaymentUnderReview::class => \MessageBird\Wire\Normalizer\BillingWalletPaymentUnderReviewNormalizer::class,
+
         \MessageBird\Wire\Model\BillingWallet::class => \MessageBird\Wire\Normalizer\BillingWalletNormalizer::class,
 
         \MessageBird\Wire\Model\BillingWalletList::class => \MessageBird\Wire\Normalizer\BillingWalletListNormalizer::class,
@@ -3233,6 +3237,7 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \MessageBird\Wire\Model\SMSKeywordRuleList::class => false,
             \MessageBird\Wire\Model\SMSKeywordRuleCreate::class => false,
             \MessageBird\Wire\Model\SMSKeywordRuleUpdate::class => false,
+            \MessageBird\Wire\Model\ComplianceReusableDocument::class => false,
             \MessageBird\Wire\Model\ComplianceRequirementFieldOptionCondition::class => false,
             \MessageBird\Wire\Model\ComplianceRequirementFieldOption::class => false,
             \MessageBird\Wire\Model\ComplianceRequirementFieldOptionOfferedWhen::class => false,
@@ -4163,6 +4168,7 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \MessageBird\Wire\Model\BillingWhatsAppCallingInboundRateList::class => false,
             \MessageBird\Wire\Model\BillingOperatorNetwork::class => false,
             \MessageBird\Wire\Model\BillingOperatorNetworkList::class => false,
+            \MessageBird\Wire\Model\BillingWalletPaymentUnderReview::class => false,
             \MessageBird\Wire\Model\BillingWallet::class => false,
             \MessageBird\Wire\Model\BillingWalletList::class => false,
             \MessageBird\Wire\Model\VoiceTrunkIPACL::class => false,

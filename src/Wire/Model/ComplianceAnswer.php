@@ -38,7 +38,7 @@ class ComplianceAnswer
      */
     protected $value;
     /**
-     * The uploaded document, for a requirement that takes one. Upload the file as an attachment first, then send the id it returns.
+     * The document for a requirement answered once. Select the ID from one `reusable_documents` set on the requirements response, or upload a new file with the attachments endpoint and send its ID. Selecting an existing document does not establish approval for this registration.
      * 
      *
      * @var string|null
@@ -52,7 +52,7 @@ class ComplianceAnswer
      */
     protected $values;
     /**
-     * The uploaded documents, for a requirement whose `max_items` is set and which takes documents. Upload each file first and send the ids it returns, in order. At most `max_items` of them.
+     * The documents for a requirement whose `max_items` is set. Select one `reusable_documents` set on the requirements response and preserve its ID order, or upload new files and send their IDs in the intended order. At most `max_items` of them. Selecting existing documents does not establish approval for this registration.
      * 
      *
      * @var list<string>|null
@@ -104,7 +104,7 @@ class ComplianceAnswer
         return $this;
     }
     /**
-     * The uploaded document, for a requirement that takes one. Upload the file as an attachment first, then send the id it returns.
+     * The document for a requirement answered once. Select the ID from one `reusable_documents` set on the requirements response, or upload a new file with the attachments endpoint and send its ID. Selecting an existing document does not establish approval for this registration.
      * 
      *
      * @return string|null
@@ -114,7 +114,7 @@ class ComplianceAnswer
         return $this->attachmentId;
     }
     /**
-     * The uploaded document, for a requirement that takes one. Upload the file as an attachment first, then send the id it returns.
+     * The document for a requirement answered once. Select the ID from one `reusable_documents` set on the requirements response, or upload a new file with the attachments endpoint and send its ID. Selecting an existing document does not establish approval for this registration.
      *
      * @param string|null $attachmentId
      *
@@ -150,7 +150,7 @@ class ComplianceAnswer
         return $this;
     }
     /**
-     * The uploaded documents, for a requirement whose `max_items` is set and which takes documents. Upload each file first and send the ids it returns, in order. At most `max_items` of them.
+     * The documents for a requirement whose `max_items` is set. Select one `reusable_documents` set on the requirements response and preserve its ID order, or upload new files and send their IDs in the intended order. At most `max_items` of them. Selecting existing documents does not establish approval for this registration.
      * 
      *
      * @return list<string>|null
@@ -160,7 +160,7 @@ class ComplianceAnswer
         return $this->attachmentIds;
     }
     /**
-     * The uploaded documents, for a requirement whose `max_items` is set and which takes documents. Upload each file first and send the ids it returns, in order. At most `max_items` of them.
+     * The documents for a requirement whose `max_items` is set. Select one `reusable_documents` set on the requirements response and preserve its ID order, or upload new files and send their IDs in the intended order. At most `max_items` of them. Selecting existing documents does not establish approval for this registration.
      *
      * @param list<string>|null $attachmentIds
      *

@@ -23,7 +23,7 @@ class NumbersOrderCompliance
      */
     protected $answers;
     /**
-     * An existing party this number is held for. It fills in the business details you left out from what that party already holds, and each single-value answer you file about the party is written back onto it for next time, whatever the verdict. Documents and multi-value answers are asked fresh each time. An id belonging to another organization is rejected.
+     * An existing party this number is held for. It fills in the business details you left out from what that party already holds, and each single-value answer you file about the party is written back onto it for next time, whatever the verdict. Select documents explicitly from reusable_documents on the requirements response or upload new documents. Multi-value answers are supplied explicitly. The party must belong to this workspace.
      *
      * @var string|null
      */
@@ -52,7 +52,7 @@ class NumbersOrderCompliance
         return $this;
     }
     /**
-     * An existing party this number is held for. It fills in the business details you left out from what that party already holds, and each single-value answer you file about the party is written back onto it for next time, whatever the verdict. Documents and multi-value answers are asked fresh each time. An id belonging to another organization is rejected.
+     * An existing party this number is held for. It fills in the business details you left out from what that party already holds, and each single-value answer you file about the party is written back onto it for next time, whatever the verdict. Select documents explicitly from reusable_documents on the requirements response or upload new documents. Multi-value answers are supplied explicitly. The party must belong to this workspace.
      *
      * @return string|null
      */
@@ -61,7 +61,7 @@ class NumbersOrderCompliance
         return $this->identityId;
     }
     /**
-     * An existing party this number is held for. It fills in the business details you left out from what that party already holds, and each single-value answer you file about the party is written back onto it for next time, whatever the verdict. Documents and multi-value answers are asked fresh each time. An id belonging to another organization is rejected.
+     * An existing party this number is held for. It fills in the business details you left out from what that party already holds, and each single-value answer you file about the party is written back onto it for next time, whatever the verdict. Select documents explicitly from reusable_documents on the requirements response or upload new documents. Multi-value answers are supplied explicitly. The party must belong to this workspace.
      *
      * @param string|null $identityId
      *

@@ -48,7 +48,7 @@ class ComplianceSubmissionCreate
      */
     protected $countryCode;
     /**
-     * An existing party this registration is for. It fills in the business details you left out from what that party already holds (except `business_website` on a business verification), and each single-value answer you file about the party is written back onto it for next time, whatever the verdict. Documents and multi-value answers are asked fresh each time. Send this or `identity`, never both. An id belonging to another organization is rejected; nothing is created here. When `subject_kind` is `identity`, send neither: `subject_id` already names the party.
+     * An existing party this registration is for. It fills in the business details you left out from what that party already holds (except `business_website` on a business verification), and each single-value answer you file about the party is written back onto it for next time, whatever the verdict. Select documents explicitly from reusable_documents on the requirements response or upload new documents. Multi-value answers are supplied explicitly. Send this or `identity`, never both. An id belonging to another workspace is rejected; nothing is created here. When `subject_kind` is `identity`, send neither: `subject_id` already names the party.
      *
      * @var string|null
      */
@@ -183,7 +183,7 @@ class ComplianceSubmissionCreate
         return $this;
     }
     /**
-     * An existing party this registration is for. It fills in the business details you left out from what that party already holds (except `business_website` on a business verification), and each single-value answer you file about the party is written back onto it for next time, whatever the verdict. Documents and multi-value answers are asked fresh each time. Send this or `identity`, never both. An id belonging to another organization is rejected; nothing is created here. When `subject_kind` is `identity`, send neither: `subject_id` already names the party.
+     * An existing party this registration is for. It fills in the business details you left out from what that party already holds (except `business_website` on a business verification), and each single-value answer you file about the party is written back onto it for next time, whatever the verdict. Select documents explicitly from reusable_documents on the requirements response or upload new documents. Multi-value answers are supplied explicitly. Send this or `identity`, never both. An id belonging to another workspace is rejected; nothing is created here. When `subject_kind` is `identity`, send neither: `subject_id` already names the party.
      *
      * @return string|null
      */
@@ -192,7 +192,7 @@ class ComplianceSubmissionCreate
         return $this->identityId;
     }
     /**
-     * An existing party this registration is for. It fills in the business details you left out from what that party already holds (except `business_website` on a business verification), and each single-value answer you file about the party is written back onto it for next time, whatever the verdict. Documents and multi-value answers are asked fresh each time. Send this or `identity`, never both. An id belonging to another organization is rejected; nothing is created here. When `subject_kind` is `identity`, send neither: `subject_id` already names the party.
+     * An existing party this registration is for. It fills in the business details you left out from what that party already holds (except `business_website` on a business verification), and each single-value answer you file about the party is written back onto it for next time, whatever the verdict. Select documents explicitly from reusable_documents on the requirements response or upload new documents. Multi-value answers are supplied explicitly. Send this or `identity`, never both. An id belonging to another workspace is rejected; nothing is created here. When `subject_kind` is `identity`, send neither: `subject_id` already names the party.
      *
      * @param string|null $identityId
      *

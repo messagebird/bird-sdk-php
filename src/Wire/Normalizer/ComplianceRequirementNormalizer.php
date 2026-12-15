@@ -134,6 +134,12 @@ class ComplianceRequirementNormalizer implements DenormalizerInterface, Normaliz
         elseif (\array_key_exists('submission_id', $data) && $data['submission_id'] === null) {
             $object->setSubmissionId(null);
         }
+        if (\array_key_exists('identity_id', $data) && $data['identity_id'] !== null) {
+            $object->setIdentityId($data['identity_id']);
+        }
+        elseif (\array_key_exists('identity_id', $data) && $data['identity_id'] === null) {
+            $object->setIdentityId(null);
+        }
         if (\array_key_exists('obligation', $data) && $data['obligation'] !== null) {
             $object->setObligation($this->denormalizer->denormalize($data['obligation'], \MessageBird\Wire\Model\ComplianceRequirementObligation::class, 'json', $context));
         }

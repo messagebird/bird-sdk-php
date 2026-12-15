@@ -43,6 +43,13 @@ class ContactUpsertError
      */
     protected $details;
     /**
+     * The quota limit that refused a resource change. A change in a workspace is checked against its organization's limit and its workspace's limit, whether set manually or derived from the organization's automatic allocation; the organization limit is reported when both refuse. When scope is workspace, follow the response remediation instead of the error code's organization-wide recovery guidance. An organization administrator can adjust the workspace limit or the automatic allocation; the shared organization limit still applies. Bird sets the mTLS limits, so for those, contact your Bird representative.
+     * 
+     *
+     * @var QuotaErrorContext|null
+     */
+    protected $quota;
+    /**
      * Machine-readable error category for this entry, such as `validation_error` or `conflict_error`, in the same vocabulary as the top-level error `type`. New categories may be added over time, so treat unrecognized values as a generic failure.
      *
      * @return string|null
@@ -150,6 +157,29 @@ class ContactUpsertError
     {
         $this->initialized['details'] = true;
         $this->details = $details;
+        return $this;
+    }
+    /**
+     * The quota limit that refused a resource change. A change in a workspace is checked against its organization's limit and its workspace's limit, whether set manually or derived from the organization's automatic allocation; the organization limit is reported when both refuse. When scope is workspace, follow the response remediation instead of the error code's organization-wide recovery guidance. An organization administrator can adjust the workspace limit or the automatic allocation; the shared organization limit still applies. Bird sets the mTLS limits, so for those, contact your Bird representative.
+     * 
+     *
+     * @return QuotaErrorContext|null
+     */
+    public function getQuota(): ?QuotaErrorContext
+    {
+        return $this->quota;
+    }
+    /**
+     * The quota limit that refused a resource change. A change in a workspace is checked against its organization's limit and its workspace's limit, whether set manually or derived from the organization's automatic allocation; the organization limit is reported when both refuse. When scope is workspace, follow the response remediation instead of the error code's organization-wide recovery guidance. An organization administrator can adjust the workspace limit or the automatic allocation; the shared organization limit still applies. Bird sets the mTLS limits, so for those, contact your Bird representative.
+     *
+     * @param QuotaErrorContext|null $quota
+     *
+     * @return self
+     */
+    public function setQuota(?QuotaErrorContext $quota): self
+    {
+        $this->initialized['quota'] = true;
+        $this->quota = $quota;
         return $this;
     }
 }

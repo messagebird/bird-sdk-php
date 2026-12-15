@@ -13,6 +13,12 @@ class ComplianceRequirementField
         return array_key_exists($property, $this->initialized);
     }
     /**
+     * Previously approved, unexpired documents available for this business and requirement. Returned for eligible unanswered document requirements when the business identity is known. Choose one set and submit its attachment IDs through the existing answer fields. An absent or empty list means no reusable documents were found. These suggestions do not change this requirement's state or establish approval for this registration.
+     *
+     * @var list<ComplianceReusableDocument>|null
+     */
+    protected $reusableDocuments;
+    /**
      * Parent field grouping this named document. Absent for an ordinary field.
      *
      * @var string|null
@@ -169,6 +175,28 @@ class ComplianceRequirementField
      * @var string|null
      */
     protected $reason;
+    /**
+     * Previously approved, unexpired documents available for this business and requirement. Returned for eligible unanswered document requirements when the business identity is known. Choose one set and submit its attachment IDs through the existing answer fields. An absent or empty list means no reusable documents were found. These suggestions do not change this requirement's state or establish approval for this registration.
+     *
+     * @return list<ComplianceReusableDocument>|null
+     */
+    public function getReusableDocuments(): ?array
+    {
+        return $this->reusableDocuments;
+    }
+    /**
+     * Previously approved, unexpired documents available for this business and requirement. Returned for eligible unanswered document requirements when the business identity is known. Choose one set and submit its attachment IDs through the existing answer fields. An absent or empty list means no reusable documents were found. These suggestions do not change this requirement's state or establish approval for this registration.
+     *
+     * @param list<ComplianceReusableDocument>|null $reusableDocuments
+     *
+     * @return self
+     */
+    public function setReusableDocuments(?array $reusableDocuments): self
+    {
+        $this->initialized['reusableDocuments'] = true;
+        $this->reusableDocuments = $reusableDocuments;
+        return $this;
+    }
     /**
      * Parent field grouping this named document. Absent for an ordinary field.
      *

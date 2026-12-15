@@ -105,6 +105,13 @@ class ComplianceRequirement
      */
     protected $submissionId;
     /**
+     * The business whose saved details or filed answers this form uses. If `submission_id` is set, that submission's business takes precedence over the requested `identity_id`. For a replacement form without `submission_id`, the requested live business is used; omitting it keeps the closed submission's business if it is still available. An emergency form uses the current ownership business when one exists. Without one, an unfiled emergency form does not default to a historical business. Submit these answers with the returned business identity. A deleted business remains identified on its existing filing, but cannot be used for a new submission. `null` when no business has been resolved for this form. For `subject_kind=identity`, this is the business named by `subject_id`; omit `identity_id` when creating that submission.
+     * 
+     *
+     * @var string|null
+     */
+    protected $identityId;
+    /**
      * What this registration has to do to keep sending, and by when. Null when nothing is outstanding. An obligation does not stop you sending: the registration stays authorised until the date passes, and supplying what is asked for before then closes it with no interruption.
      * 
      *
@@ -433,6 +440,29 @@ class ComplianceRequirement
     {
         $this->initialized['submissionId'] = true;
         $this->submissionId = $submissionId;
+        return $this;
+    }
+    /**
+     * The business whose saved details or filed answers this form uses. If `submission_id` is set, that submission's business takes precedence over the requested `identity_id`. For a replacement form without `submission_id`, the requested live business is used; omitting it keeps the closed submission's business if it is still available. An emergency form uses the current ownership business when one exists. Without one, an unfiled emergency form does not default to a historical business. Submit these answers with the returned business identity. A deleted business remains identified on its existing filing, but cannot be used for a new submission. `null` when no business has been resolved for this form. For `subject_kind=identity`, this is the business named by `subject_id`; omit `identity_id` when creating that submission.
+     * 
+     *
+     * @return string|null
+     */
+    public function getIdentityId(): ?string
+    {
+        return $this->identityId;
+    }
+    /**
+     * The business whose saved details or filed answers this form uses. If `submission_id` is set, that submission's business takes precedence over the requested `identity_id`. For a replacement form without `submission_id`, the requested live business is used; omitting it keeps the closed submission's business if it is still available. An emergency form uses the current ownership business when one exists. Without one, an unfiled emergency form does not default to a historical business. Submit these answers with the returned business identity. A deleted business remains identified on its existing filing, but cannot be used for a new submission. `null` when no business has been resolved for this form. For `subject_kind=identity`, this is the business named by `subject_id`; omit `identity_id` when creating that submission.
+     *
+     * @param string|null $identityId
+     *
+     * @return self
+     */
+    public function setIdentityId(?string $identityId): self
+    {
+        $this->initialized['identityId'] = true;
+        $this->identityId = $identityId;
         return $this;
     }
     /**

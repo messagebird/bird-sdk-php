@@ -40,6 +40,15 @@ class EsimPackageBalanceNormalizer implements DenormalizerInterface, NormalizerI
         if (\array_key_exists('used_percent', $data) && \is_int($data['used_percent'])) {
             $data['used_percent'] = (float) $data['used_percent'];
         }
+        if (\array_key_exists('unavailable', $data) && \is_int($data['unavailable'])) {
+            $data['unavailable'] = (bool) $data['unavailable'];
+        }
+        if (\array_key_exists('unavailable', $data) && $data['unavailable'] !== null) {
+            $object->setUnavailable($data['unavailable']);
+        }
+        elseif (\array_key_exists('unavailable', $data) && $data['unavailable'] === null) {
+            $object->setUnavailable(null);
+        }
         if (\array_key_exists('total_bytes', $data) && $data['total_bytes'] !== null) {
             $object->setTotalBytes($data['total_bytes']);
         }
@@ -75,6 +84,12 @@ class EsimPackageBalanceNormalizer implements DenormalizerInterface, NormalizerI
         }
         elseif (\array_key_exists('observed_at', $data) && $data['observed_at'] === null) {
             $object->setObservedAt(null);
+        }
+        if (\array_key_exists('checked_at', $data) && $data['checked_at'] !== null) {
+            $object->setCheckedAt(new \DateTime($data['checked_at']));
+        }
+        elseif (\array_key_exists('checked_at', $data) && $data['checked_at'] === null) {
+            $object->setCheckedAt(null);
         }
         return $object;
     }
