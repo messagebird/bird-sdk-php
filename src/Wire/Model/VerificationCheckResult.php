@@ -13,7 +13,7 @@ class VerificationCheckResult
         return array_key_exists($property, $this->initialized);
     }
     /**
-     * Whether the submitted passcode verified this verification. `true` means the passcode was correct and the verification is now complete; `false` means it did not verify, and `reason` says why. A verification that has already reached a final state is no longer checkable and returns `404`.
+     * Whether the submitted code verified this verification. `true` means the code was correct and the verification is now complete; `false` means it did not verify, and `reason` says why. A verification that has already reached a final state is no longer checkable and returns `404`.
      *
      * @var bool|null
      */
@@ -21,7 +21,7 @@ class VerificationCheckResult
     /**
      * Why the check did not succeed:
      * 
-     * - `incorrect_code`: The passcode was wrong and attempts remain.
+     * - `incorrect_code`: The code was wrong and attempts remain.
      * - `expired`: The validity window elapsed.
      * - `attempts_exhausted`: Too many incorrect attempts were submitted.
      * 
@@ -42,7 +42,7 @@ class VerificationCheckResult
      */
     protected $attemptsRemaining;
     /**
-     * Whether the submitted passcode verified this verification. `true` means the passcode was correct and the verification is now complete; `false` means it did not verify, and `reason` says why. A verification that has already reached a final state is no longer checkable and returns `404`.
+     * Whether the submitted code verified this verification. `true` means the code was correct and the verification is now complete; `false` means it did not verify, and `reason` says why. A verification that has already reached a final state is no longer checkable and returns `404`.
      *
      * @return bool|null
      */
@@ -51,7 +51,7 @@ class VerificationCheckResult
         return $this->success;
     }
     /**
-     * Whether the submitted passcode verified this verification. `true` means the passcode was correct and the verification is now complete; `false` means it did not verify, and `reason` says why. A verification that has already reached a final state is no longer checkable and returns `404`.
+     * Whether the submitted code verified this verification. `true` means the code was correct and the verification is now complete; `false` means it did not verify, and `reason` says why. A verification that has already reached a final state is no longer checkable and returns `404`.
      *
      * @param bool|null $success
      *
@@ -66,7 +66,7 @@ class VerificationCheckResult
     /**
      * Why the check did not succeed:
      * 
-     * - `incorrect_code`: The passcode was wrong and attempts remain.
+     * - `incorrect_code`: The code was wrong and attempts remain.
      * - `expired`: The validity window elapsed.
      * - `attempts_exhausted`: Too many incorrect attempts were submitted.
      * 
@@ -82,7 +82,7 @@ class VerificationCheckResult
     /**
     * Why the check did not succeed:
     
-    - `incorrect_code`: The passcode was wrong and attempts remain.
+    - `incorrect_code`: The code was wrong and attempts remain.
     - `expired`: The validity window elapsed.
     - `attempts_exhausted`: Too many incorrect attempts were submitted.
     

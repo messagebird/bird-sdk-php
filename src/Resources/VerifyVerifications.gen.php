@@ -6,15 +6,73 @@ declare(strict_types=1);
 
 namespace MessageBird\Resources;
 
+use MessageBird\Core\Page;
 use MessageBird\RequestOptions;
 use MessageBird\Wire\Model\Verification;
 use MessageBird\Wire\Model\VerificationCheckRequest;
 use MessageBird\Wire\Model\VerificationCheckResult;
 use MessageBird\Wire\Model\VerificationCreateRequest;
+use MessageBird\Wire\Model\VerificationList;
 use MessageBird\Wire\Model\VerificationNextChannelRequest;
 
 final class VerifyVerifications extends Resource
 {
+    /**
+     * List this workspace's verifications, newest first. Filter by phone number, status, last-used channel or creation time. Flash results include the caller prefix and suffix length when available. Verification codes are not returned.
+     *
+     * @param array<string, mixed>|null $query query parameters (untyped for now)
+     *
+     * @return Page<Verification>
+     *
+     * @example Find Flash Calls for a recipient
+     * // For an uncertain request at 10:00 UTC, include the preceding 120 seconds.
+     * // Iteration follows pagination. Do not filter by the last-used channel.
+     * foreach ($bird->verify->verifications->list([
+     *     'phone_number' => '+14155552671',
+     *     'created_after' => '2026-12-15T09:58:00Z',
+     *     'created_before' => '2026-12-15T10:01:00Z',
+     *     'limit' => 100,
+     * ]) as $verification) {
+     *     foreach ($verification->getChannels() ?? [] as $entry) {
+     *         if ($entry->getChannel() === 'flash_call') {
+     *             echo $verification->getId(), ' ', $verification->getStatus(), ' ', json_encode($verification->getMetadata()), "\n";
+     *             break;
+     *         }
+     *     }
+     * }
+     * // Correlate candidates with saved metadata or events. An empty or ambiguous
+     * // result does not prove no call occurred. Reads can lag recent changes.
+     */
+    public function list(?array $query = null, ?RequestOptions $options = null): Page
+    {
+        return $this->paginate(
+            Verification::class,
+            fn (?string $cursor): VerificationList => $this->single('GET', '/v1/verify/verifications', VerificationList::class, null, $cursor === null ? ($query ?? []) : array_merge(array_diff_key($query ?? [], ['ending_before' => true]), ['starting_after' => $cursor]), $options),
+            static function (object $page): iterable {
+                \assert($page instanceof VerificationList);
+
+                return $page->getData() ?? [];
+            },
+            static function (object $page): ?string {
+                \assert($page instanceof VerificationList);
+
+                return $page->getNextCursor();
+            },
+        );
+    }
+
+    /**
+     * Read a verification's current status by the ID returned at creation. Use this to recover a lost check response or inspect a pending Flash Call. Resolved verifications are returned normally. This operation does not place a call, send a passcode or reveal the verification code. It can persist expiry for a lapsed pending session, changing a later check to not found. A first 404 or stale state can reflect replica lag: retry reads with bounded backoff and reconcile with events or the saved key before deciding on another call.
+     *
+     * @example Recover a verification after a lost response
+     * $verification = $bird->verify->verifications->get('vrf_01krdgeqcxet5s7t44vh8rt9mg');
+     * echo $verification->getStatus();
+     */
+    public function get(string $verificationId, ?RequestOptions $options = null): Verification
+    {
+        return $this->single('GET', '/v1/verify/verifications/' . rawurlencode($verificationId), Verification::class, null, null, $options);
+    }
+
     /**
      * Start a verification and send a one-time passcode to the email address, phone number, or both in `to`. Delivery uses one planned channel at a time and fails over when necessary. Calling again for the same recipient reuses the verification in progress and sends after the resend cooldown; each send past the cooldown spends one of the recipient's hourly send slots, so repeated resends can hit the cap and return 429. The passcode is never returned; submit the recipient's code with `verify.verifications.check`. SMS, WhatsApp, and Telegram delivery draw on the workspace's balance.
      *

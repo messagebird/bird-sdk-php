@@ -16,7 +16,7 @@ class EmailCompetitiveExploreEstimate
         return array_key_exists($property, $this->initialized);
     }
     /**
-     * A charged Explore read: `measure` reads a domain's figures (`email.competitive.explore.domains.measures.get`), `domain_campaigns` one page of a domain's campaigns (`email.competitive.explore.domains.campaigns.list`), `campaign` opens one campaign (`email.competitive.explore.campaigns.get`), `campaign_search` and `body_search` read one page of a campaign search (`email.competitive.explore.campaigns.search`) without and with `body`, `ip` one IPv4 address (`email.competitive.explore.ips.get`), `ip_range_total` a range's total volume (`email.competitive.explore.ip_ranges.total.get`) and `ip_range_scan` a range address by address (`email.competitive.explore.ip_ranges.ips.list`).
+     * A charged Explore read: `measure` reads a domain's figures (`email.competitive.explore.domains.measures.get`), `domain_campaigns` one page of a domain's campaigns (`email.competitive.explore.domains.campaigns.list`), `campaign` opens one campaign (`email.competitive.explore.campaigns.get`), `campaign_search` and `body_search` read one page of a campaign search (`email.competitive.explore.campaigns.search`) without and with `body`, `ip` one IPv4 address (`email.competitive.explore.ips.get`), `ip_range_total` a range's total volume (`email.competitive.explore.ip_ranges.total.get`), `ip_range_scan` a range address by address (`email.competitive.explore.ip_ranges.ips.list`), `overlap` compares a domain's audience with named domains (`email.competitive.explore.domains.overlap.get`), `competing_audiences` lists the domains whose audiences overlap most with a domain's (`email.competitive.explore.domains.competing_audiences.get`), and `domain_research` researches multiple domains (`email.competitive.explore.research`).
      * 
      *
      * @var string|null
@@ -59,7 +59,9 @@ class EmailCompetitiveExploreEstimate
      * - `exploration_days_used`: a target has used its days this month (`E24012`), and they
      *   reset on the 1st (UTC). Watching the domain's brand removes the limit only when the
      *   brand lookup lists this domain first, since a watched brand tracks only that domain;
-     *   for any other of its domains, wait for the reset.
+     *   for any other of its domains, wait for the reset. Watching cannot unblock audience
+     *   overlap or competing audiences, which refuse watched domains; wait for the reset
+     *   or compare other domains instead.
      * - `insufficient_funds`: the wallet cannot pay (`E03000`). Top it up.
      * - `spend_cap_reached`: the caller's monthly spend cap would be passed (`E24007`). An
      *   organization admin must raise it, or set it again when it is in another currency
@@ -82,7 +84,7 @@ class EmailCompetitiveExploreEstimate
      */
     protected $asOf;
     /**
-     * A charged Explore read: `measure` reads a domain's figures (`email.competitive.explore.domains.measures.get`), `domain_campaigns` one page of a domain's campaigns (`email.competitive.explore.domains.campaigns.list`), `campaign` opens one campaign (`email.competitive.explore.campaigns.get`), `campaign_search` and `body_search` read one page of a campaign search (`email.competitive.explore.campaigns.search`) without and with `body`, `ip` one IPv4 address (`email.competitive.explore.ips.get`), `ip_range_total` a range's total volume (`email.competitive.explore.ip_ranges.total.get`) and `ip_range_scan` a range address by address (`email.competitive.explore.ip_ranges.ips.list`).
+     * A charged Explore read: `measure` reads a domain's figures (`email.competitive.explore.domains.measures.get`), `domain_campaigns` one page of a domain's campaigns (`email.competitive.explore.domains.campaigns.list`), `campaign` opens one campaign (`email.competitive.explore.campaigns.get`), `campaign_search` and `body_search` read one page of a campaign search (`email.competitive.explore.campaigns.search`) without and with `body`, `ip` one IPv4 address (`email.competitive.explore.ips.get`), `ip_range_total` a range's total volume (`email.competitive.explore.ip_ranges.total.get`), `ip_range_scan` a range address by address (`email.competitive.explore.ip_ranges.ips.list`), `overlap` compares a domain's audience with named domains (`email.competitive.explore.domains.overlap.get`), `competing_audiences` lists the domains whose audiences overlap most with a domain's (`email.competitive.explore.domains.competing_audiences.get`), and `domain_research` researches multiple domains (`email.competitive.explore.research`).
      * 
      *
      * @return string|null
@@ -92,7 +94,7 @@ class EmailCompetitiveExploreEstimate
         return $this->operation;
     }
     /**
-     * A charged Explore read: `measure` reads a domain's figures (`email.competitive.explore.domains.measures.get`), `domain_campaigns` one page of a domain's campaigns (`email.competitive.explore.domains.campaigns.list`), `campaign` opens one campaign (`email.competitive.explore.campaigns.get`), `campaign_search` and `body_search` read one page of a campaign search (`email.competitive.explore.campaigns.search`) without and with `body`, `ip` one IPv4 address (`email.competitive.explore.ips.get`), `ip_range_total` a range's total volume (`email.competitive.explore.ip_ranges.total.get`) and `ip_range_scan` a range address by address (`email.competitive.explore.ip_ranges.ips.list`).
+     * A charged Explore read: `measure` reads a domain's figures (`email.competitive.explore.domains.measures.get`), `domain_campaigns` one page of a domain's campaigns (`email.competitive.explore.domains.campaigns.list`), `campaign` opens one campaign (`email.competitive.explore.campaigns.get`), `campaign_search` and `body_search` read one page of a campaign search (`email.competitive.explore.campaigns.search`) without and with `body`, `ip` one IPv4 address (`email.competitive.explore.ips.get`), `ip_range_total` a range's total volume (`email.competitive.explore.ip_ranges.total.get`), `ip_range_scan` a range address by address (`email.competitive.explore.ip_ranges.ips.list`), `overlap` compares a domain's audience with named domains (`email.competitive.explore.domains.overlap.get`), `competing_audiences` lists the domains whose audiences overlap most with a domain's (`email.competitive.explore.domains.competing_audiences.get`), and `domain_research` researches multiple domains (`email.competitive.explore.research`).
      *
      * @param string|null $operation
      *
@@ -221,7 +223,9 @@ class EmailCompetitiveExploreEstimate
      * - `exploration_days_used`: a target has used its days this month (`E24012`), and they
      *   reset on the 1st (UTC). Watching the domain's brand removes the limit only when the
      *   brand lookup lists this domain first, since a watched brand tracks only that domain;
-     *   for any other of its domains, wait for the reset.
+     *   for any other of its domains, wait for the reset. Watching cannot unblock audience
+     *   overlap or competing audiences, which refuse watched domains; wait for the reset
+     *   or compare other domains instead.
      * - `insufficient_funds`: the wallet cannot pay (`E03000`). Top it up.
      * - `spend_cap_reached`: the caller's monthly spend cap would be passed (`E24007`). An
      *   organization admin must raise it, or set it again when it is in another currency
@@ -241,7 +245,9 @@ class EmailCompetitiveExploreEstimate
     - `exploration_days_used`: a target has used its days this month (`E24012`), and they
      reset on the 1st (UTC). Watching the domain's brand removes the limit only when the
      brand lookup lists this domain first, since a watched brand tracks only that domain;
-     for any other of its domains, wait for the reset.
+     for any other of its domains, wait for the reset. Watching cannot unblock audience
+     overlap or competing audiences, which refuse watched domains; wait for the reset
+     or compare other domains instead.
     - `insufficient_funds`: the wallet cannot pay (`E03000`). Top it up.
     - `spend_cap_reached`: the caller's monthly spend cap would be passed (`E24007`). An
      organization admin must raise it, or set it again when it is in another currency

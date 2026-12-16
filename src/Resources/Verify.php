@@ -13,10 +13,12 @@ use MessageBird\Bird;
 final class Verify extends Resource
 {
     public readonly VerifyVerifications $verifications;
+    public readonly VerifyFlashCalls $flashCalls;
 
     public function __construct(Bird $client)
     {
         parent::__construct($client);
         $this->verifications = new VerifyVerifications($client);
+        $this->flashCalls = new VerifyFlashCalls($client);
     }
 }

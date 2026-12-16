@@ -19,12 +19,12 @@ class Verification extends \ArrayObject
     /**
      * The verification's current state:
      * 
-     * - `pending`: Awaiting a correct passcode.
-     * - `verified`: A correct passcode was submitted.
+     * - `pending`: Awaiting a correct passcode or Flash Call code.
+     * - `verified`: A correct code was submitted.
      * - `failed`: The verification cannot be completed. Either too many
-     *   incorrect passcodes were submitted, or no planned channel could
-     *   deliver one. Read `reason` to tell those apart.
-     * - `expired`: The validity window elapsed before a correct passcode.
+     *   incorrect codes were submitted, or no planned channel could
+     *   complete delivery. Read `reason` to tell those apart.
+     * - `expired`: The validity window elapsed before a correct code.
      * - `canceled`: The verification was canceled before completion.
      * - `blocked`: A fraud or abuse control stopped the verification.
      *
@@ -45,13 +45,19 @@ class Verification extends \ArrayObject
      */
     protected $to;
     /**
-     * The channels this verification uses to deliver the passcode, in attempt order: the first entry is tried first and later entries are fallbacks. An email recipient is verified over email; a phone recipient is verified over the phone channels enabled for its destination country, in the order that country's configuration sets.
+     * The channels this verification uses to deliver the passcode, in attempt order: the first entry is tried first and later entries are fallbacks. An email recipient is verified over email; a phone recipient is verified over the phone channels enabled for its destination country, in the order that country's configuration sets. Flash Call verifications contain only `flash_call` and do not use fallbacks.
      *
      * @var list<VerificationChannelEntry>|null
      */
     protected $channels;
     /**
-     * The channel the most recent passcode was sent on, or `null` before the first send. Open enum; new channels may be added over time, so treat any unrecognized value as a future channel rather than an error.
+     * Absent before the Flash Call is accepted for placement, then present for the rest of the verification, including after it completes.
+     *
+     * @var VerificationFlashCallWrapper|null
+     */
+    protected $flashCall;
+    /**
+     * The channel used by the most recent send, or `null` before the first send. Includes Flash Calls. Open enum; new channels may be added over time, so treat any unrecognized value as a future channel rather than an error.
      *
      * @var string|null
      */
@@ -63,7 +69,7 @@ class Verification extends \ArrayObject
      */
     protected $metadata;
     /**
-     * When the verification expires if no correct passcode is submitted first. After this time its status reports `expired`.
+     * When the verification expires if no correct code is submitted first. After this time its status reports `expired`.
      *
      * @var \DateTime|null
      */
@@ -103,12 +109,12 @@ class Verification extends \ArrayObject
     /**
      * The verification's current state:
      * 
-     * - `pending`: Awaiting a correct passcode.
-     * - `verified`: A correct passcode was submitted.
+     * - `pending`: Awaiting a correct passcode or Flash Call code.
+     * - `verified`: A correct code was submitted.
      * - `failed`: The verification cannot be completed. Either too many
-     *   incorrect passcodes were submitted, or no planned channel could
-     *   deliver one. Read `reason` to tell those apart.
-     * - `expired`: The validity window elapsed before a correct passcode.
+     *   incorrect codes were submitted, or no planned channel could
+     *   complete delivery. Read `reason` to tell those apart.
+     * - `expired`: The validity window elapsed before a correct code.
      * - `canceled`: The verification was canceled before completion.
      * - `blocked`: A fraud or abuse control stopped the verification.
      *
@@ -121,12 +127,12 @@ class Verification extends \ArrayObject
     /**
     * The verification's current state:
     
-    - `pending`: Awaiting a correct passcode.
-    - `verified`: A correct passcode was submitted.
+    - `pending`: Awaiting a correct passcode or Flash Call code.
+    - `verified`: A correct code was submitted.
     - `failed`: The verification cannot be completed. Either too many
-     incorrect passcodes were submitted, or no planned channel could
-     deliver one. Read `reason` to tell those apart.
-    - `expired`: The validity window elapsed before a correct passcode.
+     incorrect codes were submitted, or no planned channel could
+     complete delivery. Read `reason` to tell those apart.
+    - `expired`: The validity window elapsed before a correct code.
     - `canceled`: The verification was canceled before completion.
     - `blocked`: A fraud or abuse control stopped the verification.
     *
@@ -186,7 +192,7 @@ class Verification extends \ArrayObject
         return $this;
     }
     /**
-     * The channels this verification uses to deliver the passcode, in attempt order: the first entry is tried first and later entries are fallbacks. An email recipient is verified over email; a phone recipient is verified over the phone channels enabled for its destination country, in the order that country's configuration sets.
+     * The channels this verification uses to deliver the passcode, in attempt order: the first entry is tried first and later entries are fallbacks. An email recipient is verified over email; a phone recipient is verified over the phone channels enabled for its destination country, in the order that country's configuration sets. Flash Call verifications contain only `flash_call` and do not use fallbacks.
      *
      * @return list<VerificationChannelEntry>|null
      */
@@ -195,7 +201,7 @@ class Verification extends \ArrayObject
         return $this->channels;
     }
     /**
-     * The channels this verification uses to deliver the passcode, in attempt order: the first entry is tried first and later entries are fallbacks. An email recipient is verified over email; a phone recipient is verified over the phone channels enabled for its destination country, in the order that country's configuration sets.
+     * The channels this verification uses to deliver the passcode, in attempt order: the first entry is tried first and later entries are fallbacks. An email recipient is verified over email; a phone recipient is verified over the phone channels enabled for its destination country, in the order that country's configuration sets. Flash Call verifications contain only `flash_call` and do not use fallbacks.
      *
      * @param list<VerificationChannelEntry>|null $channels
      *
@@ -208,7 +214,29 @@ class Verification extends \ArrayObject
         return $this;
     }
     /**
-     * The channel the most recent passcode was sent on, or `null` before the first send. Open enum; new channels may be added over time, so treat any unrecognized value as a future channel rather than an error.
+     * Absent before the Flash Call is accepted for placement, then present for the rest of the verification, including after it completes.
+     *
+     * @return VerificationFlashCallWrapper|null
+     */
+    public function getFlashCall(): ?VerificationFlashCallWrapper
+    {
+        return $this->flashCall;
+    }
+    /**
+     * Absent before the Flash Call is accepted for placement, then present for the rest of the verification, including after it completes.
+     *
+     * @param VerificationFlashCallWrapper|VerificationFlashCall|array|null $flashCall
+     *
+     * @return self
+     */
+    public function setFlashCall($flashCall): self
+    {
+        $this->initialized['flashCall'] = true;
+        $this->flashCall = \MessageBird\Core\ModelWrapper::normalize($flashCall, VerificationFlashCallWrapper::class);
+        return $this;
+    }
+    /**
+     * The channel used by the most recent send, or `null` before the first send. Includes Flash Calls. Open enum; new channels may be added over time, so treat any unrecognized value as a future channel rather than an error.
      *
      * @return string|null
      */
@@ -217,7 +245,7 @@ class Verification extends \ArrayObject
         return $this->lastChannel;
     }
     /**
-     * The channel the most recent passcode was sent on, or `null` before the first send. Open enum; new channels may be added over time, so treat any unrecognized value as a future channel rather than an error.
+     * The channel used by the most recent send, or `null` before the first send. Includes Flash Calls. Open enum; new channels may be added over time, so treat any unrecognized value as a future channel rather than an error.
      *
      * @param string|null $lastChannel
      *
@@ -252,7 +280,7 @@ class Verification extends \ArrayObject
         return $this;
     }
     /**
-     * When the verification expires if no correct passcode is submitted first. After this time its status reports `expired`.
+     * When the verification expires if no correct code is submitted first. After this time its status reports `expired`.
      *
      * @return \DateTime|null
      */
@@ -261,7 +289,7 @@ class Verification extends \ArrayObject
         return $this->expiresAt;
     }
     /**
-     * When the verification expires if no correct passcode is submitted first. After this time its status reports `expired`.
+     * When the verification expires if no correct code is submitted first. After this time its status reports `expired`.
      *
      * @param \DateTime|null $expiresAt
      *

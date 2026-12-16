@@ -1,0 +1,46 @@
+<?php
+
+namespace MessageBird\Wire\Model;
+
+/**
+ * The phone number to call. It also identifies the Flash Call: a check must supply the same number.
+ */
+class FlashCallTo
+{
+    /**
+     * @var array
+     */
+    protected $initialized = [];
+    public function isInitialized($property): bool
+    {
+        return array_key_exists($property, $this->initialized);
+    }
+    /**
+     * The recipient's phone number in E.164 format, with the leading `+` and country code (for example `+15551234567`). A number in any other format is rejected as an invalid recipient (`422`).
+     *
+     * @var string|null
+     */
+    protected $phoneNumber;
+    /**
+     * The recipient's phone number in E.164 format, with the leading `+` and country code (for example `+15551234567`). A number in any other format is rejected as an invalid recipient (`422`).
+     *
+     * @return string|null
+     */
+    public function getPhoneNumber(): ?string
+    {
+        return $this->phoneNumber;
+    }
+    /**
+     * The recipient's phone number in E.164 format, with the leading `+` and country code (for example `+15551234567`). A number in any other format is rejected as an invalid recipient (`422`).
+     *
+     * @param string|null $phoneNumber
+     *
+     * @return self
+     */
+    public function setPhoneNumber(?string $phoneNumber): self
+    {
+        $this->initialized['phoneNumber'] = true;
+        $this->phoneNumber = $phoneNumber;
+        return $this;
+    }
+}

@@ -76,6 +76,13 @@ class VerificationNormalizer implements DenormalizerInterface, NormalizerInterfa
         elseif (\array_key_exists('channels', $data) && $data['channels'] === null) {
             $object->setChannels(null);
         }
+        if (\array_key_exists('flash_call', $data) && $data['flash_call'] !== null) {
+            $object->setFlashCall($this->denormalizer->denormalize($data['flash_call'], \MessageBird\Wire\Model\VerificationFlashCallWrapper::class, 'json', $context));
+            unset($data['flash_call']);
+        }
+        elseif (\array_key_exists('flash_call', $data) && $data['flash_call'] === null) {
+            $object->setFlashCall(null);
+        }
         if (\array_key_exists('last_channel', $data) && $data['last_channel'] !== null) {
             $object->setLastChannel($data['last_channel']);
             unset($data['last_channel']);

@@ -22,6 +22,8 @@ use MessageBird\Exception\ApiException;
 use MessageBird\Exception\ConnectionException;
 use MessageBird\RequestOptions;
 use MessageBird\Wire\Model\EmailAddress;
+use MessageBird\Wire\Model\EmailCompetitiveExploreEstimateRequest;
+use MessageBird\Wire\Model\EmailCompetitiveExploreResearchRequest;
 use MessageBird\Wire\Model\EmailThreadLabelsUpdate;
 use MessageBird\Wire\Model\EmailMessageSendRequest;
 use MessageBird\Wire\Model\EmailMessageSendRequestTemplate;
@@ -563,11 +565,11 @@ foreach ($bird->email->competitive->explore->industries->brands->list('8', ['lim
 }
 
 // Requires competitive:read permission in the target workspace.
-$estimate = $bird->email->competitive->explore->estimate([
-    'operation' => 'measure',
-    'domain' => 'e.jcrew.com',
-    'metrics' => ['volume', 'placement'],
-]);
+$request = (new EmailCompetitiveExploreEstimateRequest())
+    ->setOperation('measure')
+    ->setDomain('e.jcrew.com')
+    ->setMetrics(['volume', 'placement']);
+$estimate = $bird->email->competitive->explore->estimateRead($request);
 if ($estimate->getBlockedBy() !== null) {
     echo 'the run would be refused: ', $estimate->getBlockedBy(), PHP_EOL;
 }
@@ -577,6 +579,32 @@ var_dump($estimate->getPrice());
 // Charged one unit per metric: price it first with explore->estimate.
 $measures = $bird->email->competitive->explore->domains->measures->get('e.jcrew.com', ['metrics' => ['volume', 'placement']]);
 var_dump($measures->getVolume(), $measures->getPlacement());
+
+// Requires competitive:read permission in the target workspace.
+// Charged one unit per named domain the panel answers for: price it first with explore->estimate.
+$overlap = $bird->email->competitive->explore->domains->overlap->get('mail.jcrew.com', ['with' => ['email.oldnavy.com', 'e.loft.com']]);
+foreach ($overlap->getData() ?? [] as $row) {
+    echo $row->getDomain(), ' ', $row->getOverlapRate(), PHP_EOL;
+}
+
+// Requires competitive:read permission in the target workspace.
+// Charged one unit: price it first with explore->estimate.
+$audiences = $bird->email->competitive->explore->domains->competingAudiences->get('mail.jcrew.com');
+foreach ($audiences->getData() ?? [] as $row) {
+    echo $row->getDomain(), ' ', $row->getOverlapRate(), PHP_EOL;
+}
+
+// Requires competitive:read permission in the target workspace.
+// Charged one unit for the whole list: price it first with explore->estimateRead with operation domain_research and the same domains.
+$request = (new EmailCompetitiveExploreResearchRequest())
+    ->setDomains(['mail.jcrew.com', 'e.jcrew.com', 'news.unknown-sender.com']);
+$research = $bird->email->competitive->explore->research($request);
+// An average per day, repeated for every domain of a brand: never add rows.
+foreach ($research->getData() ?? [] as $row) {
+    foreach ($row->getBrands() ?? [] as $brand) {
+        echo $row->getDomain(), ' ', $brand->getName(), ' ', $brand->getProjectedVolumeAverage(), PHP_EOL;
+    }
+}
 
 // Requires competitive:read permission in the target workspace.
 // Each page is charged one unit: price it first with explore->estimate, then read one page.

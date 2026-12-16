@@ -13,12 +13,16 @@ use MessageBird\Bird;
 final class EmailCompetitiveExploreDomains extends Resource
 {
     public readonly EmailCompetitiveExploreDomainsCampaigns $campaigns;
+    public readonly EmailCompetitiveExploreDomainsCompetingAudiences $competingAudiences;
     public readonly EmailCompetitiveExploreDomainsMeasures $measures;
+    public readonly EmailCompetitiveExploreDomainsOverlap $overlap;
 
     public function __construct(Bird $client)
     {
         parent::__construct($client);
         $this->campaigns = new EmailCompetitiveExploreDomainsCampaigns($client);
+        $this->competingAudiences = new EmailCompetitiveExploreDomainsCompetingAudiences($client);
         $this->measures = new EmailCompetitiveExploreDomainsMeasures($client);
+        $this->overlap = new EmailCompetitiveExploreDomainsOverlap($client);
     }
 }

@@ -64,9 +64,13 @@ final class SurfaceConformanceGenTest extends TestCase
             $bird->email->competitive->explore->industries->brands->list(...),
             $bird->email->competitive->explore->domains->measures->get(...),
             $bird->email->competitive->explore->domains->campaigns->list(...),
+            $bird->email->competitive->explore->domains->overlap->get(...),
+            $bird->email->competitive->explore->domains->competingAudiences->get(...),
+            $bird->email->competitive->explore->research(...),
             $bird->email->competitive->explore->campaigns->get(...),
             $bird->email->competitive->explore->campaigns->search(...),
             $bird->email->competitive->explore->estimate(...),
+            $bird->email->competitive->explore->estimateRead(...),
             $bird->email->competitive->explore->ips->get(...),
             $bird->email->competitive->explore->ipRanges->total->get(...),
             $bird->email->competitive->explore->ipRanges->ips->list(...),
@@ -318,9 +322,15 @@ final class SurfaceConformanceGenTest extends TestCase
             $bird->voice->verifiedNumbers->delete(...),
             $bird->voice->destinations->list(...),
             $bird->voice->destinations->update(...),
+            $bird->verify->verifications->list(...),
+            $bird->verify->verifications->get(...),
             $bird->verify->verifications->create(...),
             $bird->verify->verifications->check(...),
             $bird->verify->verifications->nextChannel(...),
+            $bird->verify->flashCalls->create(...),
+            $bird->verify->flashCalls->check(...),
+            $bird->verify->flashCalls->settings->get(...),
+            $bird->verify->flashCalls->settings->update(...),
             $bird->lookup->phoneNumber(...),
             $bird->lookup->email(...),
             $bird->lookup->emailBatch(...),
@@ -579,7 +589,7 @@ final class SurfaceConformanceGenTest extends TestCase
             $bird->billingWallets->list(...),
         ];
 
-        self::assertCount(557, $surface);
+        self::assertCount(567, $surface);
         self::assertContainsOnlyInstancesOf(\Closure::class, $surface);
     }
 }

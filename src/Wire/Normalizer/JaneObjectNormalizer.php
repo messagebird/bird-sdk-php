@@ -870,13 +870,39 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
         \MessageBird\Wire\Model\EmailLookupBatchResponse::class => \MessageBird\Wire\Normalizer\EmailLookupBatchResponseNormalizer::class,
 
+        \MessageBird\Wire\Model\FlashCallTo::class => \MessageBird\Wire\Normalizer\FlashCallToNormalizer::class,
+
+        \MessageBird\Wire\Model\FlashCallCreateRequest::class => \MessageBird\Wire\Normalizer\FlashCallCreateRequestNormalizer::class,
+
         \MessageBird\Wire\Model\VerificationTo::class => \MessageBird\Wire\Normalizer\VerificationToNormalizer::class,
 
         \MessageBird\Wire\Model\VerificationChannelEntry::class => \MessageBird\Wire\Normalizer\VerificationChannelEntryNormalizer::class,
 
+        \MessageBird\Wire\Model\VerificationFlashCall::class => \MessageBird\Wire\Normalizer\VerificationFlashCallNormalizer::class,
+
         \MessageBird\Wire\Model\Verification::class => \MessageBird\Wire\Normalizer\VerificationNormalizer::class,
 
+        \MessageBird\Wire\Model\VerificationFlashCallSetup::class => \MessageBird\Wire\Normalizer\VerificationFlashCallSetupNormalizer::class,
+
+        \MessageBird\Wire\Model\VerificationFlashCallSetupSpendLimit::class => \MessageBird\Wire\Normalizer\VerificationFlashCallSetupSpendLimitNormalizer::class,
+
+        \MessageBird\Wire\Model\VerificationFlashCallSetupDefaultSpendLimit::class => \MessageBird\Wire\Normalizer\VerificationFlashCallSetupDefaultSpendLimitNormalizer::class,
+
+        \MessageBird\Wire\Model\VerificationFlashCallSetupMaxSpendLimit::class => \MessageBird\Wire\Normalizer\VerificationFlashCallSetupMaxSpendLimitNormalizer::class,
+
+        \MessageBird\Wire\Model\VerificationFlashCallSetupWorkspaceSpendLimit::class => \MessageBird\Wire\Normalizer\VerificationFlashCallSetupWorkspaceSpendLimitNormalizer::class,
+
+        \MessageBird\Wire\Model\VerificationFlashCallSetupSavedWorkspaceSpendLimit::class => \MessageBird\Wire\Normalizer\VerificationFlashCallSetupSavedWorkspaceSpendLimitNormalizer::class,
+
+        \MessageBird\Wire\Model\VerificationFlashCallSetupUpdate::class => \MessageBird\Wire\Normalizer\VerificationFlashCallSetupUpdateNormalizer::class,
+
+        \MessageBird\Wire\Model\VerificationFlashCallSetupUpdateWorkspaceSpendLimit::class => \MessageBird\Wire\Normalizer\VerificationFlashCallSetupUpdateWorkspaceSpendLimitNormalizer::class,
+
+        \MessageBird\Wire\Model\FlashCallCheckRequest::class => \MessageBird\Wire\Normalizer\FlashCallCheckRequestNormalizer::class,
+
         \MessageBird\Wire\Model\VerificationCheckResult::class => \MessageBird\Wire\Normalizer\VerificationCheckResultNormalizer::class,
+
+        \MessageBird\Wire\Model\VerificationList::class => \MessageBird\Wire\Normalizer\VerificationListNormalizer::class,
 
         \MessageBird\Wire\Model\VerificationOptions::class => \MessageBird\Wire\Normalizer\VerificationOptionsNormalizer::class,
 
@@ -2086,6 +2112,20 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
         \MessageBird\Wire\Model\EmailCompetitiveExploreCampaignList::class => \MessageBird\Wire\Normalizer\EmailCompetitiveExploreCampaignListNormalizer::class,
 
+        \MessageBird\Wire\Model\EmailCompetitiveExploreAudienceRow::class => \MessageBird\Wire\Normalizer\EmailCompetitiveExploreAudienceRowNormalizer::class,
+
+        \MessageBird\Wire\Model\EmailCompetitiveExploreOverlap::class => \MessageBird\Wire\Normalizer\EmailCompetitiveExploreOverlapNormalizer::class,
+
+        \MessageBird\Wire\Model\EmailCompetitiveExploreCompetingAudiences::class => \MessageBird\Wire\Normalizer\EmailCompetitiveExploreCompetingAudiencesNormalizer::class,
+
+        \MessageBird\Wire\Model\EmailCompetitiveExploreResearchRequest::class => \MessageBird\Wire\Normalizer\EmailCompetitiveExploreResearchRequestNormalizer::class,
+
+        \MessageBird\Wire\Model\EmailCompetitiveExploreResearchBrand::class => \MessageBird\Wire\Normalizer\EmailCompetitiveExploreResearchBrandNormalizer::class,
+
+        \MessageBird\Wire\Model\EmailCompetitiveExploreResearchRow::class => \MessageBird\Wire\Normalizer\EmailCompetitiveExploreResearchRowNormalizer::class,
+
+        \MessageBird\Wire\Model\EmailCompetitiveExploreDomainResearch::class => \MessageBird\Wire\Normalizer\EmailCompetitiveExploreDomainResearchNormalizer::class,
+
         \MessageBird\Wire\Model\EmailCompetitiveExploreCampaignSearchList::class => \MessageBird\Wire\Normalizer\EmailCompetitiveExploreCampaignSearchListNormalizer::class,
 
         \MessageBird\Wire\Model\EmailCompetitiveExploreCampaignDetail::class => \MessageBird\Wire\Normalizer\EmailCompetitiveExploreCampaignDetailNormalizer::class,
@@ -2095,6 +2135,8 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         \MessageBird\Wire\Model\EmailCompetitiveExploration::class => \MessageBird\Wire\Normalizer\EmailCompetitiveExplorationNormalizer::class,
 
         \MessageBird\Wire\Model\EmailCompetitiveExploreEstimate::class => \MessageBird\Wire\Normalizer\EmailCompetitiveExploreEstimateNormalizer::class,
+
+        \MessageBird\Wire\Model\EmailCompetitiveExploreEstimateRequest::class => \MessageBird\Wire\Normalizer\EmailCompetitiveExploreEstimateRequestNormalizer::class,
 
         \MessageBird\Wire\Model\EmailCompetitiveExploreIpPlacementRow::class => \MessageBird\Wire\Normalizer\EmailCompetitiveExploreIpPlacementRowNormalizer::class,
 
@@ -2842,6 +2884,8 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
         \MessageBird\Wire\Model\SMSSenderDestinationsWrapper::class => \MessageBird\Wire\Normalizer\SMSSenderDestinationsWrapperNormalizer::class,
 
+        \MessageBird\Wire\Model\VerificationFlashCallWrapper::class => \MessageBird\Wire\Normalizer\VerificationFlashCallWrapperNormalizer::class,
+
         \MessageBird\Wire\Model\WhatsAppInteractiveHeaderWrapper::class => \MessageBird\Wire\Normalizer\WhatsAppInteractiveHeaderWrapperNormalizer::class,
 
         \MessageBird\Wire\Model\WhatsAppInteractiveListWrapper::class => \MessageBird\Wire\Normalizer\WhatsAppInteractiveListWrapperNormalizer::class,
@@ -3330,10 +3374,23 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \MessageBird\Wire\Model\EmailLookupBatchRequest::class => false,
             \MessageBird\Wire\Model\EmailLookupBatchItem::class => false,
             \MessageBird\Wire\Model\EmailLookupBatchResponse::class => false,
+            \MessageBird\Wire\Model\FlashCallTo::class => false,
+            \MessageBird\Wire\Model\FlashCallCreateRequest::class => false,
             \MessageBird\Wire\Model\VerificationTo::class => false,
             \MessageBird\Wire\Model\VerificationChannelEntry::class => false,
+            \MessageBird\Wire\Model\VerificationFlashCall::class => false,
             \MessageBird\Wire\Model\Verification::class => false,
+            \MessageBird\Wire\Model\VerificationFlashCallSetup::class => false,
+            \MessageBird\Wire\Model\VerificationFlashCallSetupSpendLimit::class => false,
+            \MessageBird\Wire\Model\VerificationFlashCallSetupDefaultSpendLimit::class => false,
+            \MessageBird\Wire\Model\VerificationFlashCallSetupMaxSpendLimit::class => false,
+            \MessageBird\Wire\Model\VerificationFlashCallSetupWorkspaceSpendLimit::class => false,
+            \MessageBird\Wire\Model\VerificationFlashCallSetupSavedWorkspaceSpendLimit::class => false,
+            \MessageBird\Wire\Model\VerificationFlashCallSetupUpdate::class => false,
+            \MessageBird\Wire\Model\VerificationFlashCallSetupUpdateWorkspaceSpendLimit::class => false,
+            \MessageBird\Wire\Model\FlashCallCheckRequest::class => false,
             \MessageBird\Wire\Model\VerificationCheckResult::class => false,
+            \MessageBird\Wire\Model\VerificationList::class => false,
             \MessageBird\Wire\Model\VerificationOptions::class => false,
             \MessageBird\Wire\Model\VerificationCreateRequest::class => false,
             \MessageBird\Wire\Model\VerificationCheckRequest::class => false,
@@ -3938,11 +3995,19 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \MessageBird\Wire\Model\EmailCompetitiveExploreMeasures::class => false,
             \MessageBird\Wire\Model\EmailCompetitiveExploreCampaign::class => false,
             \MessageBird\Wire\Model\EmailCompetitiveExploreCampaignList::class => false,
+            \MessageBird\Wire\Model\EmailCompetitiveExploreAudienceRow::class => false,
+            \MessageBird\Wire\Model\EmailCompetitiveExploreOverlap::class => false,
+            \MessageBird\Wire\Model\EmailCompetitiveExploreCompetingAudiences::class => false,
+            \MessageBird\Wire\Model\EmailCompetitiveExploreResearchRequest::class => false,
+            \MessageBird\Wire\Model\EmailCompetitiveExploreResearchBrand::class => false,
+            \MessageBird\Wire\Model\EmailCompetitiveExploreResearchRow::class => false,
+            \MessageBird\Wire\Model\EmailCompetitiveExploreDomainResearch::class => false,
             \MessageBird\Wire\Model\EmailCompetitiveExploreCampaignSearchList::class => false,
             \MessageBird\Wire\Model\EmailCompetitiveExploreCampaignDetail::class => false,
             \MessageBird\Wire\Model\EmailCompetitiveExplorationTarget::class => false,
             \MessageBird\Wire\Model\EmailCompetitiveExploration::class => false,
             \MessageBird\Wire\Model\EmailCompetitiveExploreEstimate::class => false,
+            \MessageBird\Wire\Model\EmailCompetitiveExploreEstimateRequest::class => false,
             \MessageBird\Wire\Model\EmailCompetitiveExploreIpPlacementRow::class => false,
             \MessageBird\Wire\Model\EmailCompetitiveExploreIpSampleCampaign::class => false,
             \MessageBird\Wire\Model\EmailCompetitiveExploreIp::class => false,
@@ -4316,6 +4381,7 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \MessageBird\Wire\Model\WhatsAppInboundStatsComparisonDeltaWrapper::class => false,
             \MessageBird\Wire\Model\WhatsAppNumberErrorWrapper::class => false,
             \MessageBird\Wire\Model\SMSSenderDestinationsWrapper::class => false,
+            \MessageBird\Wire\Model\VerificationFlashCallWrapper::class => false,
             \MessageBird\Wire\Model\WhatsAppInteractiveHeaderWrapper::class => false,
             \MessageBird\Wire\Model\WhatsAppInteractiveListWrapper::class => false,
             \MessageBird\Wire\Model\WhatsAppInteractiveCtaUrlWrapper::class => false,
