@@ -26,6 +26,13 @@ class ErrorDetail
      */
     protected $message;
     /**
+     * A stable problem code for this field, present when one field can be refused for several reasons, so you can branch on it instead of the message.
+     * 
+     *
+     * @var string|null
+     */
+    protected $code;
+    /**
      * Dotted field path, such as `to[0].email`, `subject`, or `.`. When the request was rejected for a query parameter the endpoint does not declare, this carries that parameter's name instead of a field path.
      * 
      *
@@ -68,6 +75,29 @@ class ErrorDetail
     {
         $this->initialized['message'] = true;
         $this->message = $message;
+        return $this;
+    }
+    /**
+     * A stable problem code for this field, present when one field can be refused for several reasons, so you can branch on it instead of the message.
+     * 
+     *
+     * @return string|null
+     */
+    public function getCode(): ?string
+    {
+        return $this->code;
+    }
+    /**
+     * A stable problem code for this field, present when one field can be refused for several reasons, so you can branch on it instead of the message.
+     *
+     * @param string|null $code
+     *
+     * @return self
+     */
+    public function setCode(?string $code): self
+    {
+        $this->initialized['code'] = true;
+        $this->code = $code;
         return $this;
     }
 }

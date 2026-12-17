@@ -49,6 +49,12 @@ class ErrorDetailNormalizer implements DenormalizerInterface, NormalizerInterfac
         elseif (\array_key_exists('message', $data) && $data['message'] === null) {
             $object->setMessage(null);
         }
+        if (\array_key_exists('code', $data) && $data['code'] !== null) {
+            $object->setCode($data['code']);
+        }
+        elseif (\array_key_exists('code', $data) && $data['code'] === null) {
+            $object->setCode(null);
+        }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
@@ -62,6 +68,9 @@ class ErrorDetailNormalizer implements DenormalizerInterface, NormalizerInterfac
             throw new \MessageBird\Exception\RequestValidationException('required field ErrorDetail.message missing');
         }
         $dataArray['message'] = $data->getMessage();
+        if ($data->isInitialized('code') && null !== $data->getCode()) {
+            $dataArray['code'] = $data->getCode();
+        }
         return $dataArray;
     }
     public function getSupportedTypes(?string $format = null): array

@@ -2,6 +2,11 @@
 
 All notable changes to `messagebird/sdk` are documented here. Versions are assigned by the surface changeset tooling; do not hand-edit this file.
 
+## 0.153.0
+
+- Add an optional `code` to each validation error detail for fields that can be refused for several reasons.
+- Disable SDK retries before the first paid watched-brand or Explore read. Retry without `refresh=true` only if another charge is authorized. A matching saved answer replays free for 24 hours, but overlapping requests can both charge. Zero retries stops Bird’s retry loop. If only one send is authorized, stop unless you verify that the HTTP transport cannot resend the request.
+
 ## 0.152.0
 
 - Add purchase `metadata` to eSIM order responses, including top-ups, while preserving the existing eSIM metadata.

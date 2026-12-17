@@ -128,7 +128,7 @@ class EmailBroadcast
      *   - We could not hand the prepared message to the delivery system. This is a problem on our side.
      * - `insufficient_funds`: There was not enough in the workspace balance to pay for the send.
      * - `quota_exceeded`: The send would have gone past your organization's daily or monthly email allowance, whichever runs out first. This can happen when the broadcast is being prepared, or partway through sending if the remaining recipients no longer fit. `failure_detail` gives you the count and the limit.
-     * - `internal_error`: Something went wrong on our side. Open a support ticket if it keeps happening.
+     * - `internal_error`: Something went wrong on our side. If the recipient data could not be read, some recipients may already have received the email. Contact Bird support before sending again to avoid duplicates. For other errors, open a support ticket if the problem persists.
      * - `workspace_suspended`: The workspace is suspended, so the broadcast stopped sending. Recipients not yet sent to are not sent to, even after reactivation. Contact Bird support to reactivate the workspace.
      * - `pause_expired`: The broadcast stayed paused for 35 days and was not resumed. Recipients not yet sent to were not sent to.
      * 
@@ -646,7 +646,7 @@ class EmailBroadcast
      *   - We could not hand the prepared message to the delivery system. This is a problem on our side.
      * - `insufficient_funds`: There was not enough in the workspace balance to pay for the send.
      * - `quota_exceeded`: The send would have gone past your organization's daily or monthly email allowance, whichever runs out first. This can happen when the broadcast is being prepared, or partway through sending if the remaining recipients no longer fit. `failure_detail` gives you the count and the limit.
-     * - `internal_error`: Something went wrong on our side. Open a support ticket if it keeps happening.
+     * - `internal_error`: Something went wrong on our side. If the recipient data could not be read, some recipients may already have received the email. Contact Bird support before sending again to avoid duplicates. For other errors, open a support ticket if the problem persists.
      * - `workspace_suspended`: The workspace is suspended, so the broadcast stopped sending. Recipients not yet sent to are not sent to, even after reactivation. Contact Bird support to reactivate the workspace.
      * - `pause_expired`: The broadcast stayed paused for 35 days and was not resumed. Recipients not yet sent to were not sent to.
      * 
@@ -673,7 +673,7 @@ class EmailBroadcast
      - We could not hand the prepared message to the delivery system. This is a problem on our side.
     - `insufficient_funds`: There was not enough in the workspace balance to pay for the send.
     - `quota_exceeded`: The send would have gone past your organization's daily or monthly email allowance, whichever runs out first. This can happen when the broadcast is being prepared, or partway through sending if the remaining recipients no longer fit. `failure_detail` gives you the count and the limit.
-    - `internal_error`: Something went wrong on our side. Open a support ticket if it keeps happening.
+    - `internal_error`: Something went wrong on our side. If the recipient data could not be read, some recipients may already have received the email. Contact Bird support before sending again to avoid duplicates. For other errors, open a support ticket if the problem persists.
     - `workspace_suspended`: The workspace is suspended, so the broadcast stopped sending. Recipients not yet sent to are not sent to, even after reactivation. Contact Bird support to reactivate the workspace.
     - `pause_expired`: The broadcast stayed paused for 35 days and was not resumed. Recipients not yet sent to were not sent to.
     
