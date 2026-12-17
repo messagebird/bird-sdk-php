@@ -23,7 +23,7 @@ class SMSKeywordRuleUpdate
      */
     protected $keywords;
     /**
-     * Replaces the message sent back when a keyword matches, except on a `confirm` rule, which never sends one whatever this is set to. Set it to null together with `confirmed_self_managed` to switch the auto-reply off. Omit to leave it unchanged.
+     * Replaces the message sent back when a keyword matches, except on a `confirm` rule, which never sends one whatever this is set to. Must fit within 12 SMS segments (including any `reply_suffix` Bird appends on `help` rules), or the request fails with `422` `SMSBodyTooLong`. Set it to null together with `confirmed_self_managed` to switch the auto-reply off. Omit both `reply` and `confirmed_self_managed` to leave the stored reply unchanged.
      * 
      *
      * @var string|null
@@ -60,7 +60,7 @@ class SMSKeywordRuleUpdate
         return $this;
     }
     /**
-     * Replaces the message sent back when a keyword matches, except on a `confirm` rule, which never sends one whatever this is set to. Set it to null together with `confirmed_self_managed` to switch the auto-reply off. Omit to leave it unchanged.
+     * Replaces the message sent back when a keyword matches, except on a `confirm` rule, which never sends one whatever this is set to. Must fit within 12 SMS segments (including any `reply_suffix` Bird appends on `help` rules), or the request fails with `422` `SMSBodyTooLong`. Set it to null together with `confirmed_self_managed` to switch the auto-reply off. Omit both `reply` and `confirmed_self_managed` to leave the stored reply unchanged.
      * 
      *
      * @return string|null
@@ -70,7 +70,7 @@ class SMSKeywordRuleUpdate
         return $this->reply;
     }
     /**
-     * Replaces the message sent back when a keyword matches, except on a `confirm` rule, which never sends one whatever this is set to. Set it to null together with `confirmed_self_managed` to switch the auto-reply off. Omit to leave it unchanged.
+     * Replaces the message sent back when a keyword matches, except on a `confirm` rule, which never sends one whatever this is set to. Must fit within 12 SMS segments (including any `reply_suffix` Bird appends on `help` rules), or the request fails with `422` `SMSBodyTooLong`. Set it to null together with `confirmed_self_managed` to switch the auto-reply off. Omit both `reply` and `confirmed_self_managed` to leave the stored reply unchanged.
      *
      * @param string|null $reply
      *

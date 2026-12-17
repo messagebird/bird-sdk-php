@@ -65,7 +65,7 @@ class EsimOrderCreate
      */
     protected $tags;
     /**
-     * Your own key-value data for the new eSIM, echoed on its lifecycle webhook events. Maximum 2 KB serialized. Ignored when esim_id is set.
+     * Your own key-value data for this order. Maximum 2 KB serialized. For a new eSIM, also copied to the eSIM and echoed on its lifecycle webhook events. When esim_id is set, retained only on this order; the existing eSIM metadata is unchanged.
      *
      * @var array<string, mixed>|null
      */
@@ -254,7 +254,7 @@ class EsimOrderCreate
         return $this;
     }
     /**
-     * Your own key-value data for the new eSIM, echoed on its lifecycle webhook events. Maximum 2 KB serialized. Ignored when esim_id is set.
+     * Your own key-value data for this order. Maximum 2 KB serialized. For a new eSIM, also copied to the eSIM and echoed on its lifecycle webhook events. When esim_id is set, retained only on this order; the existing eSIM metadata is unchanged.
      *
      * @return array<string, mixed>|null
      */
@@ -263,7 +263,7 @@ class EsimOrderCreate
         return $this->metadata;
     }
     /**
-     * Your own key-value data for the new eSIM, echoed on its lifecycle webhook events. Maximum 2 KB serialized. Ignored when esim_id is set.
+     * Your own key-value data for this order. Maximum 2 KB serialized. For a new eSIM, also copied to the eSIM and echoed on its lifecycle webhook events. When esim_id is set, retained only on this order; the existing eSIM metadata is unchanged.
      *
      * @param array<string, mixed>|null $metadata
      *

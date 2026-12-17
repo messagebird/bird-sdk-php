@@ -19,20 +19,22 @@ class EmailBroadcastFailureParameters
      * What a broadcast input diagnostic found.
      * 
      * - `parameter_json_invalid`: the request body or an input map is not valid JSON.
-     * - `parameter_map_invalid`: `template.parameters` or `template.parameter_overrides` is not a JSON object of input names.
+     * - `parameter_map_invalid`: `template.parameters`, `template.parameter_overrides`, `template.parameter_bindings` or `template.parameter_binding_overrides` is not a JSON object of input names.
      * - `parameter_name_invalid`: an input name is not a bare name outside the `bird` namespace.
      * - `parameter_value_unsupported`: an input value is an object or a list. Values must be a string, number, boolean or null.
-     * - `parameter_liquid_unsupported`: an input value the email uses contains Liquid, such as `{{` or `{%`. Values are sent as written, so the broadcast cannot send; put Liquid in the template instead.
+     * - `parameter_liquid_unsupported`: an input value the email uses contains Liquid, such as `{{` or `{%`. Values are sent as written, so the broadcast can't send. To fill it from contact fields, move it to `template.parameter_bindings` or `template.parameter_binding_overrides` instead, or put the Liquid in the template.
+     * - `parameter_binding_invalid`: a value in `template.parameter_bindings` or `template.parameter_binding_overrides` can't be used. For example, it isn't text, leaves a `{{` open, uses a tag such as `{% if %}`, or reads something outside `bird.contact`. During validation, it can also mean the template uses the input as something other than plain output at the problem's `site`, such as in `{% if %}`, a loop, an assignment or with a property. In a preview or test, it can also mean the value couldn't be filled for the chosen contact.
+     * - `parameter_source_conflict`: an input has both a fixed value and a contact-field value for the same language.
      * - `parameter_duplicate_key`: an input name, or two spellings of one language tag, appears twice.
      * - `parameter_bytes_exceeded`: an input map is larger than 16384 UTF-8 bytes.
-     * - `parameter_names_exceeded`: `template.parameters` and every language together hold more than 128 distinct names.
+     * - `parameter_names_exceeded`: the fixed values, the contact-field values and every language's entries together hold more than 128 distinct names.
      * - `parameter_depth_exceeded`: an input value is nested too deeply.
-     * - `parameter_language_invalid`: a `template.parameter_overrides` key is not a valid BCP-47 language tag.
+     * - `parameter_language_invalid`: a `template.parameter_overrides` or `template.parameter_binding_overrides` key is not a valid BCP-47 language tag.
      * - `parameter_required`: the template or envelope uses an input that has no value.
      * - `sensitive_input_unsupported`: the template uses an input it marks sensitive, which a broadcast cannot supply.
      * - `render_profile_unsupported`: the template uses a Liquid operation that rendering with broadcast inputs does not support.
      * - `rendered_envelope_invalid`: the rendered subject, sender name, reply-to addresses or a header is not valid for an email, for example because it contains a line break.
-     * - `contact_property_unknown`: the template reads a contact property this workspace has not defined.
+     * - `contact_property_unknown`: the template or a contact-field value reads a contact property this workspace has not defined. When only a contact-field value reads it, `pointer` names that value's input.
      * - `template_unavailable`: the broadcast has no template, or its template no longer exists or has no published version.
      * - `language_unavailable`: the published version has no content in the selected language.
      * - `sender_unavailable`: the broadcast cannot send from its `from` address or IP pool.
@@ -87,20 +89,22 @@ class EmailBroadcastFailureParameters
      * What a broadcast input diagnostic found.
      * 
      * - `parameter_json_invalid`: the request body or an input map is not valid JSON.
-     * - `parameter_map_invalid`: `template.parameters` or `template.parameter_overrides` is not a JSON object of input names.
+     * - `parameter_map_invalid`: `template.parameters`, `template.parameter_overrides`, `template.parameter_bindings` or `template.parameter_binding_overrides` is not a JSON object of input names.
      * - `parameter_name_invalid`: an input name is not a bare name outside the `bird` namespace.
      * - `parameter_value_unsupported`: an input value is an object or a list. Values must be a string, number, boolean or null.
-     * - `parameter_liquid_unsupported`: an input value the email uses contains Liquid, such as `{{` or `{%`. Values are sent as written, so the broadcast cannot send; put Liquid in the template instead.
+     * - `parameter_liquid_unsupported`: an input value the email uses contains Liquid, such as `{{` or `{%`. Values are sent as written, so the broadcast can't send. To fill it from contact fields, move it to `template.parameter_bindings` or `template.parameter_binding_overrides` instead, or put the Liquid in the template.
+     * - `parameter_binding_invalid`: a value in `template.parameter_bindings` or `template.parameter_binding_overrides` can't be used. For example, it isn't text, leaves a `{{` open, uses a tag such as `{% if %}`, or reads something outside `bird.contact`. During validation, it can also mean the template uses the input as something other than plain output at the problem's `site`, such as in `{% if %}`, a loop, an assignment or with a property. In a preview or test, it can also mean the value couldn't be filled for the chosen contact.
+     * - `parameter_source_conflict`: an input has both a fixed value and a contact-field value for the same language.
      * - `parameter_duplicate_key`: an input name, or two spellings of one language tag, appears twice.
      * - `parameter_bytes_exceeded`: an input map is larger than 16384 UTF-8 bytes.
-     * - `parameter_names_exceeded`: `template.parameters` and every language together hold more than 128 distinct names.
+     * - `parameter_names_exceeded`: the fixed values, the contact-field values and every language's entries together hold more than 128 distinct names.
      * - `parameter_depth_exceeded`: an input value is nested too deeply.
-     * - `parameter_language_invalid`: a `template.parameter_overrides` key is not a valid BCP-47 language tag.
+     * - `parameter_language_invalid`: a `template.parameter_overrides` or `template.parameter_binding_overrides` key is not a valid BCP-47 language tag.
      * - `parameter_required`: the template or envelope uses an input that has no value.
      * - `sensitive_input_unsupported`: the template uses an input it marks sensitive, which a broadcast cannot supply.
      * - `render_profile_unsupported`: the template uses a Liquid operation that rendering with broadcast inputs does not support.
      * - `rendered_envelope_invalid`: the rendered subject, sender name, reply-to addresses or a header is not valid for an email, for example because it contains a line break.
-     * - `contact_property_unknown`: the template reads a contact property this workspace has not defined.
+     * - `contact_property_unknown`: the template or a contact-field value reads a contact property this workspace has not defined. When only a contact-field value reads it, `pointer` names that value's input.
      * - `template_unavailable`: the broadcast has no template, or its template no longer exists or has no published version.
      * - `language_unavailable`: the published version has no content in the selected language.
      * - `sender_unavailable`: the broadcast cannot send from its `from` address or IP pool.
@@ -125,20 +129,22 @@ class EmailBroadcastFailureParameters
     * What a broadcast input diagnostic found.
     
     - `parameter_json_invalid`: the request body or an input map is not valid JSON.
-    - `parameter_map_invalid`: `template.parameters` or `template.parameter_overrides` is not a JSON object of input names.
+    - `parameter_map_invalid`: `template.parameters`, `template.parameter_overrides`, `template.parameter_bindings` or `template.parameter_binding_overrides` is not a JSON object of input names.
     - `parameter_name_invalid`: an input name is not a bare name outside the `bird` namespace.
     - `parameter_value_unsupported`: an input value is an object or a list. Values must be a string, number, boolean or null.
-    - `parameter_liquid_unsupported`: an input value the email uses contains Liquid, such as `{{` or `{%`. Values are sent as written, so the broadcast cannot send; put Liquid in the template instead.
+    - `parameter_liquid_unsupported`: an input value the email uses contains Liquid, such as `{{` or `{%`. Values are sent as written, so the broadcast can't send. To fill it from contact fields, move it to `template.parameter_bindings` or `template.parameter_binding_overrides` instead, or put the Liquid in the template.
+    - `parameter_binding_invalid`: a value in `template.parameter_bindings` or `template.parameter_binding_overrides` can't be used. For example, it isn't text, leaves a `{{` open, uses a tag such as `{% if %}`, or reads something outside `bird.contact`. During validation, it can also mean the template uses the input as something other than plain output at the problem's `site`, such as in `{% if %}`, a loop, an assignment or with a property. In a preview or test, it can also mean the value couldn't be filled for the chosen contact.
+    - `parameter_source_conflict`: an input has both a fixed value and a contact-field value for the same language.
     - `parameter_duplicate_key`: an input name, or two spellings of one language tag, appears twice.
     - `parameter_bytes_exceeded`: an input map is larger than 16384 UTF-8 bytes.
-    - `parameter_names_exceeded`: `template.parameters` and every language together hold more than 128 distinct names.
+    - `parameter_names_exceeded`: the fixed values, the contact-field values and every language's entries together hold more than 128 distinct names.
     - `parameter_depth_exceeded`: an input value is nested too deeply.
-    - `parameter_language_invalid`: a `template.parameter_overrides` key is not a valid BCP-47 language tag.
+    - `parameter_language_invalid`: a `template.parameter_overrides` or `template.parameter_binding_overrides` key is not a valid BCP-47 language tag.
     - `parameter_required`: the template or envelope uses an input that has no value.
     - `sensitive_input_unsupported`: the template uses an input it marks sensitive, which a broadcast cannot supply.
     - `render_profile_unsupported`: the template uses a Liquid operation that rendering with broadcast inputs does not support.
     - `rendered_envelope_invalid`: the rendered subject, sender name, reply-to addresses or a header is not valid for an email, for example because it contains a line break.
-    - `contact_property_unknown`: the template reads a contact property this workspace has not defined.
+    - `contact_property_unknown`: the template or a contact-field value reads a contact property this workspace has not defined. When only a contact-field value reads it, `pointer` names that value's input.
     - `template_unavailable`: the broadcast has no template, or its template no longer exists or has no published version.
     - `language_unavailable`: the published version has no content in the selected language.
     - `sender_unavailable`: the broadcast cannot send from its `from` address or IP pool.

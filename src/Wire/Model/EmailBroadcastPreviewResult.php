@@ -51,7 +51,7 @@ class EmailBroadcastPreviewResult
      */
     protected $text;
     /**
-     * The broadcast inputs this render used, by name, each with the string, number, boolean or null value it used. It holds the values taken from `template.parameters` or the selected language's `template.parameter_overrides` entry, and only for names the rendered content or envelope uses. Contact values are never included. A number keeps the digits it was supplied with.
+     * The broadcast inputs this render used, by name, each with the string, number, boolean or null value it used. Each value comes from `template.parameters` or `template.parameter_bindings`, or from the selected language's entry in `template.parameter_overrides` or `template.parameter_binding_overrides`, and only names the rendered content or envelope uses are included. A value filled from contact fields is evaluated for the preview contact, so it can contain that contact's data. A number keeps the digits it was supplied with.
      * 
      *
      * @var array<string, mixed>|null
@@ -199,7 +199,7 @@ class EmailBroadcastPreviewResult
         return $this;
     }
     /**
-     * The broadcast inputs this render used, by name, each with the string, number, boolean or null value it used. It holds the values taken from `template.parameters` or the selected language's `template.parameter_overrides` entry, and only for names the rendered content or envelope uses. Contact values are never included. A number keeps the digits it was supplied with.
+     * The broadcast inputs this render used, by name, each with the string, number, boolean or null value it used. Each value comes from `template.parameters` or `template.parameter_bindings`, or from the selected language's entry in `template.parameter_overrides` or `template.parameter_binding_overrides`, and only names the rendered content or envelope uses are included. A value filled from contact fields is evaluated for the preview contact, so it can contain that contact's data. A number keeps the digits it was supplied with.
      * 
      *
      * @return array<string, mixed>|null
@@ -209,7 +209,7 @@ class EmailBroadcastPreviewResult
         return $this->resolvedParameters;
     }
     /**
-     * The broadcast inputs this render used, by name, each with the string, number, boolean or null value it used. It holds the values taken from `template.parameters` or the selected language's `template.parameter_overrides` entry, and only for names the rendered content or envelope uses. Contact values are never included. A number keeps the digits it was supplied with.
+     * The broadcast inputs this render used, by name, each with the string, number, boolean or null value it used. Each value comes from `template.parameters` or `template.parameter_bindings`, or from the selected language's entry in `template.parameter_overrides` or `template.parameter_binding_overrides`, and only names the rendered content or envelope uses are included. A value filled from contact fields is evaluated for the preview contact, so it can contain that contact's data. A number keeps the digits it was supplied with.
      *
      * @param array<string, mixed>|null $resolvedParameters
      *

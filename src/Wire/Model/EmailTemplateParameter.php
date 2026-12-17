@@ -3,7 +3,7 @@
 namespace MessageBird\Wire\Model;
 
 /**
- * A parameter the published content uses that the broadcast supplies in `template.parameters`, with what the template declares about it.
+ * A parameter the published content uses that the broadcast supplies in `template.parameters` or `template.parameter_bindings`, with what the template declares about it.
  */
 class EmailTemplateParameter
 {

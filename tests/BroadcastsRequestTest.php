@@ -127,6 +127,82 @@ final class BroadcastsRequestTest extends TestCase
         self::assertSame('{"template":{"id":"emt_01krdgeqcxet5s7t44vh8rt9mg","parameter_overrides":{"es":{},"it":{"greeting":"Ciao"}}}}', (string) $recording->lastRequest?->getBody());
     }
 
+    public function testParameterBindingsKeepEveryMapObjectShaped(): void
+    {
+        $full = '{{ bird.contact.first_name }} {{ bird.contact.last_name }}';
+        foreach (['update', 'validate', 'preview', 'test'] as $operation) {
+            [$bird, $recording] = $this->makeClient();
+            $params = ['template' => [
+                'parameter_bindings' => ['full_name' => $full],
+                'parameter_binding_overrides' => ['es' => ['full_name' => '{{ bird.contact.first_name }}'], 'fr' => []],
+            ]];
+            $bird->broadcasts->{$operation}('eb_01krdgeqcxet5s7t44vh8rt9mg', $params, new RequestOptions(idempotencyKey: 'bindings-' . $operation));
+            self::assertSame(
+                '{"template":{"parameter_bindings":{"full_name":"{{ bird.contact.first_name }} {{ bird.contact.last_name }}"},"parameter_binding_overrides":{"es":{"full_name":"{{ bird.contact.first_name }}"},"fr":{}}}}',
+                (string) $recording->lastRequest?->getBody(),
+                $operation,
+            );
+
+            [$bird, $recording] = $this->makeClient();
+            $bird->broadcasts->{$operation}(
+                'eb_01krdgeqcxet5s7t44vh8rt9mg',
+                ['template' => ['parameter_bindings' => [], 'parameter_binding_overrides' => []]],
+                new RequestOptions(idempotencyKey: 'bindings-clear-' . $operation),
+            );
+            self::assertSame('{"template":{"parameter_bindings":{},"parameter_binding_overrides":{}}}', (string) $recording->lastRequest?->getBody(), $operation);
+        }
+
+        [$bird, $recording] = $this->makeClient();
+        $bird->broadcasts->create(template: 'emt_01krdgeqcxet5s7t44vh8rt9mg', parameterBindings: [], parameterBindingOverrides: ['es' => []]);
+        self::assertSame('{"template":{"id":"emt_01krdgeqcxet5s7t44vh8rt9mg","parameter_bindings":{},"parameter_binding_overrides":{"es":{}}}}', (string) $recording->lastRequest?->getBody());
+
+        [$bird, $recording] = $this->makeClient();
+        $bird->broadcasts->create(template: 'emt_01krdgeqcxet5s7t44vh8rt9mg', parameterBindings: ['full_name' => $full]);
+        self::assertSame('{"template":{"id":"emt_01krdgeqcxet5s7t44vh8rt9mg","parameter_bindings":{"full_name":"{{ bird.contact.first_name }} {{ bird.contact.last_name }}"}}}', (string) $recording->lastRequest?->getBody());
+    }
+
+    public function testCreateRefusesParameterBindingsWithoutATemplate(): void
+    {
+        $cases = [
+            [['parameterBindings' => []], '$parameterBindings needs a $template'],
+            [['parameterBindings' => ['full_name' => '{{ bird.contact.first_name }}']], '$parameterBindings needs a $template'],
+            [['parameterBindingOverrides' => []], '$parameterBindingOverrides needs a $template'],
+            [['parameters' => []], '$parameters needs a $template'],
+            [['parameterOverrides' => [], 'parameterBindingOverrides' => []], '$parameterOverrides needs a $template'],
+        ];
+        foreach ($cases as [$arguments, $message]) {
+            [$bird, $recording] = $this->makeClient();
+            try {
+                $bird->broadcasts->create(...$arguments);
+                self::fail('Expected a needs-a-template error');
+            } catch (\InvalidArgumentException $error) {
+                self::assertStringStartsWith($message, $error->getMessage());
+            }
+            self::assertNull($recording->lastRequest);
+        }
+    }
+
+    public function testBroadcastReadsParameterBindings(): void
+    {
+        [$bird] = $this->makeClient('{"id":"eb_01krdgeqcxet5s7t44vh8rt9mg","template":{"id":"emt_01krdgeqcxet5s7t44vh8rt9mg","parameter_bindings":{"full_name":"{{ bird.contact.first_name }}"},"parameter_binding_overrides":{"es":{"full_name":"{{ bird.contact.last_name }}"}}}}');
+
+        $broadcast = $bird->broadcasts->update('eb_01krdgeqcxet5s7t44vh8rt9mg', []);
+        $template = $broadcast->getTemplate();
+
+        self::assertNotNull($template);
+        self::assertSame(['full_name' => '{{ bird.contact.first_name }}'], self::toArray($template->getParameterBindings()));
+        $overrides = self::toArray($template->getParameterBindingOverrides());
+        self::assertSame(['full_name' => '{{ bird.contact.last_name }}'], self::toArray($overrides['es'] ?? null));
+    }
+
+    /** @return array<array-key, mixed> */
+    private static function toArray(mixed $value): array
+    {
+        self::assertIsIterable($value);
+
+        return $value instanceof \Traversable ? iterator_to_array($value) : (array) $value;
+    }
+
     public function testMemberTestRequiresCallerIntentKey(): void
     {
         foreach ([null, new RequestOptions(idempotencyKey: '')] as $options) {

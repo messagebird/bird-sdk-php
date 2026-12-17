@@ -57,11 +57,13 @@ class EmailCompetitiveExploreEstimate
      * nothing would:
      * 
      * - `exploration_days_used`: a target has used its days this month (`E24012`), and they
-     *   reset on the 1st (UTC). Watching the domain's brand removes the limit only when the
-     *   brand lookup lists this domain first, since a watched brand tracks only that domain;
-     *   for any other of its domains, wait for the reset. Watching cannot unblock audience
-     *   overlap or competing audiences, which refuse watched domains; wait for the reset
-     *   or compare other domains instead.
+     *   reset on the 1st (UTC). Watching the domain's brand adds no days. Its watched
+     *   reports cover the last 7, 30, or 90 days, so they replace this read only when one
+     *   of them answers the same question and the brand tracks this domain. For a brand on
+     *   the watchlist, including a paused one, that means its `sending_domains` include
+     *   the domain. For a new brand, the brand lookup lists the domain first. Watched
+     *   domains are refused by audience overlap and competing audiences. For those, wait
+     *   for the reset or compare other domains.
      * - `insufficient_funds`: the wallet cannot pay (`E03000`). Top it up.
      * - `spend_cap_reached`: the caller's monthly spend cap would be passed (`E24007`). An
      *   organization admin must raise it, or set it again when it is in another currency
@@ -221,11 +223,13 @@ class EmailCompetitiveExploreEstimate
      * nothing would:
      * 
      * - `exploration_days_used`: a target has used its days this month (`E24012`), and they
-     *   reset on the 1st (UTC). Watching the domain's brand removes the limit only when the
-     *   brand lookup lists this domain first, since a watched brand tracks only that domain;
-     *   for any other of its domains, wait for the reset. Watching cannot unblock audience
-     *   overlap or competing audiences, which refuse watched domains; wait for the reset
-     *   or compare other domains instead.
+     *   reset on the 1st (UTC). Watching the domain's brand adds no days. Its watched
+     *   reports cover the last 7, 30, or 90 days, so they replace this read only when one
+     *   of them answers the same question and the brand tracks this domain. For a brand on
+     *   the watchlist, including a paused one, that means its `sending_domains` include
+     *   the domain. For a new brand, the brand lookup lists the domain first. Watched
+     *   domains are refused by audience overlap and competing audiences. For those, wait
+     *   for the reset or compare other domains.
      * - `insufficient_funds`: the wallet cannot pay (`E03000`). Top it up.
      * - `spend_cap_reached`: the caller's monthly spend cap would be passed (`E24007`). An
      *   organization admin must raise it, or set it again when it is in another currency
@@ -243,11 +247,13 @@ class EmailCompetitiveExploreEstimate
     nothing would:
     
     - `exploration_days_used`: a target has used its days this month (`E24012`), and they
-     reset on the 1st (UTC). Watching the domain's brand removes the limit only when the
-     brand lookup lists this domain first, since a watched brand tracks only that domain;
-     for any other of its domains, wait for the reset. Watching cannot unblock audience
-     overlap or competing audiences, which refuse watched domains; wait for the reset
-     or compare other domains instead.
+     reset on the 1st (UTC). Watching the domain's brand adds no days. Its watched
+     reports cover the last 7, 30, or 90 days, so they replace this read only when one
+     of them answers the same question and the brand tracks this domain. For a brand on
+     the watchlist, including a paused one, that means its `sending_domains` include
+     the domain. For a new brand, the brand lookup lists the domain first. Watched
+     domains are refused by audience overlap and competing audiences. For those, wait
+     for the reset or compare other domains.
     - `insufficient_funds`: the wallet cannot pay (`E03000`). Top it up.
     - `spend_cap_reached`: the caller's monthly spend cap would be passed (`E24007`). An
      organization admin must raise it, or set it again when it is in another currency

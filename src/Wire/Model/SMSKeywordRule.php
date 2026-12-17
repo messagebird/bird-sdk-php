@@ -91,7 +91,7 @@ class SMSKeywordRule
      */
     protected $reply;
     /**
-     * Text appended to your reply that you cannot change: the rates and opt-out wording carriers require on a help response. Your reply is sent in front of it, and both count against the length a single message allows. Null when the operation carries none.
+     * Text appended to your reply that you cannot change: the rates and opt-out wording carriers require on a help response. Your reply is sent in front of it, and both count against the 12-segment SMS limit. Null when the operation carries none.
      * 
      *
      * @var string|null
@@ -362,7 +362,7 @@ class SMSKeywordRule
         return $this;
     }
     /**
-     * Text appended to your reply that you cannot change: the rates and opt-out wording carriers require on a help response. Your reply is sent in front of it, and both count against the length a single message allows. Null when the operation carries none.
+     * Text appended to your reply that you cannot change: the rates and opt-out wording carriers require on a help response. Your reply is sent in front of it, and both count against the 12-segment SMS limit. Null when the operation carries none.
      * 
      *
      * @return string|null
@@ -372,7 +372,7 @@ class SMSKeywordRule
         return $this->replySuffix;
     }
     /**
-     * Text appended to your reply that you cannot change: the rates and opt-out wording carriers require on a help response. Your reply is sent in front of it, and both count against the length a single message allows. Null when the operation carries none.
+     * Text appended to your reply that you cannot change: the rates and opt-out wording carriers require on a help response. Your reply is sent in front of it, and both count against the 12-segment SMS limit. Null when the operation carries none.
      *
      * @param string|null $replySuffix
      *

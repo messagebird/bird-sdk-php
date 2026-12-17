@@ -131,6 +131,17 @@ class EsimOrderNormalizer implements DenormalizerInterface, NormalizerInterface,
         elseif (\array_key_exists('price', $data) && $data['price'] === null) {
             $object->setPrice(null);
         }
+        if (\array_key_exists('metadata', $data) && $data['metadata'] !== null) {
+            $values = new \ArrayObject([], \ArrayObject::ARRAY_AS_PROPS);
+            foreach ($data['metadata'] as $key => $value) {
+                $values[$key] = $value;
+            }
+            $object->setMetadata($values);
+            unset($data['metadata']);
+        }
+        elseif (\array_key_exists('metadata', $data) && $data['metadata'] === null) {
+            $object->setMetadata(null);
+        }
         if (\array_key_exists('wallet_transaction_id', $data) && $data['wallet_transaction_id'] !== null) {
             $object->setWalletTransactionId($data['wallet_transaction_id']);
             unset($data['wallet_transaction_id']);
@@ -187,9 +198,9 @@ class EsimOrderNormalizer implements DenormalizerInterface, NormalizerInterface,
         elseif (\array_key_exists('completed_at', $data) && $data['completed_at'] === null) {
             $object->setCompletedAt(null);
         }
-        foreach ($data as $key => $value) {
-            if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value;
+        foreach ($data as $key_1 => $value_1) {
+            if (preg_match('/.*/', (string) $key_1)) {
+                $object[$key_1] = $value_1;
             }
         }
         return $object;

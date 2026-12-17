@@ -13,27 +13,27 @@ class WebhookTestResponse
         return array_key_exists($property, $this->initialized);
     }
     /**
-     * What the test did. `delivery` sent the test event to the endpoint. `probe` read the connected platform instead, which checks a connector endpoint's fields, sends no event and starts nothing; the status, HTTP details and latency are then the platform's answer to that read. Absent when the test stopped before sending anything, with `error` saying why.
+     * `delivery` sends a test event. `probe` reads the connected platform without sending an event. A successful Claude Managed Agents probe checks only the API key and agent ID. Absent when the test stopped before sending anything, with `error` saying why.
      * 
      *
      * @var string|null
      */
     protected $kind;
     /**
-     * Whether the test succeeded. For a `delivery`, `delivered` means your endpoint returned a `2xx` status to the test event. For a `probe`, `delivered` means the platform accepted the endpoint's fields, though no event was sent. `failed` means a non-`2xx` status or no answer at all (see `error` for the latter).
+     * `delivered` means the receiver returned a `2xx` status. For a delivery, the endpoint accepted the test event. For a probe, only the platform read succeeded. A Claude Managed Agents probe does not check the environment or vault. `failed` means a non-`2xx` status or no response. See `error` for the latter.
      * 
      *
      * @var string|null
      */
     protected $status;
     /**
-     * HTTP status returned by your endpoint. Null when no response was received (timeout, connection error, DNS failure).
+     * HTTP status returned by the endpoint or the platform read. Null when no response was received (timeout, connection error, DNS failure).
      *
      * @var int|null
      */
     protected $responseStatusCode;
     /**
-     * Response body returned by your endpoint, truncated to the first 1024 bytes. Omitted when your endpoint returned no body or could not be reached.
+     * Response body from the endpoint or the platform read, truncated to the first 1024 bytes. Omitted when the receiver returned no body or could not be reached.
      * 
      *
      * @var string|null
@@ -79,7 +79,7 @@ class WebhookTestResponse
      */
     protected $clientCertificate;
     /**
-     * What the test did. `delivery` sent the test event to the endpoint. `probe` read the connected platform instead, which checks a connector endpoint's fields, sends no event and starts nothing; the status, HTTP details and latency are then the platform's answer to that read. Absent when the test stopped before sending anything, with `error` saying why.
+     * `delivery` sends a test event. `probe` reads the connected platform without sending an event. A successful Claude Managed Agents probe checks only the API key and agent ID. Absent when the test stopped before sending anything, with `error` saying why.
      * 
      *
      * @return string|null
@@ -89,7 +89,7 @@ class WebhookTestResponse
         return $this->kind;
     }
     /**
-     * What the test did. `delivery` sent the test event to the endpoint. `probe` read the connected platform instead, which checks a connector endpoint's fields, sends no event and starts nothing; the status, HTTP details and latency are then the platform's answer to that read. Absent when the test stopped before sending anything, with `error` saying why.
+     * `delivery` sends a test event. `probe` reads the connected platform without sending an event. A successful Claude Managed Agents probe checks only the API key and agent ID. Absent when the test stopped before sending anything, with `error` saying why.
      *
      * @param string|null $kind
      *
@@ -102,7 +102,7 @@ class WebhookTestResponse
         return $this;
     }
     /**
-     * Whether the test succeeded. For a `delivery`, `delivered` means your endpoint returned a `2xx` status to the test event. For a `probe`, `delivered` means the platform accepted the endpoint's fields, though no event was sent. `failed` means a non-`2xx` status or no answer at all (see `error` for the latter).
+     * `delivered` means the receiver returned a `2xx` status. For a delivery, the endpoint accepted the test event. For a probe, only the platform read succeeded. A Claude Managed Agents probe does not check the environment or vault. `failed` means a non-`2xx` status or no response. See `error` for the latter.
      * 
      *
      * @return string|null
@@ -112,7 +112,7 @@ class WebhookTestResponse
         return $this->status;
     }
     /**
-     * Whether the test succeeded. For a `delivery`, `delivered` means your endpoint returned a `2xx` status to the test event. For a `probe`, `delivered` means the platform accepted the endpoint's fields, though no event was sent. `failed` means a non-`2xx` status or no answer at all (see `error` for the latter).
+     * `delivered` means the receiver returned a `2xx` status. For a delivery, the endpoint accepted the test event. For a probe, only the platform read succeeded. A Claude Managed Agents probe does not check the environment or vault. `failed` means a non-`2xx` status or no response. See `error` for the latter.
      *
      * @param string|null $status
      *
@@ -125,7 +125,7 @@ class WebhookTestResponse
         return $this;
     }
     /**
-     * HTTP status returned by your endpoint. Null when no response was received (timeout, connection error, DNS failure).
+     * HTTP status returned by the endpoint or the platform read. Null when no response was received (timeout, connection error, DNS failure).
      *
      * @return int|null
      */
@@ -134,7 +134,7 @@ class WebhookTestResponse
         return $this->responseStatusCode;
     }
     /**
-     * HTTP status returned by your endpoint. Null when no response was received (timeout, connection error, DNS failure).
+     * HTTP status returned by the endpoint or the platform read. Null when no response was received (timeout, connection error, DNS failure).
      *
      * @param int|null $responseStatusCode
      *
@@ -147,7 +147,7 @@ class WebhookTestResponse
         return $this;
     }
     /**
-     * Response body returned by your endpoint, truncated to the first 1024 bytes. Omitted when your endpoint returned no body or could not be reached.
+     * Response body from the endpoint or the platform read, truncated to the first 1024 bytes. Omitted when the receiver returned no body or could not be reached.
      * 
      *
      * @return string|null
@@ -157,7 +157,7 @@ class WebhookTestResponse
         return $this->responseBody;
     }
     /**
-     * Response body returned by your endpoint, truncated to the first 1024 bytes. Omitted when your endpoint returned no body or could not be reached.
+     * Response body from the endpoint or the platform read, truncated to the first 1024 bytes. Omitted when the receiver returned no body or could not be reached.
      *
      * @param string|null $responseBody
      *

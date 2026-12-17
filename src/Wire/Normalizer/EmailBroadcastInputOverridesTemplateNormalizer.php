@@ -77,9 +77,35 @@ class EmailBroadcastInputOverridesTemplateNormalizer implements DenormalizerInte
         elseif (\array_key_exists('parameter_overrides', $data) && $data['parameter_overrides'] === null) {
             $object->setParameterOverrides(null);
         }
-        foreach ($data as $key_3 => $value_3) {
-            if (preg_match('/.*/', (string) $key_3)) {
-                $object[$key_3] = $value_3;
+        if (\array_key_exists('parameter_bindings', $data) && $data['parameter_bindings'] !== null) {
+            $values_3 = new \ArrayObject([], \ArrayObject::ARRAY_AS_PROPS);
+            foreach ($data['parameter_bindings'] as $key_3 => $value_3) {
+                $values_3[$key_3] = $value_3;
+            }
+            $object->setParameterBindings($values_3);
+            unset($data['parameter_bindings']);
+        }
+        elseif (\array_key_exists('parameter_bindings', $data) && $data['parameter_bindings'] === null) {
+            $object->setParameterBindings(null);
+        }
+        if (\array_key_exists('parameter_binding_overrides', $data) && $data['parameter_binding_overrides'] !== null) {
+            $values_4 = new \ArrayObject([], \ArrayObject::ARRAY_AS_PROPS);
+            foreach ($data['parameter_binding_overrides'] as $key_4 => $value_4) {
+                $values_5 = new \ArrayObject([], \ArrayObject::ARRAY_AS_PROPS);
+                foreach ($value_4 as $key_5 => $value_5) {
+                    $values_5[$key_5] = $value_5;
+                }
+                $values_4[$key_4] = $values_5;
+            }
+            $object->setParameterBindingOverrides($values_4);
+            unset($data['parameter_binding_overrides']);
+        }
+        elseif (\array_key_exists('parameter_binding_overrides', $data) && $data['parameter_binding_overrides'] === null) {
+            $object->setParameterBindingOverrides(null);
+        }
+        foreach ($data as $key_6 => $value_6) {
+            if (preg_match('/.*/', (string) $key_6)) {
+                $object[$key_6] = $value_6;
             }
         }
         return $object;
@@ -111,9 +137,27 @@ class EmailBroadcastInputOverridesTemplateNormalizer implements DenormalizerInte
             }
             $dataArray['parameter_overrides'] = (object) $values_1;
         }
-        foreach ($data as $key_3 => $value_3) {
-            if (preg_match('/.*/', (string) $key_3)) {
-                $dataArray[$key_3] = $value_3;
+        if ($data->isInitialized('parameterBindings') && null !== $data->getParameterBindings()) {
+            $values_3 = [];
+            foreach ($data->getParameterBindings() as $key_3 => $value_3) {
+                $values_3[$key_3] = $value_3;
+            }
+            $dataArray['parameter_bindings'] = (object) $values_3;
+        }
+        if ($data->isInitialized('parameterBindingOverrides') && null !== $data->getParameterBindingOverrides()) {
+            $values_4 = [];
+            foreach ($data->getParameterBindingOverrides() as $key_4 => $value_4) {
+                $values_5 = [];
+                foreach ($value_4 as $key_5 => $value_5) {
+                    $values_5[$key_5] = $value_5;
+                }
+                $values_4[$key_4] = (object) $values_5;
+            }
+            $dataArray['parameter_binding_overrides'] = (object) $values_4;
+        }
+        foreach ($data as $key_6 => $value_6) {
+            if (preg_match('/.*/', (string) $key_6)) {
+                $dataArray[$key_6] = $value_6;
             }
         }
         return $dataArray;

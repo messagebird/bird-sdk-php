@@ -40,6 +40,8 @@ final class Broadcasts extends BroadcastsBase
      * @param string|null $category `marketing` or `transactional`; decides which suppressions apply and whether the unsubscribe headers are added
      * @param \DateTimeInterface|null $scheduledAt when to send: at least 30 seconds and at most 365 days out, and only meaningful alongside `$send`
      * @param array{enabled: bool, example_contact_id?: string}|Omit $automaticSeeding sends seed copies with the broadcast for an automatic seed test; without `example_contact_id` personal fields use their fallback values, and `['enabled' => false]` sends no seed copies
+     * @param array<string, string>|\stdClass|null $parameterBindings complete map of inputs filled for each recipient from their contact fields, such as `'{{ bird.contact.first_name }}'`; an input that has a value in `$parameters` can't also have one here, and an empty array sends an empty object
+     * @param array<string, array<string, string>|\stdClass>|\stdClass|null $parameterBindingOverrides complete per-language map of contact-field values keyed by language tag; a language's entry wins over `$parameters` and `$parameterBindings` for the names it holds, a non-empty entry for the template's default language is kept but not used, and empty arrays send empty objects
      */
     public function create(
         string|array|EmailAddress|null $from = null,
@@ -61,6 +63,8 @@ final class Broadcasts extends BroadcastsBase
         array|\stdClass|null $parameterOverrides = null,
         string|Omit|null $brandId = Omit::Value,
         array|Omit $automaticSeeding = Omit::Value,
+        array|\stdClass|null $parameterBindings = null,
+        array|\stdClass|null $parameterBindingOverrides = null,
     ): EmailBroadcast {
         // A per-call value always wins; an unset field falls back to the client
         // default, so a broadcast sends under the same policy as the client's
@@ -107,11 +111,23 @@ final class Broadcasts extends BroadcastsBase
             if ($parameterOverrides !== null) {
                 $body['template']['parameter_overrides'] = $parameterOverrides;
             }
+            if ($parameterBindings !== null) {
+                $body['template']['parameter_bindings'] = $parameterBindings;
+            }
+            if ($parameterBindingOverrides !== null) {
+                $body['template']['parameter_binding_overrides'] = $parameterBindingOverrides;
+            }
             if ($language !== null) {
                 $body['template']['language'] = $language;
             }
-        } elseif ($parameters !== null || $parameterOverrides !== null) {
-            throw new \InvalidArgumentException('$parameters needs a $template.');
+        } elseif ($parameters !== null) {
+            throw new \InvalidArgumentException('$parameters needs a $template: the values fill the template they belong to.');
+        } elseif ($parameterOverrides !== null) {
+            throw new \InvalidArgumentException('$parameterOverrides needs a $template: the overrides fill the languages of the template they belong to.');
+        } elseif ($parameterBindings !== null) {
+            throw new \InvalidArgumentException('$parameterBindings needs a $template: the values fill the template they belong to.');
+        } elseif ($parameterBindingOverrides !== null) {
+            throw new \InvalidArgumentException('$parameterBindingOverrides needs a $template: the overrides fill the languages of the template they belong to.');
         } elseif ($language !== null) {
             throw new \InvalidArgumentException('$language needs a $template: the language is chosen from the template it belongs to.');
         }
@@ -169,7 +185,7 @@ final class Broadcasts extends BroadcastsBase
      *     from?: string|array<string, mixed>|EmailAddress,
      *     audience_id?: string,
      *     brand_id?: string|null,
-     *     template?: array{id?: string, language?: string|null, parameters?: array<string, mixed>|\stdClass, parameter_overrides?: array<string, array<string, mixed>|\stdClass>|\stdClass}|null,
+     *     template?: array{id?: string, language?: string|null, parameters?: array<string, mixed>|\stdClass, parameter_overrides?: array<string, array<string, mixed>|\stdClass>|\stdClass, parameter_bindings?: array<string, string>|\stdClass, parameter_binding_overrides?: array<string, array<string, string>|\stdClass>|\stdClass}|null,
      *     reply_to?: list<string|array<string, string>|EmailAddress>|null,
      *     headers?: array<string, string>,
      *     tags?: list<array{name: string, value: string}>,
@@ -211,17 +227,21 @@ final class Broadcasts extends BroadcastsBase
             }
         }
 
-        if (is_array($body['template'] ?? null) && is_array($body['template']['parameters'] ?? null)) {
-            $body['template']['parameters'] = (object) $body['template']['parameters'];
-        }
-        // The override map and each language inside it are maps too, whichever form the outer map takes.
-        $outer = is_array($body['template'] ?? null) ? ($body['template']['parameter_overrides'] ?? null) : null;
-        if (is_array($outer) || $outer instanceof \stdClass) {
-            $overrides = [];
-            foreach ((array) $outer as $language => $values) {
-                $overrides[$language] = is_array($values) ? (object) $values : $values;
+        foreach (['parameters', 'parameter_bindings'] as $mapField) {
+            if (is_array($body['template'] ?? null) && is_array($body['template'][$mapField] ?? null)) {
+                $body['template'][$mapField] = (object) $body['template'][$mapField];
             }
-            $body['template']['parameter_overrides'] = (object) $overrides;
+        }
+        // The override maps and each language inside them are maps too, whichever form the outer map takes.
+        foreach (['parameter_overrides', 'parameter_binding_overrides'] as $overridesField) {
+            $outer = is_array($body['template'] ?? null) ? ($body['template'][$overridesField] ?? null) : null;
+            if (is_array($outer) || $outer instanceof \stdClass) {
+                $overrides = [];
+                foreach ((array) $outer as $language => $values) {
+                    $overrides[$language] = is_array($values) ? (object) $values : $values;
+                }
+                $body['template'][$overridesField] = (object) $overrides;
+            }
         }
 
         // An empty nested update keeps the template/version; encoding it as

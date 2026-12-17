@@ -34,20 +34,20 @@ class EmailBroadcastValidationResult
      */
     protected $problems;
     /**
-     * Names supplied in `template.parameters`, or in the selected language's `template.parameter_overrides` entry, that the selected content and envelope do not use. Rendering the selected content ignores them. With `template.parameter_overrides`, this can include a name in `base_parameters` that only the default language uses, and `template.parameters` must still hold its value.
+     * Names supplied in `template.parameters` or `template.parameter_bindings`, or in the selected language's entry in `template.parameter_overrides` or `template.parameter_binding_overrides`, that the selected content and envelope do not use. Rendering the selected content ignores them. With either override map, a name in `base_parameters` can appear here when only the default language uses it. Keep supplying it in `template.parameters` or `template.parameter_bindings`.
      * 
      *
      * @var list<string>|null
      */
     protected $unusedParameters;
     /**
-     * Input names `template.parameters` must hold, returned with `resolution`. Without `template.parameter_overrides` these are the inputs the selected language uses. With it they are every input the default language's content or the envelope uses, including names the selected language does not use.
+     * Input names `template.parameters` or `template.parameter_bindings` must hold, returned with `resolution`. Without either override map these are the inputs the selected language uses. With one they are every input the default language's content or the envelope uses, including names the selected language does not use.
      *
      * @var list<string>|null
      */
     protected $baseParameters;
     /**
-     * Input names only the selected language uses, returned with `resolution`. Each may come from that language's entry in `template.parameter_overrides` or from `template.parameters`. Always empty without `template.parameter_overrides`.
+     * Input names only the selected language uses, returned with `resolution`. Each may come from that language's entry in `template.parameter_overrides` or `template.parameter_binding_overrides`, or from `template.parameters` or `template.parameter_bindings`. Always empty without either override map.
      *
      * @var list<string>|null
      */
@@ -119,7 +119,7 @@ class EmailBroadcastValidationResult
         return $this;
     }
     /**
-     * Names supplied in `template.parameters`, or in the selected language's `template.parameter_overrides` entry, that the selected content and envelope do not use. Rendering the selected content ignores them. With `template.parameter_overrides`, this can include a name in `base_parameters` that only the default language uses, and `template.parameters` must still hold its value.
+     * Names supplied in `template.parameters` or `template.parameter_bindings`, or in the selected language's entry in `template.parameter_overrides` or `template.parameter_binding_overrides`, that the selected content and envelope do not use. Rendering the selected content ignores them. With either override map, a name in `base_parameters` can appear here when only the default language uses it. Keep supplying it in `template.parameters` or `template.parameter_bindings`.
      * 
      *
      * @return list<string>|null
@@ -129,7 +129,7 @@ class EmailBroadcastValidationResult
         return $this->unusedParameters;
     }
     /**
-     * Names supplied in `template.parameters`, or in the selected language's `template.parameter_overrides` entry, that the selected content and envelope do not use. Rendering the selected content ignores them. With `template.parameter_overrides`, this can include a name in `base_parameters` that only the default language uses, and `template.parameters` must still hold its value.
+     * Names supplied in `template.parameters` or `template.parameter_bindings`, or in the selected language's entry in `template.parameter_overrides` or `template.parameter_binding_overrides`, that the selected content and envelope do not use. Rendering the selected content ignores them. With either override map, a name in `base_parameters` can appear here when only the default language uses it. Keep supplying it in `template.parameters` or `template.parameter_bindings`.
      *
      * @param list<string>|null $unusedParameters
      *
@@ -142,7 +142,7 @@ class EmailBroadcastValidationResult
         return $this;
     }
     /**
-     * Input names `template.parameters` must hold, returned with `resolution`. Without `template.parameter_overrides` these are the inputs the selected language uses. With it they are every input the default language's content or the envelope uses, including names the selected language does not use.
+     * Input names `template.parameters` or `template.parameter_bindings` must hold, returned with `resolution`. Without either override map these are the inputs the selected language uses. With one they are every input the default language's content or the envelope uses, including names the selected language does not use.
      *
      * @return list<string>|null
      */
@@ -151,7 +151,7 @@ class EmailBroadcastValidationResult
         return $this->baseParameters;
     }
     /**
-     * Input names `template.parameters` must hold, returned with `resolution`. Without `template.parameter_overrides` these are the inputs the selected language uses. With it they are every input the default language's content or the envelope uses, including names the selected language does not use.
+     * Input names `template.parameters` or `template.parameter_bindings` must hold, returned with `resolution`. Without either override map these are the inputs the selected language uses. With one they are every input the default language's content or the envelope uses, including names the selected language does not use.
      *
      * @param list<string>|null $baseParameters
      *
@@ -164,7 +164,7 @@ class EmailBroadcastValidationResult
         return $this;
     }
     /**
-     * Input names only the selected language uses, returned with `resolution`. Each may come from that language's entry in `template.parameter_overrides` or from `template.parameters`. Always empty without `template.parameter_overrides`.
+     * Input names only the selected language uses, returned with `resolution`. Each may come from that language's entry in `template.parameter_overrides` or `template.parameter_binding_overrides`, or from `template.parameters` or `template.parameter_bindings`. Always empty without either override map.
      *
      * @return list<string>|null
      */
@@ -173,7 +173,7 @@ class EmailBroadcastValidationResult
         return $this->overrideParameters;
     }
     /**
-     * Input names only the selected language uses, returned with `resolution`. Each may come from that language's entry in `template.parameter_overrides` or from `template.parameters`. Always empty without `template.parameter_overrides`.
+     * Input names only the selected language uses, returned with `resolution`. Each may come from that language's entry in `template.parameter_overrides` or `template.parameter_binding_overrides`, or from `template.parameters` or `template.parameter_bindings`. Always empty without either override map.
      *
      * @param list<string>|null $overrideParameters
      *

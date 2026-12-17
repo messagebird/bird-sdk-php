@@ -84,6 +84,12 @@ class EsimOrder extends \ArrayObject
      */
     protected $price;
     /**
+     * Your own key-value data supplied for this purchase. A top-up retains its own metadata without changing the existing eSIM metadata.
+     *
+     * @var array<string, mixed>|null
+     */
+    protected $metadata;
+    /**
      * The wallet transaction that paid for this order, for reconciling against your billing transactions. Null until the charge lands, and always null for a `mode: test` order, which is never charged.
      *
      * @var string|null
@@ -403,6 +409,28 @@ class EsimOrder extends \ArrayObject
     {
         $this->initialized['price'] = true;
         $this->price = \MessageBird\Core\ModelWrapper::normalize($price, EsimOrderPrice::class);
+        return $this;
+    }
+    /**
+     * Your own key-value data supplied for this purchase. A top-up retains its own metadata without changing the existing eSIM metadata.
+     *
+     * @return array<string, mixed>|null
+     */
+    public function getMetadata(): ?iterable
+    {
+        return $this->metadata;
+    }
+    /**
+     * Your own key-value data supplied for this purchase. A top-up retains its own metadata without changing the existing eSIM metadata.
+     *
+     * @param array<string, mixed>|null $metadata
+     *
+     * @return self
+     */
+    public function setMetadata(?iterable $metadata): self
+    {
+        $this->initialized['metadata'] = true;
+        $this->metadata = $metadata;
         return $this;
     }
     /**

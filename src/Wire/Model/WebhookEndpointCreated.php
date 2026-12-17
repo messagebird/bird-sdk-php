@@ -67,7 +67,7 @@ class WebhookEndpointCreated extends \ArrayObject
      */
     protected $destination;
     /**
-     * What to do next with this endpoint. The responses that create or update a connector endpoint suggest testing it, which checks its fields with the connected platform. Other responses that return one endpoint return an empty list, and lists omit it.
+     * What to do next with this endpoint. The responses that create or update a connector endpoint suggest testing it. A test can trigger a real routine run or only read the connected platform, depending on the connector. Other responses that return one endpoint return an empty list, and lists omit it.
      *
      * @var list<NextAction>|null
      */
@@ -271,7 +271,7 @@ class WebhookEndpointCreated extends \ArrayObject
         return $this;
     }
     /**
-     * What to do next with this endpoint. The responses that create or update a connector endpoint suggest testing it, which checks its fields with the connected platform. Other responses that return one endpoint return an empty list, and lists omit it.
+     * What to do next with this endpoint. The responses that create or update a connector endpoint suggest testing it. A test can trigger a real routine run or only read the connected platform, depending on the connector. Other responses that return one endpoint return an empty list, and lists omit it.
      *
      * @return list<NextAction>|null
      */
@@ -280,7 +280,7 @@ class WebhookEndpointCreated extends \ArrayObject
         return $this->next;
     }
     /**
-     * What to do next with this endpoint. The responses that create or update a connector endpoint suggest testing it, which checks its fields with the connected platform. Other responses that return one endpoint return an empty list, and lists omit it.
+     * What to do next with this endpoint. The responses that create or update a connector endpoint suggest testing it. A test can trigger a real routine run or only read the connected platform, depending on the connector. Other responses that return one endpoint return an empty list, and lists omit it.
      *
      * @param list<NextAction>|null $next
      *

@@ -18,6 +18,7 @@ $broadcast = $bird->broadcasts->create(
     audienceId: 'adn_01krdgeqcxet5s7t44vh8rt9mg',
     template: 'emt_01krdgeqcxet5s7t44vh8rt9mg',
     parameters: ['title' => 'Welcome', 'offer' => 'OCTOBER20', 'discount' => 20, 'featured' => false],
+    parameterBindings: ['full_name' => '{{ bird.contact.first_name }} {{ bird.contact.last_name }}'],
 );
 echo $broadcast->getId(), ' ', $broadcast->getStatus(); // "eb_…" "draft"
 

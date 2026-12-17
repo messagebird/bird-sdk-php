@@ -63,7 +63,7 @@ class SMSKeywordRuleCreate
      */
     protected $keywords;
     /**
-     * The message to send back when a keyword matches, except on a `confirm` rule, which never sends one whatever this is set to. Set it to null together with `confirmed_self_managed` to send nothing at all.
+     * The message to send back when a keyword matches, except on a `confirm` rule, which never sends one whatever this is set to. Must fit within 12 SMS segments (including any `reply_suffix` Bird appends on `help` rules), or the request fails with `422` `SMSBodyTooLong`. Set it to null together with `confirmed_self_managed` to send nothing at all.
      * 
      *
      * @var string|null
@@ -223,7 +223,7 @@ class SMSKeywordRuleCreate
         return $this;
     }
     /**
-     * The message to send back when a keyword matches, except on a `confirm` rule, which never sends one whatever this is set to. Set it to null together with `confirmed_self_managed` to send nothing at all.
+     * The message to send back when a keyword matches, except on a `confirm` rule, which never sends one whatever this is set to. Must fit within 12 SMS segments (including any `reply_suffix` Bird appends on `help` rules), or the request fails with `422` `SMSBodyTooLong`. Set it to null together with `confirmed_self_managed` to send nothing at all.
      * 
      *
      * @return string|null
@@ -233,7 +233,7 @@ class SMSKeywordRuleCreate
         return $this->reply;
     }
     /**
-     * The message to send back when a keyword matches, except on a `confirm` rule, which never sends one whatever this is set to. Set it to null together with `confirmed_self_managed` to send nothing at all.
+     * The message to send back when a keyword matches, except on a `confirm` rule, which never sends one whatever this is set to. Must fit within 12 SMS segments (including any `reply_suffix` Bird appends on `help` rules), or the request fails with `422` `SMSBodyTooLong`. Set it to null together with `confirmed_self_managed` to send nothing at all.
      *
      * @param string|null $reply
      *
