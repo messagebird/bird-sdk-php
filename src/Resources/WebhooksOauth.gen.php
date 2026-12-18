@@ -50,7 +50,7 @@ final class WebhooksOauth extends Resource
     }
 
     /**
-     * Store a reusable OAuth 2.0 client_credentials profile in this workspace for authenticating outbound webhook endpoints or allowlisted direct callback hosts. Saving makes no outbound network call; run the test operation to verify credentials against the token endpoint.
+     * Store a reusable OAuth 2.0 client_credentials profile in this workspace for authenticating outbound webhook endpoints or allowlisted callback hosts. Creating the profile sends no request to the token endpoint. Bird encrypts the client secret and never returns it. Enter secrets outside chat.
      */
     public function create(WebhookOAuthProfileCreate $params, ?RequestOptions $options = null): WebhookOAuthProfile
     {
@@ -58,7 +58,7 @@ final class WebhooksOauth extends Resource
     }
 
     /**
-     * Update a webhook OAuth profile's fields. Omitted fields remain unchanged; changing `token_url` requires resending `client_secret`. Material credential changes rotate the profile generation and clear degraded status on active linked endpoints.
+     * Update a webhook OAuth profile's fields. Omitted fields remain unchanged; changing `token_url` requires resending `client_secret`. Material credential changes rotate the profile generation and clear degraded status on active linked endpoints. Saving does not test the credentials. Bird never returns the old secret. Enter any replacement outside chat.
      */
     public function update(string $oauthProfileId, WebhookOAuthProfileUpdate $params, ?RequestOptions $options = null): WebhookOAuthProfile
     {

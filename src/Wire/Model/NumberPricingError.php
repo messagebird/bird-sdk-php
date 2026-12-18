@@ -98,6 +98,13 @@ class NumberPricingError extends \ArrayObject
      */
     protected $quota;
     /**
+     * Time range and cause for an `E01038` refusal when requested tag statistics span buckets affected by monthly tag cardinality caps or an ingestion gap.
+     * 
+     *
+     * @var IncompletePeriodErrorContext|null
+     */
+    protected $incompletePeriod;
+    /**
      * Broad category for coarse client branching.
      *
      * @return string|null
@@ -385,6 +392,29 @@ class NumberPricingError extends \ArrayObject
     {
         $this->initialized['quota'] = true;
         $this->quota = $quota;
+        return $this;
+    }
+    /**
+     * Time range and cause for an `E01038` refusal when requested tag statistics span buckets affected by monthly tag cardinality caps or an ingestion gap.
+     * 
+     *
+     * @return IncompletePeriodErrorContext|null
+     */
+    public function getIncompletePeriod(): ?IncompletePeriodErrorContext
+    {
+        return $this->incompletePeriod;
+    }
+    /**
+     * Time range and cause for an `E01038` refusal when requested tag statistics span buckets affected by monthly tag cardinality caps or an ingestion gap.
+     *
+     * @param IncompletePeriodErrorContext|null $incompletePeriod
+     *
+     * @return self
+     */
+    public function setIncompletePeriod(?IncompletePeriodErrorContext $incompletePeriod): self
+    {
+        $this->initialized['incompletePeriod'] = true;
+        $this->incompletePeriod = $incompletePeriod;
         return $this;
     }
 }

@@ -6,6 +6,7 @@ namespace MessageBird\Exception;
 
 use MessageBird\Core\Serializer;
 use MessageBird\Wire\Model\ErrorDetail;
+use MessageBird\Wire\Model\IncompletePeriodErrorContext;
 use MessageBird\Wire\Model\NextAction;
 use MessageBird\Wire\Model\RateLimitErrorContext;
 use MessageBird\Wire\Model\QuotaErrorContext;
@@ -44,6 +45,8 @@ final class ApiException extends BirdException
      *                                     SMTP reply or a payment decline code.
      * @param int|null $retryAfter         the server's minimum retry delay in seconds,
      *                                     or null when the response has no usable Retry-After header.
+     * @param IncompletePeriodErrorContext|null $incompletePeriod the incomplete sub-range when
+     *                                     per-value tag statistics are unavailable (`E01038`).
      */
     public function __construct(
         string $message,
@@ -61,6 +64,7 @@ final class ApiException extends BirdException
         public readonly ?string $docUrl = null,
         public readonly ?string $vendorCode = null,
         public readonly ?int $retryAfter = null,
+        public readonly ?IncompletePeriodErrorContext $incompletePeriod = null,
     ) {
         parent::__construct($message);
     }
@@ -83,6 +87,7 @@ final class ApiException extends BirdException
         $requestId = $requestIdHeader !== '' ? $requestIdHeader : null;
         $docUrl = null;
         $vendorCode = null;
+        $incompletePeriod = null;
 
         $decoded = json_decode($body, true);
         if (is_array($decoded) && isset($decoded['error']) && is_array($decoded['error'])) {
@@ -101,9 +106,10 @@ final class ApiException extends BirdException
             $rateLimit = self::wireObject($serializer, $error['rate_limit'] ?? null, RateLimitErrorContext::class);
             $quota = self::wireObject($serializer, $error['quota'] ?? null, QuotaErrorContext::class);
             $details = self::wireList($serializer, $error['details'] ?? null, ErrorDetail::class);
+            $incompletePeriod = self::wireObject($serializer, $error['incomplete_period'] ?? null, IncompletePeriodErrorContext::class);
         }
 
-        return new self($message, $status, $type, $errorCode, $remediation, $next, $quota, $rateLimit, $param, $details, $requestId, $docUrl, $vendorCode, $retryAfter);
+        return new self($message, $status, $type, $errorCode, $remediation, $next, $quota, $rateLimit, $param, $details, $requestId, $docUrl, $vendorCode, $retryAfter, $incompletePeriod);
     }
 
     /** @param array<mixed> $error */

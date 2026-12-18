@@ -14,6 +14,10 @@ use MessageBird\Wire\Model\VoiceTrunkGatewayUpdate;
 use MessageBird\Wire\Model\VoiceRingGroupCreate;
 use MessageBird\Wire\Model\VoiceRingGroupMemberCreate;
 use MessageBird\Wire\Model\VoiceRingGroupUpdate;
+use MessageBird\Wire\Model\VoiceRegistrationUpdate;
+use MessageBird\Wire\Model\VoiceSIPUserCreate;
+use MessageBird\Wire\Model\VoiceSIPUserCredentialIssue;
+use MessageBird\Wire\Model\VoiceSIPUserUpdate;
 use MessageBird\Wire\Model\VoiceVerifiedNumberVerifyRequest;
 use MessageBird\Wire\Model\VoiceVerifiedNumberCreate;
 use MessageBird\Wire\Model\VoiceVerifiedNumberUpdate;
@@ -183,3 +187,43 @@ $audio = $bird->voice->legs->recordings->audio(
     'vrc_01krdgeqcxet5s7t44vh8rt9mg',
 );
 file_put_contents('recording.wav', $audio->data);
+
+foreach ($bird->voice->sipUsers->list(['external_id' => 'agent-1042']) as $user) {
+    echo $user->getId(), ' ', $user->getExternalId(), ' ', $user->getEnabled() ? 'enabled' : 'disabled', "\n";
+}
+
+$user = $bird->voice->sipUsers->get('vsu_01krdgeqcxet5s7t44vh8rt9mg');
+echo $user->getExternalId(), ' ', $user->getCredentialVersion(), "\n";
+
+$user = $bird->voice->sipUsers->create((new VoiceSIPUserCreate())->setExternalId('agent-1042')->setDisplayName('Ada Lovelace'));
+echo $user->getId(), ' ', $user->getExternalId(), "\n";
+
+// Disabling refuses registration and removes the user's current registrations.
+$user = $bird->voice->sipUsers->update('vsu_01krdgeqcxet5s7t44vh8rt9mg', (new VoiceSIPUserUpdate())->setEnabled(false));
+echo $user->getId(), ' ', $user->getEnabled() ? 'enabled' : 'disabled', "\n";
+
+// Remove the user from its ring groups in the dashboard first.
+$bird->voice->sipUsers->delete('vsu_01krdgeqcxet5s7t44vh8rt9mg');
+
+// A static credential is for a phone: enter username, password and domain, and leave its Auth ID blank.
+$credential = $bird->voice->sipUsers->issueCredential(
+    'vsu_01krdgeqcxet5s7t44vh8rt9mg',
+    (new VoiceSIPUserCredentialIssue())->setType('static')->setTrunkId('spt_01kxp5bb9qf878642atrf0xy5r'),
+);
+// The password is returned once: hand it to the phone's owner privately, never in logs.
+echo $credential->getUsername(), ' ', $credential->getDomain(), "\n";
+
+// Every static password stops working; issue a new one for the user's phones.
+$user = $bird->voice->sipUsers->revokeCredentials('vsu_01krdgeqcxet5s7t44vh8rt9mg');
+echo $user->getCredentialVersion(), "\n";
+
+foreach ($bird->voice->registrations->list(['sip_user_id' => 'vsu_01krdgeqcxet5s7t44vh8rt9mg']) as $registration) {
+    echo $registration->getId(), ' ', $registration->getType(), "\n";
+}
+
+$registration = $bird->voice->registrations->get('vur_01krdgeqcxet5s7t44vh8rt9mg');
+echo $registration->getId(), ' ', $registration->getType(), "\n";
+
+// Only a signed-in user can change their own browser-phone registration; an API key acts for no user and gets 403 Forbidden.
+$registration = $bird->voice->registrations->update('vur_01krdgeqcxet5s7t44vh8rt9mg', (new VoiceRegistrationUpdate())->setAcceptingCalls(false));
+echo $registration->getId(), ' ', $registration->getType(), "\n";

@@ -25,6 +25,10 @@ final class Voice
 
     public readonly VoiceRingGroups $ringGroups;
 
+    public readonly VoiceSipUsers $sipUsers;
+
+    public readonly VoiceRegistrations $registrations;
+
 
     public function __construct(Bird $client)
     {
@@ -37,5 +41,7 @@ final class Voice
         $this->sessionCredentials = new VoiceSessionCredentials($client);
         $this->calls = new VoiceCalls($client);
         $this->ringGroups = new VoiceRingGroups($client);
+        $this->sipUsers = new VoiceSipUsers($client);
+        $this->registrations = new VoiceRegistrations($client);
     }
 }

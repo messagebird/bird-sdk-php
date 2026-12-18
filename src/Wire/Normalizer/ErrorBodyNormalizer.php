@@ -123,6 +123,12 @@ class ErrorBodyNormalizer implements DenormalizerInterface, NormalizerInterface,
         elseif (\array_key_exists('quota', $data) && $data['quota'] === null) {
             $object->setQuota(null);
         }
+        if (\array_key_exists('incomplete_period', $data) && $data['incomplete_period'] !== null) {
+            $object->setIncompletePeriod($this->denormalizer->denormalize($data['incomplete_period'], \MessageBird\Wire\Model\IncompletePeriodErrorContext::class, 'json', $context));
+        }
+        elseif (\array_key_exists('incomplete_period', $data) && $data['incomplete_period'] === null) {
+            $object->setIncompletePeriod(null);
+        }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
@@ -180,6 +186,9 @@ class ErrorBodyNormalizer implements DenormalizerInterface, NormalizerInterface,
         }
         if ($data->isInitialized('quota') && null !== $data->getQuota()) {
             $dataArray['quota'] = $this->normalizer->normalize($data->getQuota(), 'json', $context);
+        }
+        if ($data->isInitialized('incompletePeriod') && null !== $data->getIncompletePeriod()) {
+            $dataArray['incomplete_period'] = $this->normalizer->normalize($data->getIncompletePeriod(), 'json', $context);
         }
         return $dataArray;
     }

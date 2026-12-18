@@ -35,13 +35,13 @@ class AMBStatsByTagResponse
      */
     protected $attribution;
     /**
-     * Tag rows ranked by accepted volume descending.
+     * Retained tag rows ranked by accepted volume descending. A missing pair does not prove zero activity because monthly tag cardinality limits may omit high-cardinality values.
      *
      * @var list<AMBTagStatsPoint>|null
      */
     protected $data;
     /**
-     * Total distinct tags with activity in the period, regardless of `limit`.
+     * Total distinct retained tag pairs with activity in the period before `limit`, subject to monthly tag cardinality limits.
      *
      * @var int|null
      */
@@ -104,7 +104,7 @@ class AMBStatsByTagResponse
         return $this;
     }
     /**
-     * Tag rows ranked by accepted volume descending.
+     * Retained tag rows ranked by accepted volume descending. A missing pair does not prove zero activity because monthly tag cardinality limits may omit high-cardinality values.
      *
      * @return list<AMBTagStatsPoint>|null
      */
@@ -113,7 +113,7 @@ class AMBStatsByTagResponse
         return $this->data;
     }
     /**
-     * Tag rows ranked by accepted volume descending.
+     * Retained tag rows ranked by accepted volume descending. A missing pair does not prove zero activity because monthly tag cardinality limits may omit high-cardinality values.
      *
      * @param list<AMBTagStatsPoint>|null $data
      *
@@ -126,7 +126,7 @@ class AMBStatsByTagResponse
         return $this;
     }
     /**
-     * Total distinct tags with activity in the period, regardless of `limit`.
+     * Total distinct retained tag pairs with activity in the period before `limit`, subject to monthly tag cardinality limits.
      *
      * @return int|null
      */
@@ -135,7 +135,7 @@ class AMBStatsByTagResponse
         return $this->total;
     }
     /**
-     * Total distinct tags with activity in the period, regardless of `limit`.
+     * Total distinct retained tag pairs with activity in the period before `limit`, subject to monthly tag cardinality limits.
      *
      * @param int|null $total
      *

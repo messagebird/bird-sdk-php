@@ -136,6 +136,13 @@ class NumberPricingErrorNormalizer implements DenormalizerInterface, NormalizerI
         elseif (\array_key_exists('quota', $data) && $data['quota'] === null) {
             $object->setQuota(null);
         }
+        if (\array_key_exists('incomplete_period', $data) && $data['incomplete_period'] !== null) {
+            $object->setIncompletePeriod($this->denormalizer->denormalize($data['incomplete_period'], \MessageBird\Wire\Model\IncompletePeriodErrorContext::class, 'json', $context));
+            unset($data['incomplete_period']);
+        }
+        elseif (\array_key_exists('incomplete_period', $data) && $data['incomplete_period'] === null) {
+            $object->setIncompletePeriod(null);
+        }
         foreach ($data as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
                 $object[$key] = $value_2;
@@ -198,6 +205,9 @@ class NumberPricingErrorNormalizer implements DenormalizerInterface, NormalizerI
         }
         if ($data->isInitialized('quota') && null !== $data->getQuota()) {
             $dataArray['quota'] = $this->normalizer->normalize($data->getQuota(), 'json', $context);
+        }
+        if ($data->isInitialized('incompletePeriod') && null !== $data->getIncompletePeriod()) {
+            $dataArray['incomplete_period'] = $this->normalizer->normalize($data->getIncompletePeriod(), 'json', $context);
         }
         foreach ($data as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {

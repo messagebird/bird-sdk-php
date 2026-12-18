@@ -26,6 +26,8 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
         \MessageBird\Wire\Model\QuotaErrorContext::class => \MessageBird\Wire\Normalizer\QuotaErrorContextNormalizer::class,
 
+        \MessageBird\Wire\Model\IncompletePeriodErrorContext::class => \MessageBird\Wire\Normalizer\IncompletePeriodErrorContextNormalizer::class,
+
         \MessageBird\Wire\Model\ErrorBody::class => \MessageBird\Wire\Normalizer\ErrorBodyNormalizer::class,
 
         \MessageBird\Wire\Model\Error::class => \MessageBird\Wire\Normalizer\ErrorNormalizer::class,
@@ -2682,6 +2684,30 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
         \MessageBird\Wire\Model\VoiceRingGroupMemberCreate::class => \MessageBird\Wire\Normalizer\VoiceRingGroupMemberCreateNormalizer::class,
 
+        \MessageBird\Wire\Model\VoiceRingGroupSummary::class => \MessageBird\Wire\Normalizer\VoiceRingGroupSummaryNormalizer::class,
+
+        \MessageBird\Wire\Model\VoiceRegistrationDevice::class => \MessageBird\Wire\Normalizer\VoiceRegistrationDeviceNormalizer::class,
+
+        \MessageBird\Wire\Model\VoiceRegistration::class => \MessageBird\Wire\Normalizer\VoiceRegistrationNormalizer::class,
+
+        \MessageBird\Wire\Model\VoiceRegistrationList::class => \MessageBird\Wire\Normalizer\VoiceRegistrationListNormalizer::class,
+
+        \MessageBird\Wire\Model\VoiceRegistrationUpdate::class => \MessageBird\Wire\Normalizer\VoiceRegistrationUpdateNormalizer::class,
+
+        \MessageBird\Wire\Model\VoiceSIPUser::class => \MessageBird\Wire\Normalizer\VoiceSIPUserNormalizer::class,
+
+        \MessageBird\Wire\Model\VoiceSIPUserList::class => \MessageBird\Wire\Normalizer\VoiceSIPUserListNormalizer::class,
+
+        \MessageBird\Wire\Model\VoiceSIPUserCreate::class => \MessageBird\Wire\Normalizer\VoiceSIPUserCreateNormalizer::class,
+
+        \MessageBird\Wire\Model\VoiceSIPUserUpdate::class => \MessageBird\Wire\Normalizer\VoiceSIPUserUpdateNormalizer::class,
+
+        \MessageBird\Wire\Model\VoiceSIPUserUpdateRoutingData::class => \MessageBird\Wire\Normalizer\VoiceSIPUserUpdateRoutingDataNormalizer::class,
+
+        \MessageBird\Wire\Model\VoiceSIPUserCredentialIssue::class => \MessageBird\Wire\Normalizer\VoiceSIPUserCredentialIssueNormalizer::class,
+
+        \MessageBird\Wire\Model\VoiceSIPUserCredential::class => \MessageBird\Wire\Normalizer\VoiceSIPUserCredentialNormalizer::class,
+
         \MessageBird\Wire\Model\EsimZone::class => \MessageBird\Wire\Normalizer\EsimZoneNormalizer::class,
 
         \MessageBird\Wire\Model\EsimServiceCapabilities::class => \MessageBird\Wire\Normalizer\EsimServiceCapabilitiesNormalizer::class,
@@ -2952,6 +2978,7 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \MessageBird\Wire\Model\NextAction::class => false,
             \MessageBird\Wire\Model\RateLimitErrorContext::class => false,
             \MessageBird\Wire\Model\QuotaErrorContext::class => false,
+            \MessageBird\Wire\Model\IncompletePeriodErrorContext::class => false,
             \MessageBird\Wire\Model\ErrorBody::class => false,
             \MessageBird\Wire\Model\Error::class => false,
             \MessageBird\Wire\Model\BulkRowError::class => false,
@@ -4280,6 +4307,18 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \MessageBird\Wire\Model\VoiceRingGroupMember::class => false,
             \MessageBird\Wire\Model\VoiceRingGroupMemberList::class => false,
             \MessageBird\Wire\Model\VoiceRingGroupMemberCreate::class => false,
+            \MessageBird\Wire\Model\VoiceRingGroupSummary::class => false,
+            \MessageBird\Wire\Model\VoiceRegistrationDevice::class => false,
+            \MessageBird\Wire\Model\VoiceRegistration::class => false,
+            \MessageBird\Wire\Model\VoiceRegistrationList::class => false,
+            \MessageBird\Wire\Model\VoiceRegistrationUpdate::class => false,
+            \MessageBird\Wire\Model\VoiceSIPUser::class => false,
+            \MessageBird\Wire\Model\VoiceSIPUserList::class => false,
+            \MessageBird\Wire\Model\VoiceSIPUserCreate::class => false,
+            \MessageBird\Wire\Model\VoiceSIPUserUpdate::class => false,
+            \MessageBird\Wire\Model\VoiceSIPUserUpdateRoutingData::class => false,
+            \MessageBird\Wire\Model\VoiceSIPUserCredentialIssue::class => false,
+            \MessageBird\Wire\Model\VoiceSIPUserCredential::class => false,
             \MessageBird\Wire\Model\EsimZone::class => false,
             \MessageBird\Wire\Model\EsimServiceCapabilities::class => false,
             \MessageBird\Wire\Model\EsimInstallation::class => false,

@@ -23,13 +23,13 @@ class SMSStatsByTagResponse
      */
     protected $period;
     /**
-     * Tag breakdown rows, ranked by the `sort` metric (default `accepted`) descending. Empty when no tagged messages were sent in the period.
+     * Retained tag breakdown rows, ranked by the `sort` metric (default `accepted`) descending. Empty when no retained tagged messages appear in the period; a missing pair does not prove zero activity because monthly tag cardinality limits may omit high-cardinality values.
      *
      * @var list<SMSTagStatsPoint>|null
      */
     protected $data;
     /**
-     * Total number of distinct tags with activity in the period, regardless of `limit`. When it exceeds the number of rows returned, the ranking was capped; raise `limit` (up to 200) or narrow the window to see more.
+     * Total number of distinct retained tag pairs with activity in the period before `limit`, subject to monthly tag cardinality limits. When it exceeds the number of rows returned, the ranking was capped; raise `limit` (up to 200) or narrow the window to see more.
      * 
      *
      * @var int|null
@@ -59,7 +59,7 @@ class SMSStatsByTagResponse
         return $this;
     }
     /**
-     * Tag breakdown rows, ranked by the `sort` metric (default `accepted`) descending. Empty when no tagged messages were sent in the period.
+     * Retained tag breakdown rows, ranked by the `sort` metric (default `accepted`) descending. Empty when no retained tagged messages appear in the period; a missing pair does not prove zero activity because monthly tag cardinality limits may omit high-cardinality values.
      *
      * @return list<SMSTagStatsPoint>|null
      */
@@ -68,7 +68,7 @@ class SMSStatsByTagResponse
         return $this->data;
     }
     /**
-     * Tag breakdown rows, ranked by the `sort` metric (default `accepted`) descending. Empty when no tagged messages were sent in the period.
+     * Retained tag breakdown rows, ranked by the `sort` metric (default `accepted`) descending. Empty when no retained tagged messages appear in the period; a missing pair does not prove zero activity because monthly tag cardinality limits may omit high-cardinality values.
      *
      * @param list<SMSTagStatsPoint>|null $data
      *
@@ -81,7 +81,7 @@ class SMSStatsByTagResponse
         return $this;
     }
     /**
-     * Total number of distinct tags with activity in the period, regardless of `limit`. When it exceeds the number of rows returned, the ranking was capped; raise `limit` (up to 200) or narrow the window to see more.
+     * Total number of distinct retained tag pairs with activity in the period before `limit`, subject to monthly tag cardinality limits. When it exceeds the number of rows returned, the ranking was capped; raise `limit` (up to 200) or narrow the window to see more.
      * 
      *
      * @return int|null
@@ -91,7 +91,7 @@ class SMSStatsByTagResponse
         return $this->total;
     }
     /**
-     * Total number of distinct tags with activity in the period, regardless of `limit`. When it exceeds the number of rows returned, the ranking was capped; raise `limit` (up to 200) or narrow the window to see more.
+     * Total number of distinct retained tag pairs with activity in the period before `limit`, subject to monthly tag cardinality limits. When it exceeds the number of rows returned, the ranking was capped; raise `limit` (up to 200) or narrow the window to see more.
      *
      * @param int|null $total
      *

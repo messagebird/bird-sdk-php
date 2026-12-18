@@ -314,6 +314,16 @@ final class SurfaceConformanceGenTest extends TestCase
             $bird->voice->ringGroups->members->list(...),
             $bird->voice->ringGroups->members->create(...),
             $bird->voice->ringGroups->members->delete(...),
+            $bird->voice->sipUsers->list(...),
+            $bird->voice->sipUsers->get(...),
+            $bird->voice->sipUsers->create(...),
+            $bird->voice->sipUsers->update(...),
+            $bird->voice->sipUsers->delete(...),
+            $bird->voice->sipUsers->issueCredential(...),
+            $bird->voice->sipUsers->revokeCredentials(...),
+            $bird->voice->registrations->list(...),
+            $bird->voice->registrations->get(...),
+            $bird->voice->registrations->update(...),
             $bird->voice->verifiedNumbers->list(...),
             $bird->voice->verifiedNumbers->get(...),
             $bird->voice->verifiedNumbers->verify(...),
@@ -589,7 +599,7 @@ final class SurfaceConformanceGenTest extends TestCase
             $bird->billingWallets->list(...),
         ];
 
-        self::assertCount(567, $surface);
+        self::assertCount(577, $surface);
         self::assertContainsOnlyInstancesOf(\Closure::class, $surface);
     }
 }

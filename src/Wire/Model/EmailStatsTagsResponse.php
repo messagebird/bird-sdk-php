@@ -23,13 +23,13 @@ class EmailStatsTagsResponse
      */
     protected $period;
     /**
-     * Tag breakdown rows, ranked by the `sort` metric (default `processed`) descending. Empty when no tagged sends occurred in the period.
+     * Retained tag breakdown rows, ranked by the `sort` metric (default `processed`) descending. Empty when no retained tagged sends appear in the period; a missing pair does not prove zero activity because monthly tag cardinality limits may omit high-cardinality values.
      *
      * @var list<EmailTagStatsPoint>|null
      */
     protected $data;
     /**
-     * Total number of distinct tags (name and value pairs) with activity in the period, regardless of `limit`. Pass `next_cursor` as `starting_after` to request the next page.
+     * Total number of distinct retained tag pairs (`name` and `value`) with activity in the period before pagination, regardless of `limit`. Subject to monthly tag cardinality limits, so high-cardinality values beyond the cap are not included. Pass `next_cursor` as `starting_after` to request the next page.
      * 
      *
      * @var int|null
@@ -77,7 +77,7 @@ class EmailStatsTagsResponse
         return $this;
     }
     /**
-     * Tag breakdown rows, ranked by the `sort` metric (default `processed`) descending. Empty when no tagged sends occurred in the period.
+     * Retained tag breakdown rows, ranked by the `sort` metric (default `processed`) descending. Empty when no retained tagged sends appear in the period; a missing pair does not prove zero activity because monthly tag cardinality limits may omit high-cardinality values.
      *
      * @return list<EmailTagStatsPoint>|null
      */
@@ -86,7 +86,7 @@ class EmailStatsTagsResponse
         return $this->data;
     }
     /**
-     * Tag breakdown rows, ranked by the `sort` metric (default `processed`) descending. Empty when no tagged sends occurred in the period.
+     * Retained tag breakdown rows, ranked by the `sort` metric (default `processed`) descending. Empty when no retained tagged sends appear in the period; a missing pair does not prove zero activity because monthly tag cardinality limits may omit high-cardinality values.
      *
      * @param list<EmailTagStatsPoint>|null $data
      *
@@ -99,7 +99,7 @@ class EmailStatsTagsResponse
         return $this;
     }
     /**
-     * Total number of distinct tags (name and value pairs) with activity in the period, regardless of `limit`. Pass `next_cursor` as `starting_after` to request the next page.
+     * Total number of distinct retained tag pairs (`name` and `value`) with activity in the period before pagination, regardless of `limit`. Subject to monthly tag cardinality limits, so high-cardinality values beyond the cap are not included. Pass `next_cursor` as `starting_after` to request the next page.
      * 
      *
      * @return int|null
@@ -109,7 +109,7 @@ class EmailStatsTagsResponse
         return $this->total;
     }
     /**
-     * Total number of distinct tags (name and value pairs) with activity in the period, regardless of `limit`. Pass `next_cursor` as `starting_after` to request the next page.
+     * Total number of distinct retained tag pairs (`name` and `value`) with activity in the period before pagination, regardless of `limit`. Subject to monthly tag cardinality limits, so high-cardinality values beyond the cap are not included. Pass `next_cursor` as `starting_after` to request the next page.
      *
      * @param int|null $total
      *

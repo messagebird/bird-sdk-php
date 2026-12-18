@@ -178,13 +178,16 @@ foreach (array_keys($responseUnions) as $name) {
             continue 2;
         }
         $closed = $closed && ($branch['additionalProperties'] ?? true) === false;
-        foreach ($branch['properties'] ?? [] as $field => $property) {
+        foreach ($propertiesOf($branch) as $field => $property) {
             if (isset($properties[$field]['enum'], $property['enum'])) {
                 $property['enum'] = array_values(array_unique([...$properties[$field]['enum'], ...$property['enum']]));
             }
             $properties[$field] = $property;
         }
         $branchRequired = $branch['required'] ?? [];
+        foreach ($branch['allOf'] ?? [] as $part) {
+            $branchRequired = [...$branchRequired, ...($resolve($part)['required'] ?? [])];
+        }
         $required = $required === null ? $branchRequired : array_values(array_intersect($required, $branchRequired));
     }
     $model = ['type' => 'object', 'properties' => $properties];

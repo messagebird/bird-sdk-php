@@ -36,6 +36,7 @@ final class ErrorRecoveryTest extends TestCase
         'requestId' => 'requestId',
         'docUrl' => 'docUrl',
         'vendorCode' => 'vendorCode',
+        'incompletePeriod' => 'incompletePeriod',
     ];
 
     /**
@@ -134,6 +135,18 @@ final class ErrorRecoveryTest extends TestCase
         self::assertSame('workspace', $refused->quota->getScope());
 
         self::assertNull(ApiException::fromResponse(422, '{"error":{"type":"validation_error","code":"E06009","message":"x"}}')->quota);
+    }
+
+    /** The incomplete tag-stats period is read from the body and is absent when none was sent. */
+    public function testFromResponseSurfacesIncompletePeriodContext(): void
+    {
+        $refused = ApiException::fromResponse(422, '{"error":{"type":"validation_error","code":"E01038","message":"x","incomplete_period":{"tag_name":"campaign","from":"2026-05-01T00:00:00Z","to":"2026-05-02T00:00:00Z","reason":"value_limit_exceeded","window":"current"}}}');
+        self::assertNotNull($refused->incompletePeriod);
+        self::assertSame('campaign', $refused->incompletePeriod->getTagName());
+        self::assertSame('value_limit_exceeded', $refused->incompletePeriod->getReason());
+        self::assertSame('current', $refused->incompletePeriod->getWindow());
+
+        self::assertNull(ApiException::fromResponse(422, '{"error":{"type":"validation_error","code":"E01038","message":"x"}}')->incompletePeriod);
     }
 
     /** E04072 history boundary details survive on ApiException so callers can retry from the returned date. */

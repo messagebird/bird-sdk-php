@@ -23,13 +23,13 @@ class WhatsAppStatsByTagResponse
      */
     protected $period;
     /**
-     * Tag rows ranked by accepted volume descending.
+     * Retained tag rows ranked by accepted volume descending. A missing pair does not prove zero activity because monthly tag cardinality limits may omit high-cardinality values.
      *
      * @var list<WhatsAppTagStatsPoint>|null
      */
     protected $data;
     /**
-     * Total distinct tags with activity in the period, regardless of `limit`.
+     * Total distinct retained tag pairs with activity in the period before `limit`, subject to monthly tag cardinality limits.
      *
      * @var int|null
      */
@@ -58,7 +58,7 @@ class WhatsAppStatsByTagResponse
         return $this;
     }
     /**
-     * Tag rows ranked by accepted volume descending.
+     * Retained tag rows ranked by accepted volume descending. A missing pair does not prove zero activity because monthly tag cardinality limits may omit high-cardinality values.
      *
      * @return list<WhatsAppTagStatsPoint>|null
      */
@@ -67,7 +67,7 @@ class WhatsAppStatsByTagResponse
         return $this->data;
     }
     /**
-     * Tag rows ranked by accepted volume descending.
+     * Retained tag rows ranked by accepted volume descending. A missing pair does not prove zero activity because monthly tag cardinality limits may omit high-cardinality values.
      *
      * @param list<WhatsAppTagStatsPoint>|null $data
      *
@@ -80,7 +80,7 @@ class WhatsAppStatsByTagResponse
         return $this;
     }
     /**
-     * Total distinct tags with activity in the period, regardless of `limit`.
+     * Total distinct retained tag pairs with activity in the period before `limit`, subject to monthly tag cardinality limits.
      *
      * @return int|null
      */
@@ -89,7 +89,7 @@ class WhatsAppStatsByTagResponse
         return $this->total;
     }
     /**
-     * Total distinct tags with activity in the period, regardless of `limit`.
+     * Total distinct retained tag pairs with activity in the period before `limit`, subject to monthly tag cardinality limits.
      *
      * @param int|null $total
      *
