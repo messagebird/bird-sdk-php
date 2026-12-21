@@ -43,11 +43,30 @@ class EmailInboxInsightsSeedRegionOptionNormalizer implements DenormalizerInterf
         elseif (\array_key_exists('value', $data) && $data['value'] === null) {
             $object->setValue(null);
         }
+        if (\array_key_exists('type', $data) && $data['type'] !== null) {
+            $object->setType($data['type']);
+        }
+        elseif (\array_key_exists('type', $data) && $data['type'] === null) {
+            $object->setType(null);
+        }
+        if (\array_key_exists('example_providers', $data) && $data['example_providers'] !== null) {
+            $values = [];
+            foreach ($data['example_providers'] as $value) {
+                $values[] = $value;
+            }
+            $object->setExampleProviders($values);
+        }
+        elseif (\array_key_exists('example_providers', $data) && $data['example_providers'] === null) {
+            $object->setExampleProviders(null);
+        }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if ($data->isInitialized('type') && null !== $data->getType()) {
+            $dataArray['type'] = $data->getType();
+        }
         return $dataArray;
     }
     public function getSupportedTypes(?string $format = null): array

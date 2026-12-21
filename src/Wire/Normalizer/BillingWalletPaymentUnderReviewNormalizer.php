@@ -67,6 +67,12 @@ class BillingWalletPaymentUnderReviewNormalizer implements DenormalizerInterface
         elseif (\array_key_exists('card_last_four', $data) && $data['card_last_four'] === null) {
             $object->setCardLastFour(null);
         }
+        if (\array_key_exists('plan_payment_id', $data) && $data['plan_payment_id'] !== null) {
+            $object->setPlanPaymentId($data['plan_payment_id']);
+        }
+        elseif (\array_key_exists('plan_payment_id', $data) && $data['plan_payment_id'] === null) {
+            $object->setPlanPaymentId(null);
+        }
         if (\array_key_exists('decides_by', $data) && $data['decides_by'] !== null) {
             $object->setDecidesBy(new \DateTime($data['decides_by']));
         }
@@ -95,6 +101,9 @@ class BillingWalletPaymentUnderReviewNormalizer implements DenormalizerInterface
         }
         if ($data->isInitialized('cardLastFour') && null !== $data->getCardLastFour()) {
             $dataArray['card_last_four'] = $data->getCardLastFour();
+        }
+        if ($data->isInitialized('planPaymentId') && null !== $data->getPlanPaymentId()) {
+            $dataArray['plan_payment_id'] = $data->getPlanPaymentId();
         }
         if (!$data->isInitialized('decidesBy')) {
             throw new \MessageBird\Exception\RequestValidationException('required field BillingWalletPaymentUnderReview.decides_by missing');

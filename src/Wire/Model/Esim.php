@@ -113,7 +113,7 @@ class Esim extends \ArrayObject
      */
     protected $activatedAt;
     /**
-     * When the eSIM's service period ends. The period starts at activation and data packages cannot outlive it. Null until activated.
+     * When the eSIM's service period ends. The period starts at activation and data packages cannot outlive it. Null before activation or when the service end is unknown.
      * 
      *
      * @var \DateTime|null
@@ -524,7 +524,7 @@ class Esim extends \ArrayObject
         return $this;
     }
     /**
-     * When the eSIM's service period ends. The period starts at activation and data packages cannot outlive it. Null until activated.
+     * When the eSIM's service period ends. The period starts at activation and data packages cannot outlive it. Null before activation or when the service end is unknown.
      * 
      *
      * @return \DateTime|null
@@ -534,7 +534,7 @@ class Esim extends \ArrayObject
         return $this->activeUntil;
     }
     /**
-     * When the eSIM's service period ends. The period starts at activation and data packages cannot outlive it. Null until activated.
+     * When the eSIM's service period ends. The period starts at activation and data packages cannot outlive it. Null before activation or when the service end is unknown.
      *
      * @param \DateTime|null $activeUntil
      *

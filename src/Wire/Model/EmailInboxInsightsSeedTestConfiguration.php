@@ -7,8 +7,9 @@ namespace MessageBird\Wire\Model;
  * pools the account can use, which regions seeds can be placed in, and which
  * engagement behaviours the seeds can simulate.
  * 
- * This is reference data rather than a measurement, so it carries no period and
- * no measurement detail. It changes only when an account's provisioning does.
+ * Account provisioning determines the available choices. Bird maintains region
+ * types and provider examples separately. These details can change even when
+ * the available choices stay the same.
  */
 class EmailInboxInsightsSeedTestConfiguration
 {
@@ -39,8 +40,7 @@ class EmailInboxInsightsSeedTestConfiguration
      */
     protected $listTypes;
     /**
-     * The regions seeds can be placed in. Objects rather than bare strings, to match the two lists beside it: the measurement reports no availability for a region today, and an object can carry one later without a second array.
-     * 
+     * Geographic regions and mailbox provider groups. Use each selected value exactly as returned.
      *
      * @var list<EmailInboxInsightsSeedRegionOption>|null
      */
@@ -119,8 +119,7 @@ class EmailInboxInsightsSeedTestConfiguration
         return $this;
     }
     /**
-     * The regions seeds can be placed in. Objects rather than bare strings, to match the two lists beside it: the measurement reports no availability for a region today, and an object can carry one later without a second array.
-     * 
+     * Geographic regions and mailbox provider groups. Use each selected value exactly as returned.
      *
      * @return list<EmailInboxInsightsSeedRegionOption>|null
      */
@@ -129,7 +128,7 @@ class EmailInboxInsightsSeedTestConfiguration
         return $this->regions;
     }
     /**
-     * The regions seeds can be placed in. Objects rather than bare strings, to match the two lists beside it: the measurement reports no availability for a region today, and an object can carry one later without a second array.
+     * Geographic regions and mailbox provider groups. Use each selected value exactly as returned.
      *
      * @param list<EmailInboxInsightsSeedRegionOption>|null $regions
      *

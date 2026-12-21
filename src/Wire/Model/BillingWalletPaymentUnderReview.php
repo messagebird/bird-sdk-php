@@ -3,7 +3,7 @@
 namespace MessageBird\Wire\Model;
 
 /**
- * A payment Bird is reviewing before adding it to the wallet balance.
+ * A payment Bird is reviewing before adding it to the wallet balance or applying it to a plan payment.
  */
 class BillingWalletPaymentUnderReview
 {
@@ -44,7 +44,11 @@ class BillingWalletPaymentUnderReview
      */
     protected $cardLastFour;
     /**
-     * The latest time Bird finishes reviewing the payment.
+     * @var string|null
+     */
+    protected $planPaymentId;
+    /**
+     * When Bird expects to finish reviewing the payment. A review can stay open longer if it needs more checks.
      *
      * @var \DateTime|null
      */
@@ -156,7 +160,25 @@ class BillingWalletPaymentUnderReview
         return $this;
     }
     /**
-     * The latest time Bird finishes reviewing the payment.
+     * @return string|null
+     */
+    public function getPlanPaymentId(): ?string
+    {
+        return $this->planPaymentId;
+    }
+    /**
+     * @param string|null $planPaymentId
+     *
+     * @return self
+     */
+    public function setPlanPaymentId(?string $planPaymentId): self
+    {
+        $this->initialized['planPaymentId'] = true;
+        $this->planPaymentId = $planPaymentId;
+        return $this;
+    }
+    /**
+     * When Bird expects to finish reviewing the payment. A review can stay open longer if it needs more checks.
      *
      * @return \DateTime|null
      */
@@ -165,7 +187,7 @@ class BillingWalletPaymentUnderReview
         return $this->decidesBy;
     }
     /**
-     * The latest time Bird finishes reviewing the payment.
+     * When Bird expects to finish reviewing the payment. A review can stay open longer if it needs more checks.
      *
      * @param \DateTime|null $decidesBy
      *

@@ -3,7 +3,7 @@
 namespace MessageBird\Wire\Model;
 
 /**
- * One region seeds can be placed in.
+ * A geographic region or mailbox provider group for a seed test.
  */
 class EmailInboxInsightsSeedRegionOption
 {
@@ -16,15 +16,25 @@ class EmailInboxInsightsSeedRegionOption
         return array_key_exists($property, $this->initialized);
     }
     /**
-     * The value to send when registering a test against this region. Free text rather than an enumeration: the set belongs to the measurement and is wider than the continents it looks like, so send one of these back verbatim rather than composing your own. Some values are mailbox-provider groups rather than places: Gmail belongs to Primary Webmail, not to North America - US.
-     * 
+     * Use this exact name in the regions list for preview, registration or automatic seeding.
      *
      * @var string|null
      */
     protected $value;
     /**
-     * The value to send when registering a test against this region. Free text rather than an enumeration: the set belongs to the measurement and is wider than the continents it looks like, so send one of these back verbatim rather than composing your own. Some values are mailbox-provider groups rather than places: Gmail belongs to Primary Webmail, not to North America - US.
-     * 
+     * How to group this choice. Keep choices without a type selectable.
+     *
+     * @var string|null
+     */
+    protected $type;
+    /**
+     * Example mailbox provider names in coverage response format. Preview your selection to check current availability.
+     *
+     * @var list<string>|null
+     */
+    protected $exampleProviders;
+    /**
+     * Use this exact name in the regions list for preview, registration or automatic seeding.
      *
      * @return string|null
      */
@@ -33,7 +43,7 @@ class EmailInboxInsightsSeedRegionOption
         return $this->value;
     }
     /**
-     * The value to send when registering a test against this region. Free text rather than an enumeration: the set belongs to the measurement and is wider than the continents it looks like, so send one of these back verbatim rather than composing your own. Some values are mailbox-provider groups rather than places: Gmail belongs to Primary Webmail, not to North America - US.
+     * Use this exact name in the regions list for preview, registration or automatic seeding.
      *
      * @param string|null $value
      *
@@ -43,6 +53,50 @@ class EmailInboxInsightsSeedRegionOption
     {
         $this->initialized['value'] = true;
         $this->value = $value;
+        return $this;
+    }
+    /**
+     * How to group this choice. Keep choices without a type selectable.
+     *
+     * @return string|null
+     */
+    public function getType(): ?string
+    {
+        return $this->type;
+    }
+    /**
+     * How to group this choice. Keep choices without a type selectable.
+     *
+     * @param string|null $type
+     *
+     * @return self
+     */
+    public function setType(?string $type): self
+    {
+        $this->initialized['type'] = true;
+        $this->type = $type;
+        return $this;
+    }
+    /**
+     * Example mailbox provider names in coverage response format. Preview your selection to check current availability.
+     *
+     * @return list<string>|null
+     */
+    public function getExampleProviders(): ?array
+    {
+        return $this->exampleProviders;
+    }
+    /**
+     * Example mailbox provider names in coverage response format. Preview your selection to check current availability.
+     *
+     * @param list<string>|null $exampleProviders
+     *
+     * @return self
+     */
+    public function setExampleProviders(?array $exampleProviders): self
+    {
+        $this->initialized['exampleProviders'] = true;
+        $this->exampleProviders = $exampleProviders;
         return $this;
     }
 }
