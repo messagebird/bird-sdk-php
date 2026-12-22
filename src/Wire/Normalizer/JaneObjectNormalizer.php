@@ -2712,6 +2712,26 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
         \MessageBird\Wire\Model\VoiceSIPUserCredential::class => \MessageBird\Wire\Normalizer\VoiceSIPUserCredentialNormalizer::class,
 
+        \MessageBird\Wire\Model\VoiceDestinationDailySpendLimit::class => \MessageBird\Wire\Normalizer\VoiceDestinationDailySpendLimitNormalizer::class,
+
+        \MessageBird\Wire\Model\VoiceDestinationDailySpendLimitLimit::class => \MessageBird\Wire\Normalizer\VoiceDestinationDailySpendLimitLimitNormalizer::class,
+
+        \MessageBird\Wire\Model\VoiceDestinationDailySpendLimitUsed::class => \MessageBird\Wire\Normalizer\VoiceDestinationDailySpendLimitUsedNormalizer::class,
+
+        \MessageBird\Wire\Model\VoiceDestinationDailySpendLimitRemaining::class => \MessageBird\Wire\Normalizer\VoiceDestinationDailySpendLimitRemainingNormalizer::class,
+
+        \MessageBird\Wire\Model\VoiceDestination::class => \MessageBird\Wire\Normalizer\VoiceDestinationNormalizer::class,
+
+        \MessageBird\Wire\Model\VoiceDestinationList::class => \MessageBird\Wire\Normalizer\VoiceDestinationListNormalizer::class,
+
+        \MessageBird\Wire\Model\VoiceDestinationDailySpendLimitUpdate::class => \MessageBird\Wire\Normalizer\VoiceDestinationDailySpendLimitUpdateNormalizer::class,
+
+        \MessageBird\Wire\Model\VoiceDestinationDailySpendLimitUpdateLimit::class => \MessageBird\Wire\Normalizer\VoiceDestinationDailySpendLimitUpdateLimitNormalizer::class,
+
+        \MessageBird\Wire\Model\DestinationSetting::class => \MessageBird\Wire\Normalizer\DestinationSettingNormalizer::class,
+
+        \MessageBird\Wire\Model\VoiceDestinationsUpdate::class => \MessageBird\Wire\Normalizer\VoiceDestinationsUpdateNormalizer::class,
+
         \MessageBird\Wire\Model\EsimZone::class => \MessageBird\Wire\Normalizer\EsimZoneNormalizer::class,
 
         \MessageBird\Wire\Model\EsimServiceCapabilities::class => \MessageBird\Wire\Normalizer\EsimServiceCapabilitiesNormalizer::class,
@@ -2788,26 +2808,6 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
         \MessageBird\Wire\Model\VoiceCallTranscript::class => \MessageBird\Wire\Normalizer\VoiceCallTranscriptNormalizer::class,
 
-        \MessageBird\Wire\Model\VoiceDestinationDailySpendLimit::class => \MessageBird\Wire\Normalizer\VoiceDestinationDailySpendLimitNormalizer::class,
-
-        \MessageBird\Wire\Model\VoiceDestinationDailySpendLimitLimit::class => \MessageBird\Wire\Normalizer\VoiceDestinationDailySpendLimitLimitNormalizer::class,
-
-        \MessageBird\Wire\Model\VoiceDestinationDailySpendLimitUsed::class => \MessageBird\Wire\Normalizer\VoiceDestinationDailySpendLimitUsedNormalizer::class,
-
-        \MessageBird\Wire\Model\VoiceDestinationDailySpendLimitRemaining::class => \MessageBird\Wire\Normalizer\VoiceDestinationDailySpendLimitRemainingNormalizer::class,
-
-        \MessageBird\Wire\Model\VoiceDestination::class => \MessageBird\Wire\Normalizer\VoiceDestinationNormalizer::class,
-
-        \MessageBird\Wire\Model\VoiceDestinationList::class => \MessageBird\Wire\Normalizer\VoiceDestinationListNormalizer::class,
-
-        \MessageBird\Wire\Model\VoiceDestinationDailySpendLimitUpdate::class => \MessageBird\Wire\Normalizer\VoiceDestinationDailySpendLimitUpdateNormalizer::class,
-
-        \MessageBird\Wire\Model\VoiceDestinationDailySpendLimitUpdateLimit::class => \MessageBird\Wire\Normalizer\VoiceDestinationDailySpendLimitUpdateLimitNormalizer::class,
-
-        \MessageBird\Wire\Model\DestinationSetting::class => \MessageBird\Wire\Normalizer\DestinationSettingNormalizer::class,
-
-        \MessageBird\Wire\Model\VoiceDestinationsUpdate::class => \MessageBird\Wire\Normalizer\VoiceDestinationsUpdateNormalizer::class,
-
         \MessageBird\Wire\Model\EsimZoneList::class => \MessageBird\Wire\Normalizer\EsimZoneListNormalizer::class,
 
         \MessageBird\Wire\Model\EsimOfferPhone::class => \MessageBird\Wire\Normalizer\EsimOfferPhoneNormalizer::class,
@@ -2825,6 +2825,12 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         \MessageBird\Wire\Model\EsimCountryRequirements::class => \MessageBird\Wire\Normalizer\EsimCountryRequirementsNormalizer::class,
 
         \MessageBird\Wire\Model\EsimOfferRequirements::class => \MessageBird\Wire\Normalizer\EsimOfferRequirementsNormalizer::class,
+
+        \MessageBird\Wire\Model\EsimOrderBatchItem::class => \MessageBird\Wire\Normalizer\EsimOrderBatchItemNormalizer::class,
+
+        \MessageBird\Wire\Model\EsimOrderBatchCreate::class => \MessageBird\Wire\Normalizer\EsimOrderBatchCreateNormalizer::class,
+
+        \MessageBird\Wire\Model\EsimOrderBatch::class => \MessageBird\Wire\Normalizer\EsimOrderBatchNormalizer::class,
 
         \MessageBird\Wire\Model\EsimOrderList::class => \MessageBird\Wire\Normalizer\EsimOrderListNormalizer::class,
 
@@ -4325,6 +4331,16 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \MessageBird\Wire\Model\VoiceSIPUserUpdateRoutingData::class => false,
             \MessageBird\Wire\Model\VoiceSIPUserCredentialIssue::class => false,
             \MessageBird\Wire\Model\VoiceSIPUserCredential::class => false,
+            \MessageBird\Wire\Model\VoiceDestinationDailySpendLimit::class => false,
+            \MessageBird\Wire\Model\VoiceDestinationDailySpendLimitLimit::class => false,
+            \MessageBird\Wire\Model\VoiceDestinationDailySpendLimitUsed::class => false,
+            \MessageBird\Wire\Model\VoiceDestinationDailySpendLimitRemaining::class => false,
+            \MessageBird\Wire\Model\VoiceDestination::class => false,
+            \MessageBird\Wire\Model\VoiceDestinationList::class => false,
+            \MessageBird\Wire\Model\VoiceDestinationDailySpendLimitUpdate::class => false,
+            \MessageBird\Wire\Model\VoiceDestinationDailySpendLimitUpdateLimit::class => false,
+            \MessageBird\Wire\Model\DestinationSetting::class => false,
+            \MessageBird\Wire\Model\VoiceDestinationsUpdate::class => false,
             \MessageBird\Wire\Model\EsimZone::class => false,
             \MessageBird\Wire\Model\EsimServiceCapabilities::class => false,
             \MessageBird\Wire\Model\EsimInstallation::class => false,
@@ -4363,16 +4379,6 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \MessageBird\Wire\Model\CreateVoiceCallRequest::class => false,
             \MessageBird\Wire\Model\VoiceCallTranscriptCue::class => false,
             \MessageBird\Wire\Model\VoiceCallTranscript::class => false,
-            \MessageBird\Wire\Model\VoiceDestinationDailySpendLimit::class => false,
-            \MessageBird\Wire\Model\VoiceDestinationDailySpendLimitLimit::class => false,
-            \MessageBird\Wire\Model\VoiceDestinationDailySpendLimitUsed::class => false,
-            \MessageBird\Wire\Model\VoiceDestinationDailySpendLimitRemaining::class => false,
-            \MessageBird\Wire\Model\VoiceDestination::class => false,
-            \MessageBird\Wire\Model\VoiceDestinationList::class => false,
-            \MessageBird\Wire\Model\VoiceDestinationDailySpendLimitUpdate::class => false,
-            \MessageBird\Wire\Model\VoiceDestinationDailySpendLimitUpdateLimit::class => false,
-            \MessageBird\Wire\Model\DestinationSetting::class => false,
-            \MessageBird\Wire\Model\VoiceDestinationsUpdate::class => false,
             \MessageBird\Wire\Model\EsimZoneList::class => false,
             \MessageBird\Wire\Model\EsimOfferPhone::class => false,
             \MessageBird\Wire\Model\EsimOfferSummary::class => false,
@@ -4382,6 +4388,9 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \MessageBird\Wire\Model\EsimOfferZone::class => false,
             \MessageBird\Wire\Model\EsimCountryRequirements::class => false,
             \MessageBird\Wire\Model\EsimOfferRequirements::class => false,
+            \MessageBird\Wire\Model\EsimOrderBatchItem::class => false,
+            \MessageBird\Wire\Model\EsimOrderBatchCreate::class => false,
+            \MessageBird\Wire\Model\EsimOrderBatch::class => false,
             \MessageBird\Wire\Model\EsimOrderList::class => false,
             \MessageBird\Wire\Model\EsimOrderRecurrence::class => false,
             \MessageBird\Wire\Model\EsimOrderCreate::class => false,

@@ -546,6 +546,8 @@ final class SurfaceConformanceGenTest extends TestCase
             $bird->esim->offers->requirements(...),
             $bird->esim->offers->checkoutOptions(...),
             $bird->esim->offers->recurrence(...),
+            $bird->esim->orders->batches->create(...),
+            $bird->esim->orders->batches->get(...),
             $bird->esim->orders->create(...),
             $bird->esim->orders->list(...),
             $bird->esim->orders->get(...),
@@ -599,7 +601,7 @@ final class SurfaceConformanceGenTest extends TestCase
             $bird->billingWallets->list(...),
         ];
 
-        self::assertCount(577, $surface);
+        self::assertCount(579, $surface);
         self::assertContainsOnlyInstancesOf(\Closure::class, $surface);
     }
 }

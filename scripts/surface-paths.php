@@ -405,6 +405,8 @@ return [
     "/v1/esim/offers/{offer_id}/requirements",
     "/v1/esim/offers/{offer_id}/checkout",
     "/v1/esim/offers/{offer_id}/recurrence",
+    "/v1/esim/order-batches",
+    "/v1/esim/order-batches/{batch_id}",
     "/v1/esim/orders",
     "/v1/esim/orders/{order_id}",
     "/v1/esim/orders/{order_id}/cancel",
