@@ -3,10 +3,10 @@
 namespace MessageBird\Wire\Model;
 
 /**
- * The period every figure in the response covers: whole UTC calendar days,
- * inclusive on both ends. The same window convention the email statistics
- * endpoints use, so figures from the two sources describe the same days and
- * can be combined without adjustment.
+ * The requested range uses whole UTC calendar days, inclusive on both ends.
+ * Matching ranges use the same date boundaries, but each source can report
+ * different days within them. A range ending on a given day does not mean
+ * every source has reported that day.
  */
 class EmailInboxInsightsWindow
 {

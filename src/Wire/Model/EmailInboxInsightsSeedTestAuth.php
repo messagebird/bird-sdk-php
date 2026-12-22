@@ -3,7 +3,7 @@
 namespace MessageBird\Wire\Model;
 
 /**
- * How the tested send authenticated, measured on the seed mail itself rather than on reporting from receivers.
+ * Authentication measured at seed mailboxes for this test. Historical tests from before registration can include multiple sends from a recurring campaign. This status applies only to authentication. Read inbox placement independently. When status is `ok`, a zero rate is measured and a null rate is unknown. Each check can evaluate a different number of messages. The test's `seed_count` does not give those counts. A result other than pass can include a missing verdict, so the remaining percentage does not establish an explicit failure rate.
  */
 class EmailInboxInsightsSeedTestAuth
 {
@@ -16,19 +16,22 @@ class EmailInboxInsightsSeedTestAuth
         return array_key_exists($property, $this->initialized);
     }
     /**
-     * Share of the test's seed mail that passed SPF, as a percentage.
+     * Percentage of recorded SPF results that passed. This count excludes null verdicts but can include explicit missing results. Use only non-null rates with status `ok`. The number of results can differ from `seed_count`.
+     * 
      *
      * @var float|null
      */
     protected $spfPassRatePercent;
     /**
-     * Share of the test's seed mail that passed DKIM, as a percentage.
+     * Percentage of recorded DKIM results that passed. This count excludes null verdicts but can include explicit missing results. Use only non-null rates with status `ok`. The number of results can differ from `seed_count`.
+     * 
      *
      * @var float|null
      */
     protected $dkimPassRatePercent;
     /**
-     * Share of the test's seed mail that passed DMARC alignment, as a percentage.
+     * Percentage of recorded DMARC alignment results that passed. This count excludes null verdicts but can include explicit missing results. Use only non-null rates with status `ok`. The number of results can differ from `seed_count`.
+     * 
      *
      * @var float|null
      */
@@ -53,7 +56,8 @@ class EmailInboxInsightsSeedTestAuth
      */
     protected $status;
     /**
-     * Share of the test's seed mail that passed SPF, as a percentage.
+     * Percentage of recorded SPF results that passed. This count excludes null verdicts but can include explicit missing results. Use only non-null rates with status `ok`. The number of results can differ from `seed_count`.
+     * 
      *
      * @return float|null
      */
@@ -62,7 +66,7 @@ class EmailInboxInsightsSeedTestAuth
         return $this->spfPassRatePercent;
     }
     /**
-     * Share of the test's seed mail that passed SPF, as a percentage.
+     * Percentage of recorded SPF results that passed. This count excludes null verdicts but can include explicit missing results. Use only non-null rates with status `ok`. The number of results can differ from `seed_count`.
      *
      * @param float|null $spfPassRatePercent
      *
@@ -75,7 +79,8 @@ class EmailInboxInsightsSeedTestAuth
         return $this;
     }
     /**
-     * Share of the test's seed mail that passed DKIM, as a percentage.
+     * Percentage of recorded DKIM results that passed. This count excludes null verdicts but can include explicit missing results. Use only non-null rates with status `ok`. The number of results can differ from `seed_count`.
+     * 
      *
      * @return float|null
      */
@@ -84,7 +89,7 @@ class EmailInboxInsightsSeedTestAuth
         return $this->dkimPassRatePercent;
     }
     /**
-     * Share of the test's seed mail that passed DKIM, as a percentage.
+     * Percentage of recorded DKIM results that passed. This count excludes null verdicts but can include explicit missing results. Use only non-null rates with status `ok`. The number of results can differ from `seed_count`.
      *
      * @param float|null $dkimPassRatePercent
      *
@@ -97,7 +102,8 @@ class EmailInboxInsightsSeedTestAuth
         return $this;
     }
     /**
-     * Share of the test's seed mail that passed DMARC alignment, as a percentage.
+     * Percentage of recorded DMARC alignment results that passed. This count excludes null verdicts but can include explicit missing results. Use only non-null rates with status `ok`. The number of results can differ from `seed_count`.
+     * 
      *
      * @return float|null
      */
@@ -106,7 +112,7 @@ class EmailInboxInsightsSeedTestAuth
         return $this->dmarcAlignedRatePercent;
     }
     /**
-     * Share of the test's seed mail that passed DMARC alignment, as a percentage.
+     * Percentage of recorded DMARC alignment results that passed. This count excludes null verdicts but can include explicit missing results. Use only non-null rates with status `ok`. The number of results can differ from `seed_count`.
      *
      * @param float|null $dmarcAlignedRatePercent
      *

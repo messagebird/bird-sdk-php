@@ -65,7 +65,7 @@ class ComplianceSubmission
      */
     protected $verifyingUserId;
     /**
-     * Whether this country's requirements are met. `true` once the submission is approved and every required requirement is approved or marked not applicable. This can remain true when an external verifier requests a correction. Once you submit that correction, it must pass review before this becomes true again, including any optional answers you change.
+     * Whether this country's requirements are met. `true` once the submission is approved and every required requirement is approved or marked not applicable, except provider-required values, which must be approved. This can remain true when an external verifier requests a correction. Once you submit that correction, it must pass review before this becomes true again, including any optional answers you change.
      * 
      *
      * @var bool|null
@@ -296,7 +296,7 @@ class ComplianceSubmission
         return $this;
     }
     /**
-     * Whether this country's requirements are met. `true` once the submission is approved and every required requirement is approved or marked not applicable. This can remain true when an external verifier requests a correction. Once you submit that correction, it must pass review before this becomes true again, including any optional answers you change.
+     * Whether this country's requirements are met. `true` once the submission is approved and every required requirement is approved or marked not applicable, except provider-required values, which must be approved. This can remain true when an external verifier requests a correction. Once you submit that correction, it must pass review before this becomes true again, including any optional answers you change.
      * 
      *
      * @return bool|null
@@ -306,7 +306,7 @@ class ComplianceSubmission
         return $this->satisfied;
     }
     /**
-     * Whether this country's requirements are met. `true` once the submission is approved and every required requirement is approved or marked not applicable. This can remain true when an external verifier requests a correction. Once you submit that correction, it must pass review before this becomes true again, including any optional answers you change.
+     * Whether this country's requirements are met. `true` once the submission is approved and every required requirement is approved or marked not applicable, except provider-required values, which must be approved. This can remain true when an external verifier requests a correction. Once you submit that correction, it must pass review before this becomes true again, including any optional answers you change.
      *
      * @param bool|null $satisfied
      *

@@ -35,7 +35,8 @@ class EmailInboxInsightsSeedTestDetail extends \ArrayObject
      */
     protected $subject;
     /**
-     * When the tested send went out, or null while the test is still awaiting it.
+     * The time the test was detected, or a reporting day represented as midnight UTC when only the date is available. The timestamp does not identify its precision. Display midnight UTC as a UTC date without inferring a send time. Null while the test awaits a send.
+     * 
      *
      * @var \DateTime|null
      */
@@ -74,7 +75,7 @@ class EmailInboxInsightsSeedTestDetail extends \ArrayObject
      */
     protected $providers;
     /**
-     * How the tested send authenticated, measured on the seed mail itself rather than on reporting from receivers.
+     * Authentication measured at seed mailboxes for this test. Historical tests from before registration can include multiple sends from a recurring campaign. This status applies only to authentication. Read inbox placement independently. When status is `ok`, a zero rate is measured and a null rate is unknown. Each check can evaluate a different number of messages. The test's `seed_count` does not give those counts. A result other than pass can include a missing verdict, so the remaining percentage does not establish an explicit failure rate.
      * 
      *
      * @var EmailInboxInsightsSeedTestAuth|null
@@ -134,7 +135,8 @@ class EmailInboxInsightsSeedTestDetail extends \ArrayObject
         return $this;
     }
     /**
-     * When the tested send went out, or null while the test is still awaiting it.
+     * The time the test was detected, or a reporting day represented as midnight UTC when only the date is available. The timestamp does not identify its precision. Display midnight UTC as a UTC date without inferring a send time. Null while the test awaits a send.
+     * 
      *
      * @return \DateTime|null
      */
@@ -143,7 +145,7 @@ class EmailInboxInsightsSeedTestDetail extends \ArrayObject
         return $this->testedAt;
     }
     /**
-     * When the tested send went out, or null while the test is still awaiting it.
+     * The time the test was detected, or a reporting day represented as midnight UTC when only the date is available. The timestamp does not identify its precision. Display midnight UTC as a UTC date without inferring a send time. Null while the test awaits a send.
      *
      * @param \DateTime|null $testedAt
      *
@@ -269,7 +271,7 @@ class EmailInboxInsightsSeedTestDetail extends \ArrayObject
         return $this;
     }
     /**
-     * How the tested send authenticated, measured on the seed mail itself rather than on reporting from receivers.
+     * Authentication measured at seed mailboxes for this test. Historical tests from before registration can include multiple sends from a recurring campaign. This status applies only to authentication. Read inbox placement independently. When status is `ok`, a zero rate is measured and a null rate is unknown. Each check can evaluate a different number of messages. The test's `seed_count` does not give those counts. A result other than pass can include a missing verdict, so the remaining percentage does not establish an explicit failure rate.
      * 
      *
      * @return EmailInboxInsightsSeedTestAuth|null
@@ -279,7 +281,7 @@ class EmailInboxInsightsSeedTestDetail extends \ArrayObject
         return $this->auth;
     }
     /**
-     * How the tested send authenticated, measured on the seed mail itself rather than on reporting from receivers.
+     * Authentication measured at seed mailboxes for this test. Historical tests from before registration can include multiple sends from a recurring campaign. This status applies only to authentication. Read inbox placement independently. When status is `ok`, a zero rate is measured and a null rate is unknown. Each check can evaluate a different number of messages. The test's `seed_count` does not give those counts. A result other than pass can include a missing verdict, so the remaining percentage does not establish an explicit failure rate.
      *
      * @param EmailInboxInsightsSeedTestAuth|null $auth
      *

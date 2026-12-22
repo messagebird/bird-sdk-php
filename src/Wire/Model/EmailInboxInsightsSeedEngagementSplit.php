@@ -16,7 +16,7 @@ class EmailInboxInsightsSeedEngagementSplit
         return array_key_exists($property, $this->initialized);
     }
     /**
-     * One row per provider where both cohorts placed seeds.
+     * One row per measured provider. A provider can have seeds in only one group.
      *
      * @var list<EmailInboxInsightsSeedEngagementSplitRow>|null
      */
@@ -41,7 +41,7 @@ class EmailInboxInsightsSeedEngagementSplit
      */
     protected $status;
     /**
-     * One row per provider where both cohorts placed seeds.
+     * One row per measured provider. A provider can have seeds in only one group.
      *
      * @return list<EmailInboxInsightsSeedEngagementSplitRow>|null
      */
@@ -50,7 +50,7 @@ class EmailInboxInsightsSeedEngagementSplit
         return $this->items;
     }
     /**
-     * One row per provider where both cohorts placed seeds.
+     * One row per measured provider. A provider can have seeds in only one group.
      *
      * @param list<EmailInboxInsightsSeedEngagementSplitRow>|null $items
      *

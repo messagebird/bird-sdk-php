@@ -171,6 +171,13 @@ class SMSMessage
      */
     protected $lastError;
     /**
+     * Fraud risk assessment for an outbound message, frozen when Bird processes the send. Check `status` and `last_error.code` for delivery and enforcement outcomes. Bird currently returns `category: unknown`, `score: -1`, and `reason: null` for every outbound message while fraud scoring rolls out; a cached pre-upgrade idempotency replay can omit `fraud`. Absent on inbound messages.
+     * 
+     *
+     * @var SMSMessageFraud|null
+     */
+    protected $fraud;
+    /**
      * On an outbound message, the country of the recipient's number. On a received message, the country of the sender's number, or of your number that received it when the sender is not a phone number, such as a short code or an alphanumeric sender. The same value as the message's `sms.*` events' `country_code`. Absent when not known.
      * 
      *
@@ -781,6 +788,29 @@ class SMSMessage
     {
         $this->initialized['lastError'] = true;
         $this->lastError = $lastError;
+        return $this;
+    }
+    /**
+     * Fraud risk assessment for an outbound message, frozen when Bird processes the send. Check `status` and `last_error.code` for delivery and enforcement outcomes. Bird currently returns `category: unknown`, `score: -1`, and `reason: null` for every outbound message while fraud scoring rolls out; a cached pre-upgrade idempotency replay can omit `fraud`. Absent on inbound messages.
+     * 
+     *
+     * @return SMSMessageFraud|null
+     */
+    public function getFraud(): ?SMSMessageFraud
+    {
+        return $this->fraud;
+    }
+    /**
+     * Fraud risk assessment for an outbound message, frozen when Bird processes the send. Check `status` and `last_error.code` for delivery and enforcement outcomes. Bird currently returns `category: unknown`, `score: -1`, and `reason: null` for every outbound message while fraud scoring rolls out; a cached pre-upgrade idempotency replay can omit `fraud`. Absent on inbound messages.
+     *
+     * @param SMSMessageFraud|SMSFraud|array|null $fraud
+     *
+     * @return self
+     */
+    public function setFraud($fraud): self
+    {
+        $this->initialized['fraud'] = true;
+        $this->fraud = \MessageBird\Core\ModelWrapper::normalize($fraud, SMSMessageFraud::class);
         return $this;
     }
     /**

@@ -201,6 +201,12 @@ class SMSMessageNormalizer implements DenormalizerInterface, NormalizerInterface
         elseif (\array_key_exists('last_error', $data) && $data['last_error'] === null) {
             $object->setLastError(null);
         }
+        if (\array_key_exists('fraud', $data) && $data['fraud'] !== null) {
+            $object->setFraud($this->denormalizer->denormalize($data['fraud'], \MessageBird\Wire\Model\SMSMessageFraud::class, 'json', $context));
+        }
+        elseif (\array_key_exists('fraud', $data) && $data['fraud'] === null) {
+            $object->setFraud(null);
+        }
         if (\array_key_exists('country_code', $data) && $data['country_code'] !== null) {
             $object->setCountryCode($data['country_code']);
         }

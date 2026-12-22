@@ -87,7 +87,7 @@ class ComplianceRequirementField
      */
     protected $sectionLabel;
     /**
-     * The accepted values, already resolved, when the data type is `enum`. Empty for every other type.
+     * The accepted values, already resolved, when the data type is `enum`. For a restricted `country` field, lists the allowed ISO country codes. An empty list on a `country` field leaves the country picker unrestricted. Empty for other types.
      * 
      *
      * @var list<ComplianceRequirementFieldOption>|null
@@ -163,7 +163,7 @@ class ComplianceRequirementField
      */
     protected $expiresAt;
     /**
-     * Whether you may replace this accepted answer to correct the submission after external verification or update an approved emergency service address. This permission does not change its `state` or `reason`. Submit only answers whose content or attachment identity you change.
+     * Whether you may replace this accepted answer to correct the submission after external verification or update an approved emergency service address. This permission does not change its `state` or `reason`. Submit answers whose content or attachment identity you change. During verifier correction, also include truthful values for answers with `state: not_applicable` and this flag set, even when unchanged. Bird re-reviews required registration details and ignores other unchanged entries. At least one answer must change or need that fresh approval.
      * 
      *
      * @var bool|null
@@ -440,7 +440,7 @@ class ComplianceRequirementField
         return $this;
     }
     /**
-     * The accepted values, already resolved, when the data type is `enum`. Empty for every other type.
+     * The accepted values, already resolved, when the data type is `enum`. For a restricted `country` field, lists the allowed ISO country codes. An empty list on a `country` field leaves the country picker unrestricted. Empty for other types.
      * 
      *
      * @return list<ComplianceRequirementFieldOption>|null
@@ -450,7 +450,7 @@ class ComplianceRequirementField
         return $this->options;
     }
     /**
-     * The accepted values, already resolved, when the data type is `enum`. Empty for every other type.
+     * The accepted values, already resolved, when the data type is `enum`. For a restricted `country` field, lists the allowed ISO country codes. An empty list on a `country` field leaves the country picker unrestricted. Empty for other types.
      *
      * @param list<ComplianceRequirementFieldOption>|null $options
      *
@@ -704,7 +704,7 @@ class ComplianceRequirementField
         return $this;
     }
     /**
-     * Whether you may replace this accepted answer to correct the submission after external verification or update an approved emergency service address. This permission does not change its `state` or `reason`. Submit only answers whose content or attachment identity you change.
+     * Whether you may replace this accepted answer to correct the submission after external verification or update an approved emergency service address. This permission does not change its `state` or `reason`. Submit answers whose content or attachment identity you change. During verifier correction, also include truthful values for answers with `state: not_applicable` and this flag set, even when unchanged. Bird re-reviews required registration details and ignores other unchanged entries. At least one answer must change or need that fresh approval.
      * 
      *
      * @return bool|null
@@ -714,7 +714,7 @@ class ComplianceRequirementField
         return $this->editableForVerifierRepair;
     }
     /**
-     * Whether you may replace this accepted answer to correct the submission after external verification or update an approved emergency service address. This permission does not change its `state` or `reason`. Submit only answers whose content or attachment identity you change.
+     * Whether you may replace this accepted answer to correct the submission after external verification or update an approved emergency service address. This permission does not change its `state` or `reason`. Submit answers whose content or attachment identity you change. During verifier correction, also include truthful values for answers with `state: not_applicable` and this flag set, even when unchanged. Bird re-reviews required registration details and ignores other unchanged entries. At least one answer must change or need that fresh approval.
      *
      * @param bool|null $editableForVerifierRepair
      *

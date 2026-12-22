@@ -3,7 +3,7 @@
 namespace MessageBird\Wire\Model;
 
 /**
- * How one provider treated engaged seeds against dormant ones. A gap means the provider is sorting the same mail differently by how the recipient behaves.
+ * Inbox placement for two groups of seed mailboxes that simulate engaged and dormant recipients at one provider. Check both seed counts alongside the rates. One message can move a small group’s rate sharply. A gap alone cannot tell you why the messages landed in different folders.
  */
 class EmailInboxInsightsSeedEngagementSplitRow
 {
@@ -44,7 +44,7 @@ class EmailInboxInsightsSeedEngagementSplitRow
      */
     protected $dormantInboxRatePercent;
     /**
-     * Engaged inbox rate minus dormant inbox rate, in percentage points. The value can be negative, which means dormant seeds placed better, and is reported as measured rather than floored at zero.
+     * Engaged inbox rate minus dormant inbox rate, in percentage points. A negative value means the dormant group had a higher inbox rate. Zero means the rates were equal. A null value means no comparison was available.
      * 
      *
      * @var float|null
@@ -149,7 +149,7 @@ class EmailInboxInsightsSeedEngagementSplitRow
         return $this;
     }
     /**
-     * Engaged inbox rate minus dormant inbox rate, in percentage points. The value can be negative, which means dormant seeds placed better, and is reported as measured rather than floored at zero.
+     * Engaged inbox rate minus dormant inbox rate, in percentage points. A negative value means the dormant group had a higher inbox rate. Zero means the rates were equal. A null value means no comparison was available.
      * 
      *
      * @return float|null
@@ -159,7 +159,7 @@ class EmailInboxInsightsSeedEngagementSplitRow
         return $this->gapPts;
     }
     /**
-     * Engaged inbox rate minus dormant inbox rate, in percentage points. The value can be negative, which means dormant seeds placed better, and is reported as measured rather than floored at zero.
+     * Engaged inbox rate minus dormant inbox rate, in percentage points. A negative value means the dormant group had a higher inbox rate. Zero means the rates were equal. A null value means no comparison was available.
      *
      * @param float|null $gapPts
      *

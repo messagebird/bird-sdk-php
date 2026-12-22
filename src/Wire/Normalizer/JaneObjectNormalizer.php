@@ -612,6 +612,8 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
         \MessageBird\Wire\Model\SMSError::class => \MessageBird\Wire\Normalizer\SMSErrorNormalizer::class,
 
+        \MessageBird\Wire\Model\SMSFraud::class => \MessageBird\Wire\Normalizer\SMSFraudNormalizer::class,
+
         \MessageBird\Wire\Model\SMSInReplyToMessage::class => \MessageBird\Wire\Normalizer\SMSInReplyToMessageNormalizer::class,
 
         \MessageBird\Wire\Model\SMSMedia::class => \MessageBird\Wire\Normalizer\SMSMediaNormalizer::class,
@@ -621,6 +623,8 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         \MessageBird\Wire\Model\SMSMessageBinary::class => \MessageBird\Wire\Normalizer\SMSMessageBinaryNormalizer::class,
 
         \MessageBird\Wire\Model\SMSMessageOptions::class => \MessageBird\Wire\Normalizer\SMSMessageOptionsNormalizer::class,
+
+        \MessageBird\Wire\Model\SMSMessageFraud::class => \MessageBird\Wire\Normalizer\SMSMessageFraudNormalizer::class,
 
         \MessageBird\Wire\Model\SMSMessageInReplyToMessage::class => \MessageBird\Wire\Normalizer\SMSMessageInReplyToMessageNormalizer::class,
 
@@ -3271,11 +3275,13 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \MessageBird\Wire\Model\MessageCost::class => false,
             \MessageBird\Wire\Model\SMSMessageEffectiveOptions::class => false,
             \MessageBird\Wire\Model\SMSError::class => false,
+            \MessageBird\Wire\Model\SMSFraud::class => false,
             \MessageBird\Wire\Model\SMSInReplyToMessage::class => false,
             \MessageBird\Wire\Model\SMSMedia::class => false,
             \MessageBird\Wire\Model\SMSMessage::class => false,
             \MessageBird\Wire\Model\SMSMessageBinary::class => false,
             \MessageBird\Wire\Model\SMSMessageOptions::class => false,
+            \MessageBird\Wire\Model\SMSMessageFraud::class => false,
             \MessageBird\Wire\Model\SMSMessageInReplyToMessage::class => false,
             \MessageBird\Wire\Model\SMSMessageList::class => false,
             \MessageBird\Wire\Model\SMSSendOptions::class => false,

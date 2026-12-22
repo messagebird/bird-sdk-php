@@ -16,7 +16,8 @@ class EmailInboxInsightsAuthPassRate
         return array_key_exists($property, $this->initialized);
     }
     /**
-     * Share of the domain's measured mail that passed this check, as a percentage.
+     * For `dmarc_rua`, the percentage of messages in aggregate reports where this check passed and the authenticated domain aligned with the From domain. A pass alone is insufficient. For `google_postmaster`, this is the average of the daily rates Google reported for this check. Use only non-null values with status `ok`.
+     * 
      *
      * @var float|null
      */
@@ -29,11 +30,9 @@ class EmailInboxInsightsAuthPassRate
      */
     protected $deltaPts;
     /**
-     * Where this figure comes from. `dmarc_rua` is authoritative aggregate
-     * reporting and covers every sender of the domain, forwarders included;
-     * `google_postmaster` is a fallback covering only mail Google received. It
-     * can differ from the source of the DMARC figures, so surface it per check
-     * rather than once per response.
+     * `dmarc_rua` covers messages in aggregate reports from participating
+     * receivers. `google_postmaster` covers only mail Google received.
+     * Read the source separately for each authentication check.
      * 
      * Null on a check that reports no figure at all, which is what a
      * `not_configured` status means: there is no measurement, so there is no
@@ -63,7 +62,8 @@ class EmailInboxInsightsAuthPassRate
      */
     protected $status;
     /**
-     * Share of the domain's measured mail that passed this check, as a percentage.
+     * For `dmarc_rua`, the percentage of messages in aggregate reports where this check passed and the authenticated domain aligned with the From domain. A pass alone is insufficient. For `google_postmaster`, this is the average of the daily rates Google reported for this check. Use only non-null values with status `ok`.
+     * 
      *
      * @return float|null
      */
@@ -72,7 +72,7 @@ class EmailInboxInsightsAuthPassRate
         return $this->passRatePercent;
     }
     /**
-     * Share of the domain's measured mail that passed this check, as a percentage.
+     * For `dmarc_rua`, the percentage of messages in aggregate reports where this check passed and the authenticated domain aligned with the From domain. A pass alone is insufficient. For `google_postmaster`, this is the average of the daily rates Google reported for this check. Use only non-null values with status `ok`.
      *
      * @param float|null $passRatePercent
      *
@@ -108,11 +108,9 @@ class EmailInboxInsightsAuthPassRate
         return $this;
     }
     /**
-     * Where this figure comes from. `dmarc_rua` is authoritative aggregate
-     * reporting and covers every sender of the domain, forwarders included;
-     * `google_postmaster` is a fallback covering only mail Google received. It
-     * can differ from the source of the DMARC figures, so surface it per check
-     * rather than once per response.
+     * `dmarc_rua` covers messages in aggregate reports from participating
+     * receivers. `google_postmaster` covers only mail Google received.
+     * Read the source separately for each authentication check.
      * 
      * Null on a check that reports no figure at all, which is what a
      * `not_configured` status means: there is no measurement, so there is no
@@ -126,11 +124,9 @@ class EmailInboxInsightsAuthPassRate
         return $this->source;
     }
     /**
-    * Where this figure comes from. `dmarc_rua` is authoritative aggregate
-    reporting and covers every sender of the domain, forwarders included;
-    `google_postmaster` is a fallback covering only mail Google received. It
-    can differ from the source of the DMARC figures, so surface it per check
-    rather than once per response.
+    * `dmarc_rua` covers messages in aggregate reports from participating
+    receivers. `google_postmaster` covers only mail Google received.
+    Read the source separately for each authentication check.
     
     Null on a check that reports no figure at all, which is what a
     `not_configured` status means: there is no measurement, so there is no

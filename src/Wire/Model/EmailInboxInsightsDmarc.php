@@ -16,7 +16,8 @@ class EmailInboxInsightsDmarc
         return array_key_exists($property, $this->initialized);
     }
     /**
-     * Share of the domain's measured mail that passed DMARC alignment, as a percentage.
+     * DMARC alignment rate as a percentage. For `dmarc_rua`, this is the share of messages in aggregate reports that passed DMARC alignment. For `google_postmaster`, this is the average of the daily rates Google reported for this check. Use only non-null values with status `ok`.
+     * 
      *
      * @var float|null
      */
@@ -50,10 +51,9 @@ class EmailInboxInsightsDmarc
      */
     protected $deltaPts;
     /**
-     * Where the DMARC figures come from. `dmarc_rua` is authoritative
-     * aggregate reporting and covers every sender of the domain, forwarders
-     * included; `google_postmaster` is a fallback covering only mail Google
-     * received. The two are not equivalent, so surface which one is shown.
+     * `dmarc_rua` covers messages in aggregate reports from participating
+     * receivers. `google_postmaster` covers only mail Google received.
+     * Read the source separately for each authentication check.
      * 
      * Null when the section reports no figures, which is what a
      * `not_configured` status means for a domain with no aggregate reporting
@@ -83,7 +83,8 @@ class EmailInboxInsightsDmarc
      */
     protected $status;
     /**
-     * Share of the domain's measured mail that passed DMARC alignment, as a percentage.
+     * DMARC alignment rate as a percentage. For `dmarc_rua`, this is the share of messages in aggregate reports that passed DMARC alignment. For `google_postmaster`, this is the average of the daily rates Google reported for this check. Use only non-null values with status `ok`.
+     * 
      *
      * @return float|null
      */
@@ -92,7 +93,7 @@ class EmailInboxInsightsDmarc
         return $this->alignedRatePercent;
     }
     /**
-     * Share of the domain's measured mail that passed DMARC alignment, as a percentage.
+     * DMARC alignment rate as a percentage. For `dmarc_rua`, this is the share of messages in aggregate reports that passed DMARC alignment. For `google_postmaster`, this is the average of the daily rates Google reported for this check. Use only non-null values with status `ok`.
      *
      * @param float|null $alignedRatePercent
      *
@@ -197,10 +198,9 @@ class EmailInboxInsightsDmarc
         return $this;
     }
     /**
-     * Where the DMARC figures come from. `dmarc_rua` is authoritative
-     * aggregate reporting and covers every sender of the domain, forwarders
-     * included; `google_postmaster` is a fallback covering only mail Google
-     * received. The two are not equivalent, so surface which one is shown.
+     * `dmarc_rua` covers messages in aggregate reports from participating
+     * receivers. `google_postmaster` covers only mail Google received.
+     * Read the source separately for each authentication check.
      * 
      * Null when the section reports no figures, which is what a
      * `not_configured` status means for a domain with no aggregate reporting
@@ -214,10 +214,9 @@ class EmailInboxInsightsDmarc
         return $this->source;
     }
     /**
-    * Where the DMARC figures come from. `dmarc_rua` is authoritative
-    aggregate reporting and covers every sender of the domain, forwarders
-    included; `google_postmaster` is a fallback covering only mail Google
-    received. The two are not equivalent, so surface which one is shown.
+    * `dmarc_rua` covers messages in aggregate reports from participating
+    receivers. `google_postmaster` covers only mail Google received.
+    Read the source separately for each authentication check.
     
     Null when the section reports no figures, which is what a
     `not_configured` status means for a domain with no aggregate reporting

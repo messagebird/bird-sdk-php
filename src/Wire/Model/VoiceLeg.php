@@ -82,6 +82,8 @@ class VoiceLeg
      * Also absent on connected legs and legs rejected
      * by the carrier or recipient. For carrier or recipient rejections, see
      * `sip_response_code`; a `6xx` decline gives the leg a `rejected` status.
+     * An absent reason alone does not prove the call reached the carrier,
+     * because we do not publish a reason for every refusal.
      * 
      * Read alongside `route` when present. A number's own configured rejection
      * has no rejection reason; the route records that configuration. An
@@ -422,6 +424,8 @@ class VoiceLeg
      * Also absent on connected legs and legs rejected
      * by the carrier or recipient. For carrier or recipient rejections, see
      * `sip_response_code`; a `6xx` decline gives the leg a `rejected` status.
+     * An absent reason alone does not prove the call reached the carrier,
+     * because we do not publish a reason for every refusal.
      * 
      * Read alongside `route` when present. A number's own configured rejection
      * has no rejection reason; the route records that configuration. An
@@ -441,6 +445,8 @@ class VoiceLeg
     Also absent on connected legs and legs rejected
     by the carrier or recipient. For carrier or recipient rejections, see
     `sip_response_code`; a `6xx` decline gives the leg a `rejected` status.
+    An absent reason alone does not prove the call reached the carrier,
+    because we do not publish a reason for every refusal.
     
     Read alongside `route` when present. A number's own configured rejection
     has no rejection reason; the route records that configuration. An

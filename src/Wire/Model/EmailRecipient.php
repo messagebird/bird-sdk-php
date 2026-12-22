@@ -80,6 +80,8 @@ class EmailRecipient
      * - `recipient_not_allowed`: A recipient was not permitted for this send (for shared
      *   onboarding-domain sends, recipients must be verified workspace members).
      * - `workspace_suspended`: The workspace is suspended, so sending this mail was stopped and it will not be sent after reactivation. Contact Bird support to reactivate the workspace.
+     * - `topic_unsubscribed`: The recipient unsubscribed from this email's topic.
+     * - `topic_not_subscribed`: This email's topic defaults to `unsubscribed`. The recipient has not subscribed to it.
      * 
      *
      * @var string|null
@@ -349,6 +351,8 @@ class EmailRecipient
      * - `recipient_not_allowed`: A recipient was not permitted for this send (for shared
      *   onboarding-domain sends, recipients must be verified workspace members).
      * - `workspace_suspended`: The workspace is suspended, so sending this mail was stopped and it will not be sent after reactivation. Contact Bird support to reactivate the workspace.
+     * - `topic_unsubscribed`: The recipient unsubscribed from this email's topic.
+     * - `topic_not_subscribed`: This email's topic defaults to `unsubscribed`. The recipient has not subscribed to it.
      * 
      *
      * @return string|null
@@ -371,6 +375,8 @@ class EmailRecipient
     - `recipient_not_allowed`: A recipient was not permitted for this send (for shared
      onboarding-domain sends, recipients must be verified workspace members).
     - `workspace_suspended`: The workspace is suspended, so sending this mail was stopped and it will not be sent after reactivation. Contact Bird support to reactivate the workspace.
+    - `topic_unsubscribed`: The recipient unsubscribed from this email's topic.
+    - `topic_not_subscribed`: This email's topic defaults to `unsubscribed`. The recipient has not subscribed to it.
     
     *
     * @param string|null $rejectionReason

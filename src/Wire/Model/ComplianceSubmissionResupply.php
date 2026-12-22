@@ -10,8 +10,10 @@ namespace MessageBird\Wire\Model;
  * 
  * When the requirements response marks an accepted answer as `editable_for_verifier_repair`,
  * you can replace it during an open correction and before its deadline, or update an
- * approved emergency service address. Accepted-answer
- * repairs must change content; unchanged accepted entries are ignored. Rejected, expired,
+ * approved emergency service address. During verifier correction, include truthful values for
+ * answers with `state: not_applicable` and `editable_for_verifier_repair: true`, even when unchanged.
+ * Bird re-reviews values the provider requires and ignores other unchanged entries. At least one
+ * answer must change or need that fresh approval. Rejected, expired,
  * or missing answers follow the ordinary resupply rules, including same-value retries
  * after a grant is withdrawn. Supplied replacements are reviewed again.
  */

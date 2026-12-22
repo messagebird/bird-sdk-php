@@ -35,7 +35,8 @@ class EmailInboxInsightsSeedTestRow extends \ArrayObject
      */
     protected $subject;
     /**
-     * When the tested send went out, or null while the test is still awaiting it.
+     * The time the test was detected, or a reporting day represented as midnight UTC when only the date is available. The timestamp does not identify its precision. Display midnight UTC as a UTC date without inferring a send time. Null while the test awaits a send.
+     * 
      *
      * @var \DateTime|null
      */
@@ -134,7 +135,8 @@ class EmailInboxInsightsSeedTestRow extends \ArrayObject
         return $this;
     }
     /**
-     * When the tested send went out, or null while the test is still awaiting it.
+     * The time the test was detected, or a reporting day represented as midnight UTC when only the date is available. The timestamp does not identify its precision. Display midnight UTC as a UTC date without inferring a send time. Null while the test awaits a send.
+     * 
      *
      * @return \DateTime|null
      */
@@ -143,7 +145,7 @@ class EmailInboxInsightsSeedTestRow extends \ArrayObject
         return $this->testedAt;
     }
     /**
-     * When the tested send went out, or null while the test is still awaiting it.
+     * The time the test was detected, or a reporting day represented as midnight UTC when only the date is available. The timestamp does not identify its precision. Display midnight UTC as a UTC date without inferring a send time. Null while the test awaits a send.
      *
      * @param \DateTime|null $testedAt
      *
