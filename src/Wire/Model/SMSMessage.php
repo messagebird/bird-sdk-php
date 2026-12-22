@@ -171,7 +171,7 @@ class SMSMessage
      */
     protected $lastError;
     /**
-     * Fraud risk assessment for an outbound message, frozen when Bird processes the send. Check `status` and `last_error.code` for delivery and enforcement outcomes. Bird currently returns `category: unknown`, `score: -1`, and `reason: null` for every outbound message while fraud scoring rolls out; a cached pre-upgrade idempotency replay can omit `fraud`. Absent on inbound messages.
+     * Fraud risk assessment for an outbound message, frozen when Bird processes the send. Authentication messages are assessed during processing. Synchronous `202 Accepted` responses and non-authentication messages return `category: unknown`, `score: -1`, and `reason: null`. Check `status` and `last_error.code` for delivery and enforcement outcomes. A cached idempotency replay predating fraud scoring can omit `fraud`. Absent on inbound messages.
      * 
      *
      * @var SMSMessageFraud|null
@@ -791,7 +791,7 @@ class SMSMessage
         return $this;
     }
     /**
-     * Fraud risk assessment for an outbound message, frozen when Bird processes the send. Check `status` and `last_error.code` for delivery and enforcement outcomes. Bird currently returns `category: unknown`, `score: -1`, and `reason: null` for every outbound message while fraud scoring rolls out; a cached pre-upgrade idempotency replay can omit `fraud`. Absent on inbound messages.
+     * Fraud risk assessment for an outbound message, frozen when Bird processes the send. Authentication messages are assessed during processing. Synchronous `202 Accepted` responses and non-authentication messages return `category: unknown`, `score: -1`, and `reason: null`. Check `status` and `last_error.code` for delivery and enforcement outcomes. A cached idempotency replay predating fraud scoring can omit `fraud`. Absent on inbound messages.
      * 
      *
      * @return SMSMessageFraud|null
@@ -801,7 +801,7 @@ class SMSMessage
         return $this->fraud;
     }
     /**
-     * Fraud risk assessment for an outbound message, frozen when Bird processes the send. Check `status` and `last_error.code` for delivery and enforcement outcomes. Bird currently returns `category: unknown`, `score: -1`, and `reason: null` for every outbound message while fraud scoring rolls out; a cached pre-upgrade idempotency replay can omit `fraud`. Absent on inbound messages.
+     * Fraud risk assessment for an outbound message, frozen when Bird processes the send. Authentication messages are assessed during processing. Synchronous `202 Accepted` responses and non-authentication messages return `category: unknown`, `score: -1`, and `reason: null`. Check `status` and `last_error.code` for delivery and enforcement outcomes. A cached idempotency replay predating fraud scoring can omit `fraud`. Absent on inbound messages.
      *
      * @param SMSMessageFraud|SMSFraud|array|null $fraud
      *

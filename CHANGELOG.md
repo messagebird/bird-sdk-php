@@ -2,6 +2,10 @@
 
 All notable changes to `messagebird/sdk` are documented here. Versions are assigned by the surface changeset tooling; do not hand-edit this file.
 
+## 0.158.0
+
+- Seed-test results now include `spam_concentration` when provider measurements are available. It shows which providers account for the most spam placements and how many occurred across the test. If you validate responses against a saved schema that rejects new fields, update it before processing these results.
+
 ## 0.157.0
 
 - Purchase up to 20 new eSIMs in a batch and track each order's outcome. CLI and MCP purchases use one browser confirmation for the batch.

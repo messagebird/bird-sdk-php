@@ -41,6 +41,12 @@ class EmailInboxInsightsSeedTestProviders
      */
     protected $status;
     /**
+     * Where the most seed messages landed in spam in one test, by count.
+     *
+     * @var EmailInboxInsightsSeedSpamConcentration|null
+     */
+    protected $spamConcentration;
+    /**
      * One row per mailbox provider the test placed seeds at.
      *
      * @return list<EmailInboxInsightsSeedTestProvider>|null
@@ -108,6 +114,28 @@ class EmailInboxInsightsSeedTestProviders
     {
         $this->initialized['status'] = true;
         $this->status = $status;
+        return $this;
+    }
+    /**
+     * Where the most seed messages landed in spam in one test, by count.
+     *
+     * @return EmailInboxInsightsSeedSpamConcentration|null
+     */
+    public function getSpamConcentration(): ?EmailInboxInsightsSeedSpamConcentration
+    {
+        return $this->spamConcentration;
+    }
+    /**
+     * Where the most seed messages landed in spam in one test, by count.
+     *
+     * @param EmailInboxInsightsSeedSpamConcentration|null $spamConcentration
+     *
+     * @return self
+     */
+    public function setSpamConcentration(?EmailInboxInsightsSeedSpamConcentration $spamConcentration): self
+    {
+        $this->initialized['spamConcentration'] = true;
+        $this->spamConcentration = $spamConcentration;
         return $this;
     }
 }

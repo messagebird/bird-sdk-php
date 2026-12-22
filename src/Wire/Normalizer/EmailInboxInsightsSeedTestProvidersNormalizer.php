@@ -53,6 +53,12 @@ class EmailInboxInsightsSeedTestProvidersNormalizer implements DenormalizerInter
         elseif (\array_key_exists('status', $data) && $data['status'] === null) {
             $object->setStatus(null);
         }
+        if (\array_key_exists('spam_concentration', $data) && $data['spam_concentration'] !== null) {
+            $object->setSpamConcentration($this->denormalizer->denormalize($data['spam_concentration'], \MessageBird\Wire\Model\EmailInboxInsightsSeedSpamConcentration::class, 'json', $context));
+        }
+        elseif (\array_key_exists('spam_concentration', $data) && $data['spam_concentration'] === null) {
+            $object->setSpamConcentration(null);
+        }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null

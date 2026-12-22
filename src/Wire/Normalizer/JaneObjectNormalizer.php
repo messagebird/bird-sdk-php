@@ -1796,6 +1796,8 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
         \MessageBird\Wire\Model\EmailInboxInsightsSeedTestProvider::class => \MessageBird\Wire\Normalizer\EmailInboxInsightsSeedTestProviderNormalizer::class,
 
+        \MessageBird\Wire\Model\EmailInboxInsightsSeedSpamConcentration::class => \MessageBird\Wire\Normalizer\EmailInboxInsightsSeedSpamConcentrationNormalizer::class,
+
         \MessageBird\Wire\Model\EmailInboxInsightsSeedTestProviders::class => \MessageBird\Wire\Normalizer\EmailInboxInsightsSeedTestProvidersNormalizer::class,
 
         \MessageBird\Wire\Model\EmailInboxInsightsSeedTestAuth::class => \MessageBird\Wire\Normalizer\EmailInboxInsightsSeedTestAuthNormalizer::class,
@@ -2452,6 +2454,10 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
         \MessageBird\Wire\Model\BillingPricingInterval::class => \MessageBird\Wire\Normalizer\BillingPricingIntervalNormalizer::class,
 
+        \MessageBird\Wire\Model\BillingOperatorNetwork::class => \MessageBird\Wire\Normalizer\BillingOperatorNetworkNormalizer::class,
+
+        \MessageBird\Wire\Model\BillingOperatorNetworkList::class => \MessageBird\Wire\Normalizer\BillingOperatorNetworkListNormalizer::class,
+
         \MessageBird\Wire\Model\NumberOwnership::class => \MessageBird\Wire\Normalizer\NumberOwnershipNormalizer::class,
 
         \MessageBird\Wire\Model\NumberPricing::class => \MessageBird\Wire\Normalizer\NumberPricingNormalizer::class,
@@ -2589,10 +2595,6 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         \MessageBird\Wire\Model\BillingWhatsAppCallingInboundRate::class => \MessageBird\Wire\Normalizer\BillingWhatsAppCallingInboundRateNormalizer::class,
 
         \MessageBird\Wire\Model\BillingWhatsAppCallingInboundRateList::class => \MessageBird\Wire\Normalizer\BillingWhatsAppCallingInboundRateListNormalizer::class,
-
-        \MessageBird\Wire\Model\BillingOperatorNetwork::class => \MessageBird\Wire\Normalizer\BillingOperatorNetworkNormalizer::class,
-
-        \MessageBird\Wire\Model\BillingOperatorNetworkList::class => \MessageBird\Wire\Normalizer\BillingOperatorNetworkListNormalizer::class,
 
         \MessageBird\Wire\Model\BillingWalletPaymentUnderReview::class => \MessageBird\Wire\Normalizer\BillingWalletPaymentUnderReviewNormalizer::class,
 
@@ -3873,6 +3875,7 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \MessageBird\Wire\Model\EmailInboxInsightsSeedTestList::class => false,
             \MessageBird\Wire\Model\EmailInboxInsightsGmailCategory::class => false,
             \MessageBird\Wire\Model\EmailInboxInsightsSeedTestProvider::class => false,
+            \MessageBird\Wire\Model\EmailInboxInsightsSeedSpamConcentration::class => false,
             \MessageBird\Wire\Model\EmailInboxInsightsSeedTestProviders::class => false,
             \MessageBird\Wire\Model\EmailInboxInsightsSeedTestAuth::class => false,
             \MessageBird\Wire\Model\EmailInboxInsightsSeedEngagementSplitRow::class => false,
@@ -4201,6 +4204,8 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \MessageBird\Wire\Model\VoiceLegActor::class => false,
             \MessageBird\Wire\Model\VoiceLegMedia::class => false,
             \MessageBird\Wire\Model\BillingPricingInterval::class => false,
+            \MessageBird\Wire\Model\BillingOperatorNetwork::class => false,
+            \MessageBird\Wire\Model\BillingOperatorNetworkList::class => false,
             \MessageBird\Wire\Model\NumberOwnership::class => false,
             \MessageBird\Wire\Model\NumberPricing::class => false,
             \MessageBird\Wire\Model\NumberPricingRecurringPrice::class => false,
@@ -4270,8 +4275,6 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \MessageBird\Wire\Model\BillingWhatsAppCallingOutboundRateList::class => false,
             \MessageBird\Wire\Model\BillingWhatsAppCallingInboundRate::class => false,
             \MessageBird\Wire\Model\BillingWhatsAppCallingInboundRateList::class => false,
-            \MessageBird\Wire\Model\BillingOperatorNetwork::class => false,
-            \MessageBird\Wire\Model\BillingOperatorNetworkList::class => false,
             \MessageBird\Wire\Model\BillingWalletPaymentUnderReview::class => false,
             \MessageBird\Wire\Model\BillingWallet::class => false,
             \MessageBird\Wire\Model\BillingWalletList::class => false,
