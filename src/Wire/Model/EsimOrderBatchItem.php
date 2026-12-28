@@ -3,7 +3,7 @@
 namespace MessageBird\Wire\Model;
 
 /**
- * One new eSIM and its one-time package. Use the accepted checkout price and revision. Top-ups and recurring purchases use their existing individual operations.
+ * One one-time data package for a new or existing eSIM. Set esim_id to top up an existing profile. Use the accepted price and revision. Recurring purchases use their individual operations.
  */
 class EsimOrderBatchItem
 {
@@ -20,6 +20,16 @@ class EsimOrderBatchItem
      */
     protected $offerId;
     /**
+     * @var string|null
+     */
+    protected $esimId;
+    /**
+     * Set to true to accept package validity shortened by the existing eSIM's service period. Without acknowledgment, a shortened top-up rejects the batch before admission.
+     *
+     * @var bool|null
+     */
+    protected $acknowledgeShortenedValidity;
+    /**
      * Accepted offer revision. A changed revision rejects the entire batch before admission.
      *
      * @var int|null
@@ -34,19 +44,19 @@ class EsimOrderBatchItem
      */
     protected $subscriberId;
     /**
-     * Display name for the new eSIM.
+     * Display name for a new eSIM. Ignored for a top-up.
      *
      * @var string|null
      */
     protected $displayName;
     /**
-     * Tags for the new eSIM.
+     * Tags for a new eSIM. Ignored for a top-up.
      *
      * @var list<Tag>|null
      */
     protected $tags;
     /**
-     * Your own key-value data for this eSIM. Maximum 2 KB serialized.
+     * Your own key-value data for this purchase, also copied to a new eSIM. A top-up does not change the existing profile metadata. Maximum 2 KB serialized.
      *
      * @var array<string, mixed>|null
      */
@@ -67,6 +77,46 @@ class EsimOrderBatchItem
     {
         $this->initialized['offerId'] = true;
         $this->offerId = $offerId;
+        return $this;
+    }
+    /**
+     * @return string|null
+     */
+    public function getEsimId(): ?string
+    {
+        return $this->esimId;
+    }
+    /**
+     * @param string|null $esimId
+     *
+     * @return self
+     */
+    public function setEsimId(?string $esimId): self
+    {
+        $this->initialized['esimId'] = true;
+        $this->esimId = $esimId;
+        return $this;
+    }
+    /**
+     * Set to true to accept package validity shortened by the existing eSIM's service period. Without acknowledgment, a shortened top-up rejects the batch before admission.
+     *
+     * @return bool|null
+     */
+    public function getAcknowledgeShortenedValidity(): ?bool
+    {
+        return $this->acknowledgeShortenedValidity;
+    }
+    /**
+     * Set to true to accept package validity shortened by the existing eSIM's service period. Without acknowledgment, a shortened top-up rejects the batch before admission.
+     *
+     * @param bool|null $acknowledgeShortenedValidity
+     *
+     * @return self
+     */
+    public function setAcknowledgeShortenedValidity(?bool $acknowledgeShortenedValidity): self
+    {
+        $this->initialized['acknowledgeShortenedValidity'] = true;
+        $this->acknowledgeShortenedValidity = $acknowledgeShortenedValidity;
         return $this;
     }
     /**
@@ -128,7 +178,7 @@ class EsimOrderBatchItem
         return $this;
     }
     /**
-     * Display name for the new eSIM.
+     * Display name for a new eSIM. Ignored for a top-up.
      *
      * @return string|null
      */
@@ -137,7 +187,7 @@ class EsimOrderBatchItem
         return $this->displayName;
     }
     /**
-     * Display name for the new eSIM.
+     * Display name for a new eSIM. Ignored for a top-up.
      *
      * @param string|null $displayName
      *
@@ -150,7 +200,7 @@ class EsimOrderBatchItem
         return $this;
     }
     /**
-     * Tags for the new eSIM.
+     * Tags for a new eSIM. Ignored for a top-up.
      *
      * @return list<Tag>|null
      */
@@ -159,7 +209,7 @@ class EsimOrderBatchItem
         return $this->tags;
     }
     /**
-     * Tags for the new eSIM.
+     * Tags for a new eSIM. Ignored for a top-up.
      *
      * @param list<Tag>|null $tags
      *
@@ -172,7 +222,7 @@ class EsimOrderBatchItem
         return $this;
     }
     /**
-     * Your own key-value data for this eSIM. Maximum 2 KB serialized.
+     * Your own key-value data for this purchase, also copied to a new eSIM. A top-up does not change the existing profile metadata. Maximum 2 KB serialized.
      *
      * @return array<string, mixed>|null
      */
@@ -181,7 +231,7 @@ class EsimOrderBatchItem
         return $this->metadata;
     }
     /**
-     * Your own key-value data for this eSIM. Maximum 2 KB serialized.
+     * Your own key-value data for this purchase, also copied to a new eSIM. A top-up does not change the existing profile metadata. Maximum 2 KB serialized.
      *
      * @param array<string, mixed>|null $metadata
      *

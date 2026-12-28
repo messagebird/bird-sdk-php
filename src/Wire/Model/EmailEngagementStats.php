@@ -3,7 +3,7 @@
 namespace MessageBird\Wire\Model;
 
 /**
- * Engagement counts and rates for the scope of the containing row (a time bucket, a breakdown dimension, or the whole period). `opens`, `opens_non_prefetched` and `clicks` count distinct engagement events (deduplicated occurrences). The `unique_*` fields count distinct recipients. `unsubscribes` counts distinct unsubscribe events. An event counts in the time bucket when it occurs, even if the message was sent in an earlier bucket. Counts are deduplicated with a scalable approximate counting method, so very large counts are close estimates rather than exact tallies. Each rate divides the counts in this scope and is null when its denominator is zero.
+ * Engagement counts and rates for the scope of the containing row (a time bucket, a breakdown dimension, or the whole period). `opens`, `opens_non_prefetched` and `clicks` count distinct engagement events (deduplicated occurrences). The `unique_*` fields count distinct recipients. `unsubscribes` counts each recipient who unsubscribed once per email. An event counts in the time bucket when it occurs, even if the message was sent in an earlier bucket. Counts are deduplicated with a scalable approximate counting method, so very large counts are close estimates rather than exact tallies. Each rate divides the counts in this scope and is null when its denominator is zero.
  */
 class EmailEngagementStats
 {
@@ -16,7 +16,7 @@ class EmailEngagementStats
         return array_key_exists($property, $this->initialized);
     }
     /**
-     * Distinct open events, counting repeat opens from the same recipient and opens auto-fetched by inbox privacy features (such as Apple Mail Privacy Protection and the Gmail image proxy).
+     * Distinct open events, counting repeat opens from the same recipient and opens auto-fetched by inbox privacy features such as Apple Mail Privacy Protection.
      * 
      *
      * @var int|null
@@ -55,7 +55,7 @@ class EmailEngagementStats
      */
     protected $uniqueClicks;
     /**
-     * Distinct unsubscribe events, recorded via the list-unsubscribe header or the footer link.
+     * Recipients who unsubscribed using their mailbox provider's unsubscribe button or the link in the email. Each recipient counts once per email.
      *
      * @var int|null
      */
@@ -75,14 +75,14 @@ class EmailEngagementStats
      */
     protected $clickRate;
     /**
-     * Unsubscribe events relative to effectively delivered recipients in the same scope, computed as `unsubscribes / delivery.effective_delivered` (`delivery.delivered` on rows without an `effective_delivered` field). Unsubscribes are attributed by event time, so the rate can exceed 1. Null when the denominator is zero.
+     * Recipients who unsubscribed relative to effectively delivered recipients in the same scope, computed as `unsubscribes / delivery.effective_delivered` (`delivery.delivered` on rows without an `effective_delivered` field). Unsubscribes are attributed by event time, so the rate can exceed 1. Null when the denominator is zero.
      * 
      *
      * @var float|null
      */
     protected $unsubscribeRate;
     /**
-     * Distinct open events, counting repeat opens from the same recipient and opens auto-fetched by inbox privacy features (such as Apple Mail Privacy Protection and the Gmail image proxy).
+     * Distinct open events, counting repeat opens from the same recipient and opens auto-fetched by inbox privacy features such as Apple Mail Privacy Protection.
      * 
      *
      * @return int|null
@@ -92,7 +92,7 @@ class EmailEngagementStats
         return $this->opens;
     }
     /**
-     * Distinct open events, counting repeat opens from the same recipient and opens auto-fetched by inbox privacy features (such as Apple Mail Privacy Protection and the Gmail image proxy).
+     * Distinct open events, counting repeat opens from the same recipient and opens auto-fetched by inbox privacy features such as Apple Mail Privacy Protection.
      *
      * @param int|null $opens
      *
@@ -217,7 +217,7 @@ class EmailEngagementStats
         return $this;
     }
     /**
-     * Distinct unsubscribe events, recorded via the list-unsubscribe header or the footer link.
+     * Recipients who unsubscribed using their mailbox provider's unsubscribe button or the link in the email. Each recipient counts once per email.
      *
      * @return int|null
      */
@@ -226,7 +226,7 @@ class EmailEngagementStats
         return $this->unsubscribes;
     }
     /**
-     * Distinct unsubscribe events, recorded via the list-unsubscribe header or the footer link.
+     * Recipients who unsubscribed using their mailbox provider's unsubscribe button or the link in the email. Each recipient counts once per email.
      *
      * @param int|null $unsubscribes
      *
@@ -285,7 +285,7 @@ class EmailEngagementStats
         return $this;
     }
     /**
-     * Unsubscribe events relative to effectively delivered recipients in the same scope, computed as `unsubscribes / delivery.effective_delivered` (`delivery.delivered` on rows without an `effective_delivered` field). Unsubscribes are attributed by event time, so the rate can exceed 1. Null when the denominator is zero.
+     * Recipients who unsubscribed relative to effectively delivered recipients in the same scope, computed as `unsubscribes / delivery.effective_delivered` (`delivery.delivered` on rows without an `effective_delivered` field). Unsubscribes are attributed by event time, so the rate can exceed 1. Null when the denominator is zero.
      * 
      *
      * @return float|null
@@ -295,7 +295,7 @@ class EmailEngagementStats
         return $this->unsubscribeRate;
     }
     /**
-     * Unsubscribe events relative to effectively delivered recipients in the same scope, computed as `unsubscribes / delivery.effective_delivered` (`delivery.delivered` on rows without an `effective_delivered` field). Unsubscribes are attributed by event time, so the rate can exceed 1. Null when the denominator is zero.
+     * Recipients who unsubscribed relative to effectively delivered recipients in the same scope, computed as `unsubscribes / delivery.effective_delivered` (`delivery.delivered` on rows without an `effective_delivered` field). Unsubscribes are attributed by event time, so the rate can exceed 1. Null when the denominator is zero.
      *
      * @param float|null $unsubscribeRate
      *

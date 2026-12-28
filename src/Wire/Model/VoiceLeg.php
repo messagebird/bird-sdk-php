@@ -164,7 +164,7 @@ class VoiceLeg
      */
     protected $media;
     /**
-     * The rated Voice charges for a leg, split into their components. For Flash calling (coming soon), this covers only network usage and excludes the verification attempt fee. A Flash leg that rang without an answer has a total of zero and a null `outbound_amount` because there was no connected usage to charge. The Verify attempt cost includes both charges.
+     * The Voice charges for a rated leg, split by component. For Flash Call, this cost covers connected usage and excludes the verification attempt fee. If the call rang without an answer, the total is zero and `outbound_amount` is null. In the Dashboard, open the verification in Verify to see the combined charge under **Recorded cost** when available. Organization billing users can check posted wallet debits in **Billing and payments** > **Spend**.
      * 
      *
      * @var VoiceLegCost|null
@@ -722,7 +722,7 @@ class VoiceLeg
         return $this;
     }
     /**
-     * The rated Voice charges for a leg, split into their components. For Flash calling (coming soon), this covers only network usage and excludes the verification attempt fee. A Flash leg that rang without an answer has a total of zero and a null `outbound_amount` because there was no connected usage to charge. The Verify attempt cost includes both charges.
+     * The Voice charges for a rated leg, split by component. For Flash Call, this cost covers connected usage and excludes the verification attempt fee. If the call rang without an answer, the total is zero and `outbound_amount` is null. In the Dashboard, open the verification in Verify to see the combined charge under **Recorded cost** when available. Organization billing users can check posted wallet debits in **Billing and payments** > **Spend**.
      * 
      *
      * @return VoiceLegCost|null
@@ -732,7 +732,7 @@ class VoiceLeg
         return $this->cost;
     }
     /**
-     * The rated Voice charges for a leg, split into their components. For Flash calling (coming soon), this covers only network usage and excludes the verification attempt fee. A Flash leg that rang without an answer has a total of zero and a null `outbound_amount` because there was no connected usage to charge. The Verify attempt cost includes both charges.
+     * The Voice charges for a rated leg, split by component. For Flash Call, this cost covers connected usage and excludes the verification attempt fee. If the call rang without an answer, the total is zero and `outbound_amount` is null. In the Dashboard, open the verification in Verify to see the combined charge under **Recorded cost** when available. Organization billing users can check posted wallet debits in **Billing and payments** > **Spend**.
      *
      * @param VoiceLegCost|null $cost
      *

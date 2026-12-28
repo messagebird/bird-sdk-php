@@ -3,7 +3,7 @@
 namespace MessageBird\Wire\Model;
 
 /**
- * Purchase one-time packages for up to 20 new eSIMs in one confirmed request. Each entry creates a separate order, including repeated identical entries.
+ * Purchase up to 20 one-time packages for new or existing eSIMs in one confirmed request. Each entry creates a separate order, including repeated identical entries.
  */
 class EsimOrderBatchCreate
 {

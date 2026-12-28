@@ -16,7 +16,7 @@ class EmailEngagementCounts
         return array_key_exists($property, $this->initialized);
     }
     /**
-     * Distinct open events, counting repeat opens from the same recipient and opens auto-fetched by inbox privacy features (such as Apple Mail Privacy Protection and the Gmail image proxy).
+     * Distinct open events, counting repeat opens from the same recipient and opens auto-fetched by inbox privacy features such as Apple Mail Privacy Protection.
      * 
      *
      * @var int|null
@@ -54,7 +54,7 @@ class EmailEngagementCounts
      */
     protected $uniqueClicks;
     /**
-     * Distinct open events, counting repeat opens from the same recipient and opens auto-fetched by inbox privacy features (such as Apple Mail Privacy Protection and the Gmail image proxy).
+     * Distinct open events, counting repeat opens from the same recipient and opens auto-fetched by inbox privacy features such as Apple Mail Privacy Protection.
      * 
      *
      * @return int|null
@@ -64,7 +64,7 @@ class EmailEngagementCounts
         return $this->opens;
     }
     /**
-     * Distinct open events, counting repeat opens from the same recipient and opens auto-fetched by inbox privacy features (such as Apple Mail Privacy Protection and the Gmail image proxy).
+     * Distinct open events, counting repeat opens from the same recipient and opens auto-fetched by inbox privacy features such as Apple Mail Privacy Protection.
      *
      * @param int|null $opens
      *

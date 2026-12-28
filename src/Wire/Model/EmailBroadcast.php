@@ -195,7 +195,7 @@ class EmailBroadcast
      */
     protected $sendingIps;
     /**
-     * How many distinct recipients opened the message at least once, excluding opens auto-fetched by inbox privacy features (such as Apple Mail Privacy Protection and the Gmail image proxy). A recipient who opened several times, or whose inbox prefetched the message, counts once. Absent when `sent_count` is.
+     * How many distinct recipients opened the message at least once, excluding opens auto-fetched by inbox privacy features such as Apple Mail Privacy Protection. Gmail image proxy opens happen when the message is opened, so they count. Opens identified as Gmail prefetching images before the message is displayed do not. A recipient with at least one open that was not auto-fetched counts once, however many times they opened. A recipient whose only opens were auto-fetched is not counted. Absent when `sent_count` is.
      *
      * @var int|null
      */
@@ -894,7 +894,7 @@ class EmailBroadcast
         return $this;
     }
     /**
-     * How many distinct recipients opened the message at least once, excluding opens auto-fetched by inbox privacy features (such as Apple Mail Privacy Protection and the Gmail image proxy). A recipient who opened several times, or whose inbox prefetched the message, counts once. Absent when `sent_count` is.
+     * How many distinct recipients opened the message at least once, excluding opens auto-fetched by inbox privacy features such as Apple Mail Privacy Protection. Gmail image proxy opens happen when the message is opened, so they count. Opens identified as Gmail prefetching images before the message is displayed do not. A recipient with at least one open that was not auto-fetched counts once, however many times they opened. A recipient whose only opens were auto-fetched is not counted. Absent when `sent_count` is.
      *
      * @return int|null
      */
@@ -903,7 +903,7 @@ class EmailBroadcast
         return $this->uniqueOpensNonPrefetched;
     }
     /**
-     * How many distinct recipients opened the message at least once, excluding opens auto-fetched by inbox privacy features (such as Apple Mail Privacy Protection and the Gmail image proxy). A recipient who opened several times, or whose inbox prefetched the message, counts once. Absent when `sent_count` is.
+     * How many distinct recipients opened the message at least once, excluding opens auto-fetched by inbox privacy features such as Apple Mail Privacy Protection. Gmail image proxy opens happen when the message is opened, so they count. Opens identified as Gmail prefetching images before the message is displayed do not. A recipient with at least one open that was not auto-fetched counts once, however many times they opened. A recipient whose only opens were auto-fetched is not counted. Absent when `sent_count` is.
      *
      * @param int|null $uniqueOpensNonPrefetched
      *

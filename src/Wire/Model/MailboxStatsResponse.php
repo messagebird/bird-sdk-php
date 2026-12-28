@@ -23,7 +23,7 @@ class MailboxStatsResponse
      */
     protected $period;
     /**
-     * Single-row aggregate of the mailbox's email activity across the full requested period. Counts use each field's message, recipient, or event identity across the whole window. Repeat opens, clicks, and unsubscribes from the same recipient contribute as separate events; unique engagement fields count distinct recipients. Adding per-bucket distinct counts can overstate the summary. Latency percentiles are computed across the whole period. Rates are `null` when their denominator is zero.
+     * Single-row aggregate of the mailbox's email activity across the full requested period. Counts use each field's message, recipient, or event identity across the whole window. Repeat opens and clicks from the same recipient count as separate events. Unique engagement fields count distinct recipients, and `unsubscribes` counts each recipient once per email. Adding per-bucket distinct counts can overstate the summary. Latency percentiles are computed across the whole period. Rates are `null` when their denominator is zero.
      * 
      *
      * @var MailboxStatsSummary|null
@@ -59,7 +59,7 @@ class MailboxStatsResponse
         return $this;
     }
     /**
-     * Single-row aggregate of the mailbox's email activity across the full requested period. Counts use each field's message, recipient, or event identity across the whole window. Repeat opens, clicks, and unsubscribes from the same recipient contribute as separate events; unique engagement fields count distinct recipients. Adding per-bucket distinct counts can overstate the summary. Latency percentiles are computed across the whole period. Rates are `null` when their denominator is zero.
+     * Single-row aggregate of the mailbox's email activity across the full requested period. Counts use each field's message, recipient, or event identity across the whole window. Repeat opens and clicks from the same recipient count as separate events. Unique engagement fields count distinct recipients, and `unsubscribes` counts each recipient once per email. Adding per-bucket distinct counts can overstate the summary. Latency percentiles are computed across the whole period. Rates are `null` when their denominator is zero.
      * 
      *
      * @return MailboxStatsSummary|null
@@ -69,7 +69,7 @@ class MailboxStatsResponse
         return $this->summary;
     }
     /**
-     * Single-row aggregate of the mailbox's email activity across the full requested period. Counts use each field's message, recipient, or event identity across the whole window. Repeat opens, clicks, and unsubscribes from the same recipient contribute as separate events; unique engagement fields count distinct recipients. Adding per-bucket distinct counts can overstate the summary. Latency percentiles are computed across the whole period. Rates are `null` when their denominator is zero.
+     * Single-row aggregate of the mailbox's email activity across the full requested period. Counts use each field's message, recipient, or event identity across the whole window. Repeat opens and clicks from the same recipient count as separate events. Unique engagement fields count distinct recipients, and `unsubscribes` counts each recipient once per email. Adding per-bucket distinct counts can overstate the summary. Latency percentiles are computed across the whole period. Rates are `null` when their denominator is zero.
      *
      * @param MailboxStatsSummary|null $summary
      *

@@ -3,7 +3,7 @@
 namespace MessageBird\Wire\Model;
 
 /**
- * Which Gmail tab the test's Gmail seeds mostly landed under.
+ * The most common Gmail category among messages with category data.
  */
 class EmailInboxInsightsGmailCategory
 {
@@ -28,7 +28,8 @@ class EmailInboxInsightsGmailCategory
      */
     protected $category;
     /**
-     * Share of the test's Gmail seeds that landed under this tab, as a percentage.
+     * Percentage of Gmail messages with category data in this category, across inbox and spam. A null value means the share is unavailable.
+     * 
      *
      * @var float|null
      */
@@ -68,7 +69,8 @@ class EmailInboxInsightsGmailCategory
         return $this;
     }
     /**
-     * Share of the test's Gmail seeds that landed under this tab, as a percentage.
+     * Percentage of Gmail messages with category data in this category, across inbox and spam. A null value means the share is unavailable.
+     * 
      *
      * @return float|null
      */
@@ -77,7 +79,7 @@ class EmailInboxInsightsGmailCategory
         return $this->sharePercent;
     }
     /**
-     * Share of the test's Gmail seeds that landed under this tab, as a percentage.
+     * Percentage of Gmail messages with category data in this category, across inbox and spam. A null value means the share is unavailable.
      *
      * @param float|null $sharePercent
      *

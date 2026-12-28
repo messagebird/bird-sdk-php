@@ -62,7 +62,7 @@ class EmailInboxInsightsSeedTestProvider
      */
     protected $totalSeeds;
     /**
-     * Which Gmail tab the test's Gmail seeds mostly landed under.
+     * The most common Gmail category among messages with category data.
      *
      * @var EmailInboxInsightsGmailCategory|null
      */
@@ -220,7 +220,7 @@ class EmailInboxInsightsSeedTestProvider
         return $this;
     }
     /**
-     * Which Gmail tab the test's Gmail seeds mostly landed under.
+     * The most common Gmail category among messages with category data.
      *
      * @return EmailInboxInsightsGmailCategory|null
      */
@@ -229,7 +229,7 @@ class EmailInboxInsightsSeedTestProvider
         return $this->gmailCategory;
     }
     /**
-     * Which Gmail tab the test's Gmail seeds mostly landed under.
+     * The most common Gmail category among messages with category data.
      *
      * @param EmailInboxInsightsGmailCategory|null $gmailCategory
      *

@@ -37,11 +37,26 @@ class EsimOrderBatchItemNormalizer implements DenormalizerInterface, NormalizerI
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
+        if (\array_key_exists('acknowledge_shortened_validity', $data) && \is_int($data['acknowledge_shortened_validity'])) {
+            $data['acknowledge_shortened_validity'] = (bool) $data['acknowledge_shortened_validity'];
+        }
         if (\array_key_exists('offer_id', $data) && $data['offer_id'] !== null) {
             $object->setOfferId($data['offer_id']);
         }
         elseif (\array_key_exists('offer_id', $data) && $data['offer_id'] === null) {
             $object->setOfferId(null);
+        }
+        if (\array_key_exists('esim_id', $data) && $data['esim_id'] !== null) {
+            $object->setEsimId($data['esim_id']);
+        }
+        elseif (\array_key_exists('esim_id', $data) && $data['esim_id'] === null) {
+            $object->setEsimId(null);
+        }
+        if (\array_key_exists('acknowledge_shortened_validity', $data) && $data['acknowledge_shortened_validity'] !== null) {
+            $object->setAcknowledgeShortenedValidity($data['acknowledge_shortened_validity']);
+        }
+        elseif (\array_key_exists('acknowledge_shortened_validity', $data) && $data['acknowledge_shortened_validity'] === null) {
+            $object->setAcknowledgeShortenedValidity(null);
         }
         if (\array_key_exists('offer_revision', $data) && $data['offer_revision'] !== null) {
             $object->setOfferRevision($data['offer_revision']);
@@ -96,6 +111,12 @@ class EsimOrderBatchItemNormalizer implements DenormalizerInterface, NormalizerI
             throw new \MessageBird\Exception\RequestValidationException('required field EsimOrderBatchItem.offer_id missing');
         }
         $dataArray['offer_id'] = $data->getOfferId();
+        if ($data->isInitialized('esimId') && null !== $data->getEsimId()) {
+            $dataArray['esim_id'] = $data->getEsimId();
+        }
+        if ($data->isInitialized('acknowledgeShortenedValidity') && null !== $data->getAcknowledgeShortenedValidity()) {
+            $dataArray['acknowledge_shortened_validity'] = $data->getAcknowledgeShortenedValidity();
+        }
         if (!$data->isInitialized('offerRevision')) {
             throw new \MessageBird\Exception\RequestValidationException('required field EsimOrderBatchItem.offer_revision missing');
         }

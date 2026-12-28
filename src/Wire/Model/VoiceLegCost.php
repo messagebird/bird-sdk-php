@@ -3,7 +3,7 @@
 namespace MessageBird\Wire\Model;
 
 /**
- * The rated Voice charges for a leg, split into their components. For Flash calling (coming soon), this covers only network usage and excludes the verification attempt fee. A Flash leg that rang without an answer has a total of zero and a null `outbound_amount` because there was no connected usage to charge. The Verify attempt cost includes both charges.
+ * The Voice charges for a rated leg, split by component. For Flash Call, this cost covers connected usage and excludes the verification attempt fee. If the call rang without an answer, the total is zero and `outbound_amount` is null. In the Dashboard, open the verification in Verify to see the combined charge under **Recorded cost** when available. Organization billing users can check posted wallet debits in **Billing and payments** > **Spend**.
  */
 class VoiceLegCost
 {
@@ -16,7 +16,7 @@ class VoiceLegCost
         return array_key_exists($property, $this->initialized);
     }
     /**
-     * Sum of the Voice components below, as a decimal string. Net of tax, which applies to your wallet balance rather than to an individual charge. For Flash calling (coming soon), this excludes the verification attempt fee and can be `0.000000` for a rated, unanswered leg.
+     * Sum of the Voice charges before tax, as a decimal string. Bird adds any applicable tax to each wallet debit. For Flash Call, this total can be `0.000000` even when you pay an attempt fee because Voice excludes that fee.
      * 
      *
      * @var string|null
@@ -64,7 +64,7 @@ class VoiceLegCost
      */
     protected $transcriptionAmount;
     /**
-     * Sum of the Voice components below, as a decimal string. Net of tax, which applies to your wallet balance rather than to an individual charge. For Flash calling (coming soon), this excludes the verification attempt fee and can be `0.000000` for a rated, unanswered leg.
+     * Sum of the Voice charges before tax, as a decimal string. Bird adds any applicable tax to each wallet debit. For Flash Call, this total can be `0.000000` even when you pay an attempt fee because Voice excludes that fee.
      * 
      *
      * @return string|null
@@ -74,7 +74,7 @@ class VoiceLegCost
         return $this->amount;
     }
     /**
-     * Sum of the Voice components below, as a decimal string. Net of tax, which applies to your wallet balance rather than to an individual charge. For Flash calling (coming soon), this excludes the verification attempt fee and can be `0.000000` for a rated, unanswered leg.
+     * Sum of the Voice charges before tax, as a decimal string. Bird adds any applicable tax to each wallet debit. For Flash Call, this total can be `0.000000` even when you pay an attempt fee because Voice excludes that fee.
      *
      * @param string|null $amount
      *

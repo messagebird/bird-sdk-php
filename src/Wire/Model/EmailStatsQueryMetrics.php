@@ -118,7 +118,7 @@ class EmailStatsQueryMetrics
      */
     protected $clicks;
     /**
-     * Distinct unsubscribe events.
+     * Recipients who unsubscribed, counted once per email.
      *
      * @var int|null
      */
@@ -202,7 +202,7 @@ class EmailStatsQueryMetrics
      */
     protected $clickRate;
     /**
-     * Ratio of `unsubscribes / effective_delivered`, using distinct unsubscribe events as the numerator. Uncapped and can exceed 1. Null when `effective_delivered` is zero.
+     * Ratio of `unsubscribes / effective_delivered`. Uncapped and can exceed 1. Null when `effective_delivered` is zero.
      *
      * @var float|null
      */
@@ -624,7 +624,7 @@ class EmailStatsQueryMetrics
         return $this;
     }
     /**
-     * Distinct unsubscribe events.
+     * Recipients who unsubscribed, counted once per email.
      *
      * @return int|null
      */
@@ -633,7 +633,7 @@ class EmailStatsQueryMetrics
         return $this->unsubscribes;
     }
     /**
-     * Distinct unsubscribe events.
+     * Recipients who unsubscribed, counted once per email.
      *
      * @param int|null $unsubscribes
      *
@@ -932,7 +932,7 @@ class EmailStatsQueryMetrics
         return $this;
     }
     /**
-     * Ratio of `unsubscribes / effective_delivered`, using distinct unsubscribe events as the numerator. Uncapped and can exceed 1. Null when `effective_delivered` is zero.
+     * Ratio of `unsubscribes / effective_delivered`. Uncapped and can exceed 1. Null when `effective_delivered` is zero.
      *
      * @return float|null
      */
@@ -941,7 +941,7 @@ class EmailStatsQueryMetrics
         return $this->unsubscribeRate;
     }
     /**
-     * Ratio of `unsubscribes / effective_delivered`, using distinct unsubscribe events as the numerator. Uncapped and can exceed 1. Null when `effective_delivered` is zero.
+     * Ratio of `unsubscribes / effective_delivered`. Uncapped and can exceed 1. Null when `effective_delivered` is zero.
      *
      * @param float|null $unsubscribeRate
      *

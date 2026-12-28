@@ -133,7 +133,7 @@ class EmailEvent
      */
     protected $mailboxProviderRegion;
     /**
-     * True when the open was auto-fetched by an inbox privacy feature (Apple Mail Privacy Protection, the Gmail image proxy) rather than a person actually opening the message. Use it to calculate open rate accurately. Present on `email.opened` events only.
+     * True when an inbox privacy feature such as Apple Mail Privacy Protection fetched the tracking pixel automatically rather than a person opening the message. Gmail usually loads images through its image proxy when the message is opened, and those opens report false. Gmail can also prefetch images before the message is displayed, and those opens report true when identified. Present on `email.opened` events only, and absent when the open was not classified; the `email.opened` webhook sends null for the same open. Skipping opens where this is true excludes known automated fetches only: an open without this field passes that filter, and false does not prove a person opened the message. To match Bird's open rate, drop opens where this is true, then count distinct recipients.
      * 
      *
      * @var bool|null
@@ -534,7 +534,7 @@ class EmailEvent
         return $this;
     }
     /**
-     * True when the open was auto-fetched by an inbox privacy feature (Apple Mail Privacy Protection, the Gmail image proxy) rather than a person actually opening the message. Use it to calculate open rate accurately. Present on `email.opened` events only.
+     * True when an inbox privacy feature such as Apple Mail Privacy Protection fetched the tracking pixel automatically rather than a person opening the message. Gmail usually loads images through its image proxy when the message is opened, and those opens report false. Gmail can also prefetch images before the message is displayed, and those opens report true when identified. Present on `email.opened` events only, and absent when the open was not classified; the `email.opened` webhook sends null for the same open. Skipping opens where this is true excludes known automated fetches only: an open without this field passes that filter, and false does not prove a person opened the message. To match Bird's open rate, drop opens where this is true, then count distinct recipients.
      * 
      *
      * @return bool|null
@@ -544,7 +544,7 @@ class EmailEvent
         return $this->isPrefetched;
     }
     /**
-     * True when the open was auto-fetched by an inbox privacy feature (Apple Mail Privacy Protection, the Gmail image proxy) rather than a person actually opening the message. Use it to calculate open rate accurately. Present on `email.opened` events only.
+     * True when an inbox privacy feature such as Apple Mail Privacy Protection fetched the tracking pixel automatically rather than a person opening the message. Gmail usually loads images through its image proxy when the message is opened, and those opens report false. Gmail can also prefetch images before the message is displayed, and those opens report true when identified. Present on `email.opened` events only, and absent when the open was not classified; the `email.opened` webhook sends null for the same open. Skipping opens where this is true excludes known automated fetches only: an open without this field passes that filter, and false does not prove a person opened the message. To match Bird's open rate, drop opens where this is true, then count distinct recipients.
      *
      * @param bool|null $isPrefetched
      *
