@@ -2,6 +2,11 @@
 
 All notable changes to `messagebird/sdk` are documented here. Versions are assigned by the surface changeset tooling; do not hand-edit this file.
 
+## 0.160.0
+
+- `voice.calls.create` also accepts WhatsApp addresses: write both `from` and `to` as `wa+<E.164>`, such as `wa+447700900123`, to place a WhatsApp call. Phone calls need no change.
+- Voice call reads, call and leg transcripts, and leg recording media can return `whatsapp` as a party's `endpoint.type`, for the WhatsApp user on a WhatsApp call.
+
 ## 0.159.1
 
 - Clarify on `ownership_registration_required` that ownership paperwork must be approved before a number can make or receive calls or send SMS.

@@ -13,13 +13,13 @@ class CreateVoiceCallRequest
         return array_key_exists($property, $this->initialized);
     }
     /**
-     * Canonical E.164 phone number, with a leading plus sign and four to fifteen digits.
+     * A phone number in E.164 form, such as `+12025550100`, or a WhatsApp number written as `wa` followed by its E.164 form, such as `wa+12025550100`.
      *
      * @var string|null
      */
     protected $from;
     /**
-     * Canonical E.164 phone number, with a leading plus sign and four to fifteen digits.
+     * A phone number in E.164 form, such as `+12025550100`, or a WhatsApp number written as `wa` followed by its E.164 form, such as `wa+12025550100`.
      *
      * @var string|null
      */
@@ -37,7 +37,7 @@ class CreateVoiceCallRequest
      */
     protected $sequence;
     /**
-     * Canonical E.164 phone number, with a leading plus sign and four to fifteen digits.
+     * A phone number in E.164 form, such as `+12025550100`, or a WhatsApp number written as `wa` followed by its E.164 form, such as `wa+12025550100`.
      *
      * @return string|null
      */
@@ -46,7 +46,7 @@ class CreateVoiceCallRequest
         return $this->from;
     }
     /**
-     * Canonical E.164 phone number, with a leading plus sign and four to fifteen digits.
+     * A phone number in E.164 form, such as `+12025550100`, or a WhatsApp number written as `wa` followed by its E.164 form, such as `wa+12025550100`.
      *
      * @param string|null $from
      *
@@ -59,7 +59,7 @@ class CreateVoiceCallRequest
         return $this;
     }
     /**
-     * Canonical E.164 phone number, with a leading plus sign and four to fifteen digits.
+     * A phone number in E.164 form, such as `+12025550100`, or a WhatsApp number written as `wa` followed by its E.164 form, such as `wa+12025550100`.
      *
      * @return string|null
      */
@@ -68,7 +68,7 @@ class CreateVoiceCallRequest
         return $this->to;
     }
     /**
-     * Canonical E.164 phone number, with a leading plus sign and four to fifteen digits.
+     * A phone number in E.164 form, such as `+12025550100`, or a WhatsApp number written as `wa` followed by its E.164 form, such as `wa+12025550100`.
      *
      * @param string|null $to
      *
