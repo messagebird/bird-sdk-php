@@ -307,6 +307,22 @@ class EmailBroadcastNormalizer implements DenormalizerInterface, NormalizerInter
         elseif (\array_key_exists('brand_id', $data) && $data['brand_id'] === null) {
             $object->setBrandId(null);
         }
+        if (\array_key_exists('topic_id', $data) && $data['topic_id'] !== null) {
+            $object->setTopicId($data['topic_id']);
+        }
+        elseif (\array_key_exists('topic_id', $data) && $data['topic_id'] === null) {
+            $object->setTopicId(null);
+        }
+        if (\array_key_exists('skip_counts', $data) && $data['skip_counts'] !== null) {
+            $values_6 = new \ArrayObject([], \ArrayObject::ARRAY_AS_PROPS);
+            foreach ($data['skip_counts'] as $key_2 => $value_6) {
+                $values_6[$key_2] = $value_6;
+            }
+            $object->setSkipCounts($values_6);
+        }
+        elseif (\array_key_exists('skip_counts', $data) && $data['skip_counts'] === null) {
+            $object->setSkipCounts(null);
+        }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null

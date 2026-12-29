@@ -26,7 +26,7 @@ class WhatsAppBusinessAccount
      */
     protected $waba;
     /**
-     * The account's name, as WhatsApp reports it.
+     * The account's display name as WhatsApp reports it, or a fallback label derived from its active connected phone number when WhatsApp has not reported one.
      *
      * @var string|null
      */
@@ -152,7 +152,7 @@ class WhatsAppBusinessAccount
         return $this;
     }
     /**
-     * The account's name, as WhatsApp reports it.
+     * The account's display name as WhatsApp reports it, or a fallback label derived from its active connected phone number when WhatsApp has not reported one.
      *
      * @return string|null
      */
@@ -161,7 +161,7 @@ class WhatsAppBusinessAccount
         return $this->name;
     }
     /**
-     * The account's name, as WhatsApp reports it.
+     * The account's display name as WhatsApp reports it, or a fallback label derived from its active connected phone number when WhatsApp has not reported one.
      *
      * @param string|null $name
      *

@@ -67,6 +67,7 @@ final class Email extends EmailBase
      * @param array<string, mixed>|null                                 $parameters inline {{ … }} personalization variables
      * @param list<EmailAttachment>|null                                $attachments
      * @param string|Omit|null                                          $brandId Brand selection; omitted or null selects the workspace default Brand
+     * @param string|Omit|null                                          $topicId Email topic selection for marketing emails
      */
     public function send(
         string|array|EmailAddress|null $from = null,
@@ -92,6 +93,7 @@ final class Email extends EmailBase
         ?\DateTimeInterface $scheduledAt = null,
         ?RequestOptions $options = null,
         string|Omit|null $brandId = Omit::Value,
+        string|Omit|null $topicId = Omit::Value,
     ): EmailMessage {
         $defaults = $this->client->emailDefaults;
         if ($defaults !== null) {
@@ -115,6 +117,9 @@ final class Email extends EmailBase
         $request = (new EmailMessageSendRequest())->setFrom($from)->setTo($to);
         if (!($brandId instanceof Omit)) {
             $request->setBrandId($brandId);
+        }
+        if (!($topicId instanceof Omit)) {
+            $request->setTopicId($topicId);
         }
         if ($subject !== null) {
             $request->setSubject($subject);

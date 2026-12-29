@@ -205,6 +205,12 @@ class EmailMessageSendRequestNormalizer implements DenormalizerInterface, Normal
         elseif (\array_key_exists('brand_id', $data) && $data['brand_id'] === null) {
             $object->setBrandId(null);
         }
+        if (\array_key_exists('topic_id', $data) && $data['topic_id'] !== null) {
+            $object->setTopicId($data['topic_id']);
+        }
+        elseif (\array_key_exists('topic_id', $data) && $data['topic_id'] === null) {
+            $object->setTopicId(null);
+        }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
@@ -310,6 +316,9 @@ class EmailMessageSendRequestNormalizer implements DenormalizerInterface, Normal
         }
         if ($data->isInitialized('brandId')) {
             $dataArray['brand_id'] = $data->getBrandId();
+        }
+        if ($data->isInitialized('topicId')) {
+            $dataArray['topic_id'] = $data->getTopicId();
         }
         return $dataArray;
     }

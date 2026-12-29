@@ -98,6 +98,12 @@ class EmailBroadcastUpdateRequest
      */
     protected $brandId;
     /**
+     * Changes the marketing email topic while this broadcast is a draft. Omission keeps the current selection; `null` clears it. Only allowed when `category` is `marketing`. Unknown, foreign, or archived topics, or changing the topic on a scheduled broadcast, return `422`.
+     *
+     * @var string|null
+     */
+    protected $topicId;
+    /**
      * Replaces the broadcast's automatic seeding choice. Leave it out to keep the saved choice. Send null to start a seed test only when the audience contains a contact at the workspace's trigger address. An object without `example_contact_id` removes the example contact, so seed copies use fallback values. Needs Inbox Insights write permission, and contact read permission to choose an example contact. Turning seeding on, or changing it while it is on, returns `404 not_found` while automatic seeding is unavailable to the workspace. Resending the saved choice, turning it off and sending null still succeed.
      * 
      *
@@ -386,6 +392,28 @@ class EmailBroadcastUpdateRequest
     {
         $this->initialized['brandId'] = true;
         $this->brandId = $brandId;
+        return $this;
+    }
+    /**
+     * Changes the marketing email topic while this broadcast is a draft. Omission keeps the current selection; `null` clears it. Only allowed when `category` is `marketing`. Unknown, foreign, or archived topics, or changing the topic on a scheduled broadcast, return `422`.
+     *
+     * @return string|null
+     */
+    public function getTopicId(): ?string
+    {
+        return $this->topicId;
+    }
+    /**
+     * Changes the marketing email topic while this broadcast is a draft. Omission keeps the current selection; `null` clears it. Only allowed when `category` is `marketing`. Unknown, foreign, or archived topics, or changing the topic on a scheduled broadcast, return `422`.
+     *
+     * @param string|null $topicId
+     *
+     * @return self
+     */
+    public function setTopicId(?string $topicId): self
+    {
+        $this->initialized['topicId'] = true;
+        $this->topicId = $topicId;
         return $this;
     }
 }

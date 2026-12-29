@@ -39,6 +39,7 @@ final class Preferences extends PreferencesBase
      * pass null just to bypass an error: that targets the original business instead.
      *
      * @param string|Omit|null $brandId Brand for the email preference; omitted or null targets the original business
+     * @param string|Omit|null $topicId Email topic for the email preference; omitted or null targets all marketing for the selected Brand
      * @param string $channel one of `email`, `sms`, `whatsapp`
      * @param string $status  `granted` records consent; `revoked` records an opt-out
      * @param string|null $coverage how much traffic the statement covers (`all` or `non_transactional`); defaults server-side to `non_transactional`
@@ -56,6 +57,7 @@ final class Preferences extends PreferencesBase
         ?\DateTimeInterface $consentedAt = null,
         ?RequestOptions $options = null,
         string|Omit|null $brandId = Omit::Value,
+        string|Omit|null $topicId = Omit::Value,
     ): PreferenceWriteResult {
         // Built as a plain array rather than the generated PreferenceIndividualCreate model:
         // that model's normalizer formats a date via `format('Y-m-d\TH:i:sP')`,
@@ -70,6 +72,9 @@ final class Preferences extends PreferencesBase
         ];
         if (!($brandId instanceof Omit)) {
             $body['brand_id'] = $brandId;
+        }
+        if (!($topicId instanceof Omit)) {
+            $body['topic_id'] = $topicId;
         }
         if ($coverage !== null) {
             $body['coverage'] = $coverage;

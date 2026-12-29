@@ -93,6 +93,13 @@ class PreferenceIndividualCreateNormalizer implements DenormalizerInterface, Nor
         elseif (\array_key_exists('brand_id', $data) && $data['brand_id'] === null) {
             $object->setBrandId(null);
         }
+        if (\array_key_exists('topic_id', $data) && $data['topic_id'] !== null) {
+            $object->setTopicId($data['topic_id']);
+            unset($data['topic_id']);
+        }
+        elseif (\array_key_exists('topic_id', $data) && $data['topic_id'] === null) {
+            $object->setTopicId(null);
+        }
         foreach ($data as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $object[$key] = $value;
@@ -129,6 +136,9 @@ class PreferenceIndividualCreateNormalizer implements DenormalizerInterface, Nor
         }
         if ($data->isInitialized('brandId')) {
             $dataArray['brand_id'] = $data->getBrandId();
+        }
+        if ($data->isInitialized('topicId')) {
+            $dataArray['topic_id'] = $data->getTopicId();
         }
         foreach ($data as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {

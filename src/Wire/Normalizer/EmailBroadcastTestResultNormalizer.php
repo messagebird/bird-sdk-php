@@ -355,6 +355,13 @@ class EmailBroadcastTestResultNormalizer implements DenormalizerInterface, Norma
         elseif (\array_key_exists('brand_id', $data) && $data['brand_id'] === null) {
             $object->setBrandId(null);
         }
+        if (\array_key_exists('topic_id', $data) && $data['topic_id'] !== null) {
+            $object->setTopicId($data['topic_id']);
+            unset($data['topic_id']);
+        }
+        elseif (\array_key_exists('topic_id', $data) && $data['topic_id'] === null) {
+            $object->setTopicId(null);
+        }
         foreach ($data as $key_2 => $value_8) {
             if (preg_match('/.*/', (string) $key_2)) {
                 $object[$key_2] = $value_8;

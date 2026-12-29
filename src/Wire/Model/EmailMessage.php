@@ -263,6 +263,13 @@ class EmailMessage
      */
     protected $brandId;
     /**
+     * The marketing email topic selected when this message was accepted, or `null` when sent without a topic.
+     * 
+     *
+     * @var string|null
+     */
+    protected $topicId;
+    /**
      * @return string|null
      */
     public function getId(): ?string
@@ -1143,6 +1150,29 @@ class EmailMessage
     {
         $this->initialized['brandId'] = true;
         $this->brandId = $brandId;
+        return $this;
+    }
+    /**
+     * The marketing email topic selected when this message was accepted, or `null` when sent without a topic.
+     * 
+     *
+     * @return string|null
+     */
+    public function getTopicId(): ?string
+    {
+        return $this->topicId;
+    }
+    /**
+     * The marketing email topic selected when this message was accepted, or `null` when sent without a topic.
+     *
+     * @param string|null $topicId
+     *
+     * @return self
+     */
+    public function setTopicId(?string $topicId): self
+    {
+        $this->initialized['topicId'] = true;
+        $this->topicId = $topicId;
         return $this;
     }
 }

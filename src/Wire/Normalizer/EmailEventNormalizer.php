@@ -154,6 +154,12 @@ class EmailEventNormalizer implements DenormalizerInterface, NormalizerInterface
         elseif (\array_key_exists('user_agent', $data) && $data['user_agent'] === null) {
             $object->setUserAgent(null);
         }
+        if (\array_key_exists('topic_id', $data) && $data['topic_id'] !== null) {
+            $object->setTopicId($data['topic_id']);
+        }
+        elseif (\array_key_exists('topic_id', $data) && $data['topic_id'] === null) {
+            $object->setTopicId(null);
+        }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null

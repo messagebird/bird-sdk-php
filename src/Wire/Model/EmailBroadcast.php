@@ -285,6 +285,18 @@ class EmailBroadcast
      */
     protected $brandId;
     /**
+     * The marketing email topic selected for this broadcast, or `null` when no topic is set.
+     *
+     * @var string|null
+     */
+    protected $topicId;
+    /**
+     * Aggregate counts of audience contacts skipped when this broadcast was prepared, keyed by skip reason (such as `topic_unsubscribed` and `topic_not_subscribed`). Returns `null` before preparation or when no skips were recorded.
+     *
+     * @var array<string, int>|null
+     */
+    protected $skipCounts;
+    /**
      * The broadcast's automatic seeding choice, or null when a seed test starts only from a contact at the workspace's trigger address in the audience. Returned on single-broadcast reads and on create and update responses to callers with Inbox Insights read and contact read permission. Not included in lists.
      * 
      *
@@ -1221,6 +1233,50 @@ class EmailBroadcast
     {
         $this->initialized['brandId'] = true;
         $this->brandId = $brandId;
+        return $this;
+    }
+    /**
+     * The marketing email topic selected for this broadcast, or `null` when no topic is set.
+     *
+     * @return string|null
+     */
+    public function getTopicId(): ?string
+    {
+        return $this->topicId;
+    }
+    /**
+     * The marketing email topic selected for this broadcast, or `null` when no topic is set.
+     *
+     * @param string|null $topicId
+     *
+     * @return self
+     */
+    public function setTopicId(?string $topicId): self
+    {
+        $this->initialized['topicId'] = true;
+        $this->topicId = $topicId;
+        return $this;
+    }
+    /**
+     * Aggregate counts of audience contacts skipped when this broadcast was prepared, keyed by skip reason (such as `topic_unsubscribed` and `topic_not_subscribed`). Returns `null` before preparation or when no skips were recorded.
+     *
+     * @return array<string, int>|null
+     */
+    public function getSkipCounts(): ?iterable
+    {
+        return $this->skipCounts;
+    }
+    /**
+     * Aggregate counts of audience contacts skipped when this broadcast was prepared, keyed by skip reason (such as `topic_unsubscribed` and `topic_not_subscribed`). Returns `null` before preparation or when no skips were recorded.
+     *
+     * @param array<string, int>|null $skipCounts
+     *
+     * @return self
+     */
+    public function setSkipCounts(?iterable $skipCounts): self
+    {
+        $this->initialized['skipCounts'] = true;
+        $this->skipCounts = $skipCounts;
         return $this;
     }
 }

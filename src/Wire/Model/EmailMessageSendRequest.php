@@ -149,6 +149,12 @@ class EmailMessageSendRequest
      */
     protected $brandId;
     /**
+     * Selects a marketing email topic for this send. Only allowed on marketing sends without custom `List-Unsubscribe` headers. Must reference an active topic in this workspace and requires an active Brand. The selected topic stays fixed for scheduled sends and retries.
+     *
+     * @var string|null
+     */
+    protected $topicId;
+    /**
      * A sender or recipient address. Accepts a plain email string (`jane@acme.com`), an RFC 5322 mailbox string with an embedded display name (`Jane Doe <jane@acme.com>`), or an object carrying the address and an optional display name. All forms can be mixed freely within one request. Responses always return the object form.
      * 
      *
@@ -622,6 +628,28 @@ class EmailMessageSendRequest
     {
         $this->initialized['brandId'] = true;
         $this->brandId = $brandId;
+        return $this;
+    }
+    /**
+     * Selects a marketing email topic for this send. Only allowed on marketing sends without custom `List-Unsubscribe` headers. Must reference an active topic in this workspace and requires an active Brand. The selected topic stays fixed for scheduled sends and retries.
+     *
+     * @return string|null
+     */
+    public function getTopicId(): ?string
+    {
+        return $this->topicId;
+    }
+    /**
+     * Selects a marketing email topic for this send. Only allowed on marketing sends without custom `List-Unsubscribe` headers. Must reference an active topic in this workspace and requires an active Brand. The selected topic stays fixed for scheduled sends and retries.
+     *
+     * @param string|null $topicId
+     *
+     * @return self
+     */
+    public function setTopicId(?string $topicId): self
+    {
+        $this->initialized['topicId'] = true;
+        $this->topicId = $topicId;
         return $this;
     }
 }

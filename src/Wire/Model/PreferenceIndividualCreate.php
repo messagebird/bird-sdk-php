@@ -64,6 +64,12 @@ class PreferenceIndividualCreate extends \ArrayObject
      */
     protected $brandId;
     /**
+     * Limit an email preference statement to one email topic. Supported only on the email channel with `non_transactional` coverage. Opt-outs are accepted on archived topics; grants on archived topics return `422`.
+     *
+     * @var string|null
+     */
+    protected $topicId;
+    /**
      * Who the statement is about: an email address on the email channel, a phone number in E.164 format on SMS, WhatsApp, and Apple Messages for Business.
      *
      * @return string|null
@@ -237,6 +243,28 @@ class PreferenceIndividualCreate extends \ArrayObject
     {
         $this->initialized['brandId'] = true;
         $this->brandId = $brandId;
+        return $this;
+    }
+    /**
+     * Limit an email preference statement to one email topic. Supported only on the email channel with `non_transactional` coverage. Opt-outs are accepted on archived topics; grants on archived topics return `422`.
+     *
+     * @return string|null
+     */
+    public function getTopicId(): ?string
+    {
+        return $this->topicId;
+    }
+    /**
+     * Limit an email preference statement to one email topic. Supported only on the email channel with `non_transactional` coverage. Opt-outs are accepted on archived topics; grants on archived topics return `422`.
+     *
+     * @param string|null $topicId
+     *
+     * @return self
+     */
+    public function setTopicId(?string $topicId): self
+    {
+        $this->initialized['topicId'] = true;
+        $this->topicId = $topicId;
         return $this;
     }
 }

@@ -113,6 +113,12 @@ class EmailBroadcastCreateRequest
      */
     protected $brandId;
     /**
+     * Selects an active marketing email topic for this broadcast. Only allowed when `category` is `marketing`. Unknown, foreign, or archived topics return `422`. The selected topic stays fixed through delivery and retries.
+     *
+     * @var string|null
+     */
+    protected $topicId;
+    /**
      * Whether this broadcast sends seed copies for an automatic seed test. Leave it out to start a seed test only when the audience contains a contact at the workspace's trigger address. Send `enabled: false` to send no seed copies at all. Needs Inbox Insights write permission, and contact read permission to choose an example contact. Turning seeding on returns `404 not_found` while automatic seeding is unavailable to the workspace.
      * 
      *
@@ -446,6 +452,28 @@ class EmailBroadcastCreateRequest
     {
         $this->initialized['brandId'] = true;
         $this->brandId = $brandId;
+        return $this;
+    }
+    /**
+     * Selects an active marketing email topic for this broadcast. Only allowed when `category` is `marketing`. Unknown, foreign, or archived topics return `422`. The selected topic stays fixed through delivery and retries.
+     *
+     * @return string|null
+     */
+    public function getTopicId(): ?string
+    {
+        return $this->topicId;
+    }
+    /**
+     * Selects an active marketing email topic for this broadcast. Only allowed when `category` is `marketing`. Unknown, foreign, or archived topics return `422`. The selected topic stays fixed through delivery and retries.
+     *
+     * @param string|null $topicId
+     *
+     * @return self
+     */
+    public function setTopicId(?string $topicId): self
+    {
+        $this->initialized['topicId'] = true;
+        $this->topicId = $topicId;
         return $this;
     }
 }

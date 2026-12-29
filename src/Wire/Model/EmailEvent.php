@@ -32,8 +32,9 @@ class EmailEvent
      * - `email.canceled`: A scheduled send was canceled before it fired. Fires once for each message regardless of its recipient count.
      * - `email.opened`: The recipient opened the message. Can fire more than once per recipient.
      * - `email.clicked`: The recipient clicked a tracked link in the message. Can fire more than once per recipient.
-     * - `email.unsubscribed`: The recipient opted out through a tracked unsubscribe link in the message.
-     * - `email.list_unsubscribed`: The recipient opted out through the one-click unsubscribe control in their mail client.
+     * - `email.unsubscribed`: The recipient opted out of all marketing emails through a tracked unsubscribe link in the message.
+     * - `email.topic_unsubscribed`: The recipient opted out of a specific email topic through the hosted unsubscribe page or one-click topic unsubscribe.
+     * - `email.list_unsubscribed`: The recipient opted out of all marketing emails through the one-click unsubscribe control in their mail client.
      * - `email.complained`: The recipient reported the message as spam through their mailbox provider.
      * 
      * We can add new event types to this list over time, so treat a value you do not recognize as a new type rather than as an error.
@@ -170,6 +171,12 @@ class EmailEvent
      */
     protected $userAgent;
     /**
+     * The email topic recorded on this event (for example on `email.topic_unsubscribed` or a topic-scoped send event), or `null` when not topic-scoped.
+     *
+     * @var string|null
+     */
+    protected $topicId;
+    /**
      * Event ID.
      *
      * @return string|null
@@ -205,8 +212,9 @@ class EmailEvent
      * - `email.canceled`: A scheduled send was canceled before it fired. Fires once for each message regardless of its recipient count.
      * - `email.opened`: The recipient opened the message. Can fire more than once per recipient.
      * - `email.clicked`: The recipient clicked a tracked link in the message. Can fire more than once per recipient.
-     * - `email.unsubscribed`: The recipient opted out through a tracked unsubscribe link in the message.
-     * - `email.list_unsubscribed`: The recipient opted out through the one-click unsubscribe control in their mail client.
+     * - `email.unsubscribed`: The recipient opted out of all marketing emails through a tracked unsubscribe link in the message.
+     * - `email.topic_unsubscribed`: The recipient opted out of a specific email topic through the hosted unsubscribe page or one-click topic unsubscribe.
+     * - `email.list_unsubscribed`: The recipient opted out of all marketing emails through the one-click unsubscribe control in their mail client.
      * - `email.complained`: The recipient reported the message as spam through their mailbox provider.
      * 
      * We can add new event types to this list over time, so treat a value you do not recognize as a new type rather than as an error.
@@ -232,8 +240,9 @@ class EmailEvent
     - `email.canceled`: A scheduled send was canceled before it fired. Fires once for each message regardless of its recipient count.
     - `email.opened`: The recipient opened the message. Can fire more than once per recipient.
     - `email.clicked`: The recipient clicked a tracked link in the message. Can fire more than once per recipient.
-    - `email.unsubscribed`: The recipient opted out through a tracked unsubscribe link in the message.
-    - `email.list_unsubscribed`: The recipient opted out through the one-click unsubscribe control in their mail client.
+    - `email.unsubscribed`: The recipient opted out of all marketing emails through a tracked unsubscribe link in the message.
+    - `email.topic_unsubscribed`: The recipient opted out of a specific email topic through the hosted unsubscribe page or one-click topic unsubscribe.
+    - `email.list_unsubscribed`: The recipient opted out of all marketing emails through the one-click unsubscribe control in their mail client.
     - `email.complained`: The recipient reported the message as spam through their mailbox provider.
     
     We can add new event types to this list over time, so treat a value you do not recognize as a new type rather than as an error.
@@ -664,6 +673,28 @@ class EmailEvent
     {
         $this->initialized['userAgent'] = true;
         $this->userAgent = $userAgent;
+        return $this;
+    }
+    /**
+     * The email topic recorded on this event (for example on `email.topic_unsubscribed` or a topic-scoped send event), or `null` when not topic-scoped.
+     *
+     * @return string|null
+     */
+    public function getTopicId(): ?string
+    {
+        return $this->topicId;
+    }
+    /**
+     * The email topic recorded on this event (for example on `email.topic_unsubscribed` or a topic-scoped send event), or `null` when not topic-scoped.
+     *
+     * @param string|null $topicId
+     *
+     * @return self
+     */
+    public function setTopicId(?string $topicId): self
+    {
+        $this->initialized['topicId'] = true;
+        $this->topicId = $topicId;
         return $this;
     }
 }
