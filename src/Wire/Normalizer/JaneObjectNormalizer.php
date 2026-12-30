@@ -1008,17 +1008,23 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
         \MessageBird\Wire\Model\WhatsAppInteractiveCardHeader::class => \MessageBird\Wire\Normalizer\WhatsAppInteractiveCardHeaderNormalizer::class,
 
+        \MessageBird\Wire\Model\WhatsAppInteractiveVoiceCall::class => \MessageBird\Wire\Normalizer\WhatsAppInteractiveVoiceCallNormalizer::class,
+
         \MessageBird\Wire\Model\WhatsAppInteractive::class => \MessageBird\Wire\Normalizer\WhatsAppInteractiveNormalizer::class,
 
         \MessageBird\Wire\Model\WhatsAppReferralMedia::class => \MessageBird\Wire\Normalizer\WhatsAppReferralMediaNormalizer::class,
 
         \MessageBird\Wire\Model\WhatsAppReferral::class => \MessageBird\Wire\Normalizer\WhatsAppReferralNormalizer::class,
 
+        \MessageBird\Wire\Model\WhatsAppCallPermissionReply::class => \MessageBird\Wire\Normalizer\WhatsAppCallPermissionReplyNormalizer::class,
+
         \MessageBird\Wire\Model\WhatsAppInteractiveReply::class => \MessageBird\Wire\Normalizer\WhatsAppInteractiveReplyNormalizer::class,
 
         \MessageBird\Wire\Model\WhatsAppInteractiveReplyButton::class => \MessageBird\Wire\Normalizer\WhatsAppInteractiveReplyButtonNormalizer::class,
 
         \MessageBird\Wire\Model\WhatsAppInteractiveReplyList::class => \MessageBird\Wire\Normalizer\WhatsAppInteractiveReplyListNormalizer::class,
+
+        \MessageBird\Wire\Model\WhatsAppInteractiveReplyCallPermission::class => \MessageBird\Wire\Normalizer\WhatsAppInteractiveReplyCallPermissionNormalizer::class,
 
         \MessageBird\Wire\Model\WhatsAppUnsupported::class => \MessageBird\Wire\Normalizer\WhatsAppUnsupportedNormalizer::class,
 
@@ -1098,6 +1104,8 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
         \MessageBird\Wire\Model\WhatsAppInteractiveCardSendHeader::class => \MessageBird\Wire\Normalizer\WhatsAppInteractiveCardSendHeaderNormalizer::class,
 
+        \MessageBird\Wire\Model\WhatsAppInteractiveVoiceCallSend::class => \MessageBird\Wire\Normalizer\WhatsAppInteractiveVoiceCallSendNormalizer::class,
+
         \MessageBird\Wire\Model\WhatsAppInteractiveSend::class => \MessageBird\Wire\Normalizer\WhatsAppInteractiveSendNormalizer::class,
 
         \MessageBird\Wire\Model\WhatsAppInteractiveSendHeader::class => \MessageBird\Wire\Normalizer\WhatsAppInteractiveSendHeaderNormalizer::class,
@@ -1105,6 +1113,8 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         \MessageBird\Wire\Model\WhatsAppInteractiveSendList::class => \MessageBird\Wire\Normalizer\WhatsAppInteractiveSendListNormalizer::class,
 
         \MessageBird\Wire\Model\WhatsAppInteractiveSendCtaUrl::class => \MessageBird\Wire\Normalizer\WhatsAppInteractiveSendCtaUrlNormalizer::class,
+
+        \MessageBird\Wire\Model\WhatsAppInteractiveSendVoiceCall::class => \MessageBird\Wire\Normalizer\WhatsAppInteractiveSendVoiceCallNormalizer::class,
 
         \MessageBird\Wire\Model\WhatsAppContactNameSend::class => \MessageBird\Wire\Normalizer\WhatsAppContactNameSendNormalizer::class,
 
@@ -1359,6 +1369,26 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         \MessageBird\Wire\Model\WhatsAppNumberEvent::class => \MessageBird\Wire\Normalizer\WhatsAppNumberEventNormalizer::class,
 
         \MessageBird\Wire\Model\WhatsAppNumberEventList::class => \MessageBird\Wire\Normalizer\WhatsAppNumberEventListNormalizer::class,
+
+        \MessageBird\Wire\Model\WhatsAppNumberCallButton::class => \MessageBird\Wire\Normalizer\WhatsAppNumberCallButtonNormalizer::class,
+
+        \MessageBird\Wire\Model\WhatsAppNumberCallHoursRange::class => \MessageBird\Wire\Normalizer\WhatsAppNumberCallHoursRangeNormalizer::class,
+
+        \MessageBird\Wire\Model\WhatsAppNumberCallHoursWeekly::class => \MessageBird\Wire\Normalizer\WhatsAppNumberCallHoursWeeklyNormalizer::class,
+
+        \MessageBird\Wire\Model\WhatsAppNumberCallHoliday::class => \MessageBird\Wire\Normalizer\WhatsAppNumberCallHolidayNormalizer::class,
+
+        \MessageBird\Wire\Model\WhatsAppNumberCallingRestriction::class => \MessageBird\Wire\Normalizer\WhatsAppNumberCallingRestrictionNormalizer::class,
+
+        \MessageBird\Wire\Model\WhatsAppNumberCalling::class => \MessageBird\Wire\Normalizer\WhatsAppNumberCallingNormalizer::class,
+
+        \MessageBird\Wire\Model\WhatsAppNumberCallingCallHours::class => \MessageBird\Wire\Normalizer\WhatsAppNumberCallingCallHoursNormalizer::class,
+
+        \MessageBird\Wire\Model\WhatsAppNumberCallingUpdate::class => \MessageBird\Wire\Normalizer\WhatsAppNumberCallingUpdateNormalizer::class,
+
+        \MessageBird\Wire\Model\WhatsAppNumberCallingUpdateCallButton::class => \MessageBird\Wire\Normalizer\WhatsAppNumberCallingUpdateCallButtonNormalizer::class,
+
+        \MessageBird\Wire\Model\WhatsAppNumberCallingUpdateCallHours::class => \MessageBird\Wire\Normalizer\WhatsAppNumberCallingUpdateCallHoursNormalizer::class,
 
         \MessageBird\Wire\Model\WhatsAppNumberProfile::class => \MessageBird\Wire\Normalizer\WhatsAppNumberProfileNormalizer::class,
 
@@ -1830,6 +1860,8 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
         \MessageBird\Wire\Model\EmailInboxInsightsSeedTestCoverage::class => \MessageBird\Wire\Normalizer\EmailInboxInsightsSeedTestCoverageNormalizer::class,
 
+        \MessageBird\Wire\Model\EmailInboxInsightsSeedTest::class => \MessageBird\Wire\Normalizer\EmailInboxInsightsSeedTestNormalizer::class,
+
         \MessageBird\Wire\Model\EmailInboxInsightsDomain::class => \MessageBird\Wire\Normalizer\EmailInboxInsightsDomainNormalizer::class,
 
         \MessageBird\Wire\Model\EmailInboxInsightsDomains::class => \MessageBird\Wire\Normalizer\EmailInboxInsightsDomainsNormalizer::class,
@@ -1956,6 +1988,10 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
         \MessageBird\Wire\Model\EmailStatsByBrandResponse::class => \MessageBird\Wire\Normalizer\EmailStatsByBrandResponseNormalizer::class,
 
+        \MessageBird\Wire\Model\EmailUnsubscribeScopeStatsPoint::class => \MessageBird\Wire\Normalizer\EmailUnsubscribeScopeStatsPointNormalizer::class,
+
+        \MessageBird\Wire\Model\EmailStatsUnsubscribesResponse::class => \MessageBird\Wire\Normalizer\EmailStatsUnsubscribesResponseNormalizer::class,
+
         \MessageBird\Wire\Model\EmailHealthSignalThresholds::class => \MessageBird\Wire\Normalizer\EmailHealthSignalThresholdsNormalizer::class,
 
         \MessageBird\Wire\Model\EmailHealthSignal::class => \MessageBird\Wire\Normalizer\EmailHealthSignalNormalizer::class,
@@ -2007,6 +2043,18 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         \MessageBird\Wire\Model\SuppressionList::class => \MessageBird\Wire\Normalizer\SuppressionListNormalizer::class,
 
         \MessageBird\Wire\Model\SuppressionCreate::class => \MessageBird\Wire\Normalizer\SuppressionCreateNormalizer::class,
+
+        \MessageBird\Wire\Model\EmailTopic::class => \MessageBird\Wire\Normalizer\EmailTopicNormalizer::class,
+
+        \MessageBird\Wire\Model\EmailTopicList::class => \MessageBird\Wire\Normalizer\EmailTopicListNormalizer::class,
+
+        \MessageBird\Wire\Model\EmailTopicCreate::class => \MessageBird\Wire\Normalizer\EmailTopicCreateNormalizer::class,
+
+        \MessageBird\Wire\Model\EmailTopicUpdate::class => \MessageBird\Wire\Normalizer\EmailTopicUpdateNormalizer::class,
+
+        \MessageBird\Wire\Model\EmailTopicRecipientCheckRequest::class => \MessageBird\Wire\Normalizer\EmailTopicRecipientCheckRequestNormalizer::class,
+
+        \MessageBird\Wire\Model\EmailTopicRecipientCheckResponse::class => \MessageBird\Wire\Normalizer\EmailTopicRecipientCheckResponseNormalizer::class,
 
         \MessageBird\Wire\Model\EmailCompetitivePeriod::class => \MessageBird\Wire\Normalizer\EmailCompetitivePeriodNormalizer::class,
 
@@ -2930,6 +2978,8 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
         \MessageBird\Wire\Model\WhatsAppInteractiveCtaUrlWrapper::class => \MessageBird\Wire\Normalizer\WhatsAppInteractiveCtaUrlWrapperNormalizer::class,
 
+        \MessageBird\Wire\Model\WhatsAppInteractiveVoiceCallWrapper::class => \MessageBird\Wire\Normalizer\WhatsAppInteractiveVoiceCallWrapperNormalizer::class,
+
         \MessageBird\Wire\Model\WhatsAppMessageTemplateWrapper::class => \MessageBird\Wire\Normalizer\WhatsAppMessageTemplateWrapperNormalizer::class,
 
         \MessageBird\Wire\Model\WhatsAppConversationRecipientWrapper::class => \MessageBird\Wire\Normalizer\WhatsAppConversationRecipientWrapperNormalizer::class,
@@ -3481,12 +3531,15 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \MessageBird\Wire\Model\WhatsAppInteractiveList::class => false,
             \MessageBird\Wire\Model\WhatsAppInteractiveCard::class => false,
             \MessageBird\Wire\Model\WhatsAppInteractiveCardHeader::class => false,
+            \MessageBird\Wire\Model\WhatsAppInteractiveVoiceCall::class => false,
             \MessageBird\Wire\Model\WhatsAppInteractive::class => false,
             \MessageBird\Wire\Model\WhatsAppReferralMedia::class => false,
             \MessageBird\Wire\Model\WhatsAppReferral::class => false,
+            \MessageBird\Wire\Model\WhatsAppCallPermissionReply::class => false,
             \MessageBird\Wire\Model\WhatsAppInteractiveReply::class => false,
             \MessageBird\Wire\Model\WhatsAppInteractiveReplyButton::class => false,
             \MessageBird\Wire\Model\WhatsAppInteractiveReplyList::class => false,
+            \MessageBird\Wire\Model\WhatsAppInteractiveReplyCallPermission::class => false,
             \MessageBird\Wire\Model\WhatsAppUnsupported::class => false,
             \MessageBird\Wire\Model\WhatsAppReaction::class => false,
             \MessageBird\Wire\Model\WhatsAppReactionFrom::class => false,
@@ -3526,10 +3579,12 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \MessageBird\Wire\Model\WhatsAppInteractiveCardHeaderSend::class => false,
             \MessageBird\Wire\Model\WhatsAppInteractiveCardSend::class => false,
             \MessageBird\Wire\Model\WhatsAppInteractiveCardSendHeader::class => false,
+            \MessageBird\Wire\Model\WhatsAppInteractiveVoiceCallSend::class => false,
             \MessageBird\Wire\Model\WhatsAppInteractiveSend::class => false,
             \MessageBird\Wire\Model\WhatsAppInteractiveSendHeader::class => false,
             \MessageBird\Wire\Model\WhatsAppInteractiveSendList::class => false,
             \MessageBird\Wire\Model\WhatsAppInteractiveSendCtaUrl::class => false,
+            \MessageBird\Wire\Model\WhatsAppInteractiveSendVoiceCall::class => false,
             \MessageBird\Wire\Model\WhatsAppContactNameSend::class => false,
             \MessageBird\Wire\Model\WhatsAppContactOrgSend::class => false,
             \MessageBird\Wire\Model\WhatsAppContactPhoneSend::class => false,
@@ -3657,6 +3712,16 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \MessageBird\Wire\Model\WhatsAppNumberUpdate::class => false,
             \MessageBird\Wire\Model\WhatsAppNumberEvent::class => false,
             \MessageBird\Wire\Model\WhatsAppNumberEventList::class => false,
+            \MessageBird\Wire\Model\WhatsAppNumberCallButton::class => false,
+            \MessageBird\Wire\Model\WhatsAppNumberCallHoursRange::class => false,
+            \MessageBird\Wire\Model\WhatsAppNumberCallHoursWeekly::class => false,
+            \MessageBird\Wire\Model\WhatsAppNumberCallHoliday::class => false,
+            \MessageBird\Wire\Model\WhatsAppNumberCallingRestriction::class => false,
+            \MessageBird\Wire\Model\WhatsAppNumberCalling::class => false,
+            \MessageBird\Wire\Model\WhatsAppNumberCallingCallHours::class => false,
+            \MessageBird\Wire\Model\WhatsAppNumberCallingUpdate::class => false,
+            \MessageBird\Wire\Model\WhatsAppNumberCallingUpdateCallButton::class => false,
+            \MessageBird\Wire\Model\WhatsAppNumberCallingUpdateCallHours::class => false,
             \MessageBird\Wire\Model\WhatsAppNumberProfile::class => false,
             \MessageBird\Wire\Model\AMBBusinessAccount::class => false,
             \MessageBird\Wire\Model\AMBBusinessAccountEvent::class => false,
@@ -3892,6 +3957,7 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \MessageBird\Wire\Model\EmailInboxInsightsSeedTestConfiguration::class => false,
             \MessageBird\Wire\Model\EmailInboxInsightsSeedProviderCoverage::class => false,
             \MessageBird\Wire\Model\EmailInboxInsightsSeedTestCoverage::class => false,
+            \MessageBird\Wire\Model\EmailInboxInsightsSeedTest::class => false,
             \MessageBird\Wire\Model\EmailInboxInsightsDomain::class => false,
             \MessageBird\Wire\Model\EmailInboxInsightsDomains::class => false,
             \MessageBird\Wire\Model\EmailInboxInsightsDomainUpdate::class => false,
@@ -3955,6 +4021,8 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \MessageBird\Wire\Model\EmailBrandStatsPointEngagement::class => false,
             \MessageBird\Wire\Model\EmailBrandStatsPointLatency::class => false,
             \MessageBird\Wire\Model\EmailStatsByBrandResponse::class => false,
+            \MessageBird\Wire\Model\EmailUnsubscribeScopeStatsPoint::class => false,
+            \MessageBird\Wire\Model\EmailStatsUnsubscribesResponse::class => false,
             \MessageBird\Wire\Model\EmailHealthSignalThresholds::class => false,
             \MessageBird\Wire\Model\EmailHealthSignal::class => false,
             \MessageBird\Wire\Model\EmailHealth::class => false,
@@ -3981,6 +4049,12 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \MessageBird\Wire\Model\Suppression::class => false,
             \MessageBird\Wire\Model\SuppressionList::class => false,
             \MessageBird\Wire\Model\SuppressionCreate::class => false,
+            \MessageBird\Wire\Model\EmailTopic::class => false,
+            \MessageBird\Wire\Model\EmailTopicList::class => false,
+            \MessageBird\Wire\Model\EmailTopicCreate::class => false,
+            \MessageBird\Wire\Model\EmailTopicUpdate::class => false,
+            \MessageBird\Wire\Model\EmailTopicRecipientCheckRequest::class => false,
+            \MessageBird\Wire\Model\EmailTopicRecipientCheckResponse::class => false,
             \MessageBird\Wire\Model\EmailCompetitivePeriod::class => false,
             \MessageBird\Wire\Model\EmailCompetitiveWatchlistSummary::class => false,
             \MessageBird\Wire\Model\EmailCompetitiveWatchlistRowProvenance::class => false,
@@ -4442,6 +4516,7 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \MessageBird\Wire\Model\WhatsAppInteractiveHeaderWrapper::class => false,
             \MessageBird\Wire\Model\WhatsAppInteractiveListWrapper::class => false,
             \MessageBird\Wire\Model\WhatsAppInteractiveCtaUrlWrapper::class => false,
+            \MessageBird\Wire\Model\WhatsAppInteractiveVoiceCallWrapper::class => false,
             \MessageBird\Wire\Model\WhatsAppMessageTemplateWrapper::class => false,
             \MessageBird\Wire\Model\WhatsAppConversationRecipientWrapper::class => false,
             \MessageBird\Wire\Model\WhatsAppAgentNotificationErrorWrapper::class => false,

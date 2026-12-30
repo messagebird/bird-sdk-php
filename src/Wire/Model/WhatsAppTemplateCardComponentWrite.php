@@ -44,7 +44,7 @@ class WhatsAppTemplateCardComponentWrite
      */
     protected $exampleParameters;
     /**
-     * The buttons this card carries, at most two. Send it only on a card's `buttons` block. Every card must carry the same buttons in the same order. A card takes a `quick_reply`, `phone_number` or `url` button; a `copy_code` or `request_contact_info` button belongs on the template itself.
+     * The buttons this card carries, at most two. Send it only on a card's `buttons` block. Every card must carry the same buttons in the same order. A card takes a `quick_reply`, `phone_number` or `url` button; a `copy_code`, `request_contact_info` or `voice_call` button belongs on the template itself.
      * 
      *
      * @var list<WhatsAppTemplateButtonWrite>|null
@@ -143,7 +143,7 @@ class WhatsAppTemplateCardComponentWrite
         return $this;
     }
     /**
-     * The buttons this card carries, at most two. Send it only on a card's `buttons` block. Every card must carry the same buttons in the same order. A card takes a `quick_reply`, `phone_number` or `url` button; a `copy_code` or `request_contact_info` button belongs on the template itself.
+     * The buttons this card carries, at most two. Send it only on a card's `buttons` block. Every card must carry the same buttons in the same order. A card takes a `quick_reply`, `phone_number` or `url` button; a `copy_code`, `request_contact_info` or `voice_call` button belongs on the template itself.
      * 
      *
      * @return list<WhatsAppTemplateButtonWrite>|null
@@ -153,7 +153,7 @@ class WhatsAppTemplateCardComponentWrite
         return $this->buttons;
     }
     /**
-     * The buttons this card carries, at most two. Send it only on a card's `buttons` block. Every card must carry the same buttons in the same order. A card takes a `quick_reply`, `phone_number` or `url` button; a `copy_code` or `request_contact_info` button belongs on the template itself.
+     * The buttons this card carries, at most two. Send it only on a card's `buttons` block. Every card must carry the same buttons in the same order. A card takes a `quick_reply`, `phone_number` or `url` button; a `copy_code`, `request_contact_info` or `voice_call` button belongs on the template itself.
      *
      * @param list<WhatsAppTemplateButtonWrite>|null $buttons
      *

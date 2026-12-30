@@ -68,7 +68,7 @@ class EsimResourceBase extends Resource
     }
 
     /**
-     * Suspend an eSIM's data service (reversible; validity keeps running). Confirmed by the esim.suspended event. Use resume to restore service.
+     * Suspend an eSIM's data service (reversible; validity keeps running). Completes asynchronously; call `esim.get` to confirm it reaches `suspended`. Use resume to restore service.
      */
     public function suspend(string $esimId, ?RequestOptions $options = null): Esim
     {
@@ -76,7 +76,7 @@ class EsimResourceBase extends Resource
     }
 
     /**
-     * Resume a suspended eSIM so it can use data again. Confirmed by the esim.resumed event.
+     * Resume a suspended eSIM so it can use data again. Completes asynchronously; call `esim.get` to confirm it settles to `active` (or `ready` if not yet activated), or returns to `suspended` if rejected.
      */
     public function resume(string $esimId, ?RequestOptions $options = null): Esim
     {

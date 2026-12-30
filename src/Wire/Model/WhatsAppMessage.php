@@ -90,7 +90,7 @@ class WhatsAppMessage
      */
     protected $contactCards;
     /**
-     * Interactive content the message carried. Outbound only: a contact cannot send one. A tap on a reply button or a list row reads back as `interactive_reply` on the contact's inbound message; a `cta_url` link sends nothing back, and the two request kinds are answered by an inbound `location` or `contact_cards` message.
+     * Interactive content the message carried. Outbound only: a contact cannot send one. A tap on a reply button or a list row, or an answer to a call permission request, reads back as `interactive_reply` on the contact's inbound message; a `cta_url` link sends nothing back, and the location and contact requests are answered by an inbound `location` or `contact_cards` message. To check whether a call permission is still active, use [List WhatsApp calling permissions](/docs/api/reference/list-whatsapp-calling-permissions).
      * 
      *
      * @var WhatsAppMessageInteractive|null
@@ -111,7 +111,7 @@ class WhatsAppMessage
      */
     protected $referral;
     /**
-     * What the contact tapped, on a message answering an interactive message or a template's quick-reply button. Inbound only.
+     * What the contact answered, on a message responding to an interactive message, a template's quick-reply button or a request for permission to call. Inbound only.
      * 
      *
      * @var WhatsAppMessageInteractiveReply|null
@@ -538,7 +538,7 @@ class WhatsAppMessage
         return $this;
     }
     /**
-     * Interactive content the message carried. Outbound only: a contact cannot send one. A tap on a reply button or a list row reads back as `interactive_reply` on the contact's inbound message; a `cta_url` link sends nothing back, and the two request kinds are answered by an inbound `location` or `contact_cards` message.
+     * Interactive content the message carried. Outbound only: a contact cannot send one. A tap on a reply button or a list row, or an answer to a call permission request, reads back as `interactive_reply` on the contact's inbound message; a `cta_url` link sends nothing back, and the location and contact requests are answered by an inbound `location` or `contact_cards` message. To check whether a call permission is still active, use [List WhatsApp calling permissions](/docs/api/reference/list-whatsapp-calling-permissions).
      * 
      *
      * @return WhatsAppMessageInteractive|null
@@ -548,7 +548,7 @@ class WhatsAppMessage
         return $this->interactive;
     }
     /**
-     * Interactive content the message carried. Outbound only: a contact cannot send one. A tap on a reply button or a list row reads back as `interactive_reply` on the contact's inbound message; a `cta_url` link sends nothing back, and the two request kinds are answered by an inbound `location` or `contact_cards` message.
+     * Interactive content the message carried. Outbound only: a contact cannot send one. A tap on a reply button or a list row, or an answer to a call permission request, reads back as `interactive_reply` on the contact's inbound message; a `cta_url` link sends nothing back, and the location and contact requests are answered by an inbound `location` or `contact_cards` message. To check whether a call permission is still active, use [List WhatsApp calling permissions](/docs/api/reference/list-whatsapp-calling-permissions).
      *
      * @param WhatsAppMessageInteractive|WhatsAppInteractive|array|null $interactive
      *
@@ -607,7 +607,7 @@ class WhatsAppMessage
         return $this;
     }
     /**
-     * What the contact tapped, on a message answering an interactive message or a template's quick-reply button. Inbound only.
+     * What the contact answered, on a message responding to an interactive message, a template's quick-reply button or a request for permission to call. Inbound only.
      * 
      *
      * @return WhatsAppMessageInteractiveReply|null
@@ -617,7 +617,7 @@ class WhatsAppMessage
         return $this->interactiveReply;
     }
     /**
-     * What the contact tapped, on a message answering an interactive message or a template's quick-reply button. Inbound only.
+     * What the contact answered, on a message responding to an interactive message, a template's quick-reply button or a request for permission to call. Inbound only.
      *
      * @param WhatsAppMessageInteractiveReply|WhatsAppInteractiveReply|array|null $interactiveReply
      *

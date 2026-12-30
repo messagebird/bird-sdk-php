@@ -40,6 +40,9 @@ class WhatsAppNumberNormalizer implements DenormalizerInterface, NormalizerInter
         if (\array_key_exists('conversations_enabled', $data) && \is_int($data['conversations_enabled'])) {
             $data['conversations_enabled'] = (bool) $data['conversations_enabled'];
         }
+        if (\array_key_exists('calling_enabled', $data) && \is_int($data['calling_enabled'])) {
+            $data['calling_enabled'] = (bool) $data['calling_enabled'];
+        }
         if (\array_key_exists('is_official_business_account', $data) && \is_int($data['is_official_business_account'])) {
             $data['is_official_business_account'] = (bool) $data['is_official_business_account'];
         }
@@ -57,6 +60,12 @@ class WhatsAppNumberNormalizer implements DenormalizerInterface, NormalizerInter
         }
         elseif (\array_key_exists('conversations_enabled', $data) && $data['conversations_enabled'] === null) {
             $object->setConversationsEnabled(null);
+        }
+        if (\array_key_exists('calling_enabled', $data) && $data['calling_enabled'] !== null) {
+            $object->setCallingEnabled($data['calling_enabled']);
+        }
+        elseif (\array_key_exists('calling_enabled', $data) && $data['calling_enabled'] === null) {
+            $object->setCallingEnabled(null);
         }
         if (\array_key_exists('waba', $data) && $data['waba'] !== null) {
             $object->setWaba($data['waba']);

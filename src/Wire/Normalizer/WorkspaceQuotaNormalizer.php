@@ -37,6 +37,12 @@ class WorkspaceQuotaNormalizer implements DenormalizerInterface, NormalizerInter
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
+        if (\array_key_exists('organization_unlimited', $data) && \is_int($data['organization_unlimited'])) {
+            $data['organization_unlimited'] = (bool) $data['organization_unlimited'];
+        }
+        if (\array_key_exists('unlimited', $data) && \is_int($data['unlimited'])) {
+            $data['unlimited'] = (bool) $data['unlimited'];
+        }
         if (\array_key_exists('allocation_enabled', $data) && \is_int($data['allocation_enabled'])) {
             $data['allocation_enabled'] = (bool) $data['allocation_enabled'];
         }
@@ -100,6 +106,12 @@ class WorkspaceQuotaNormalizer implements DenormalizerInterface, NormalizerInter
         elseif (\array_key_exists('organization_limit', $data) && $data['organization_limit'] === null) {
             $object->setOrganizationLimit(null);
         }
+        if (\array_key_exists('organization_unlimited', $data) && $data['organization_unlimited'] !== null) {
+            $object->setOrganizationUnlimited($data['organization_unlimited']);
+        }
+        elseif (\array_key_exists('organization_unlimited', $data) && $data['organization_unlimited'] === null) {
+            $object->setOrganizationUnlimited(null);
+        }
         if (\array_key_exists('organization_source', $data) && $data['organization_source'] !== null) {
             $object->setOrganizationSource($data['organization_source']);
         }
@@ -117,6 +129,12 @@ class WorkspaceQuotaNormalizer implements DenormalizerInterface, NormalizerInter
         }
         elseif (\array_key_exists('limit', $data) && $data['limit'] === null) {
             $object->setLimit(null);
+        }
+        if (\array_key_exists('unlimited', $data) && $data['unlimited'] !== null) {
+            $object->setUnlimited($data['unlimited']);
+        }
+        elseif (\array_key_exists('unlimited', $data) && $data['unlimited'] === null) {
+            $object->setUnlimited(null);
         }
         if (\array_key_exists('limit_source', $data) && $data['limit_source'] !== null) {
             $object->setLimitSource($data['limit_source']);
@@ -187,6 +205,9 @@ class WorkspaceQuotaNormalizer implements DenormalizerInterface, NormalizerInter
             throw new \MessageBird\Exception\RequestValidationException('required field WorkspaceQuota.organization_limit missing');
         }
         $dataArray['organization_limit'] = $data->getOrganizationLimit();
+        if ($data->isInitialized('organizationUnlimited') && null !== $data->getOrganizationUnlimited()) {
+            $dataArray['organization_unlimited'] = $data->getOrganizationUnlimited();
+        }
         if (!$data->isInitialized('organizationSource')) {
             throw new \MessageBird\Exception\RequestValidationException('required field WorkspaceQuota.organization_source missing');
         }
@@ -199,6 +220,9 @@ class WorkspaceQuotaNormalizer implements DenormalizerInterface, NormalizerInter
             throw new \MessageBird\Exception\RequestValidationException('required field WorkspaceQuota.limit missing');
         }
         $dataArray['limit'] = $data->getLimit();
+        if ($data->isInitialized('unlimited') && null !== $data->getUnlimited()) {
+            $dataArray['unlimited'] = $data->getUnlimited();
+        }
         if (!$data->isInitialized('limitSource')) {
             throw new \MessageBird\Exception\RequestValidationException('required field WorkspaceQuota.limit_source missing');
         }

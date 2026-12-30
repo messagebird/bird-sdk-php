@@ -30,6 +30,8 @@ class WhatsAppTemplateButton
      * - `request_contact_info`: asks the recipient to share the phone number
      *   their WhatsApp account carries. It belongs only on a utility or
      *   marketing template, as that template's only button.
+     * - `voice_call`: starts a WhatsApp call to the number that sent the
+     *   message.
      * 
      * This is an open enum. Accept unrecognized values.
      * 
@@ -80,6 +82,13 @@ class WhatsAppTemplateButton
      */
     protected $url;
     /**
+     * How long a `voice_call` button stays active, in minutes. Absent when the button left it to WhatsApp.
+     * 
+     *
+     * @var int|null
+     */
+    protected $ttlMinutes;
+    /**
      * The number the button dials. Present on dial buttons.
      *
      * @var string|null
@@ -110,6 +119,8 @@ class WhatsAppTemplateButton
      * - `request_contact_info`: asks the recipient to share the phone number
      *   their WhatsApp account carries. It belongs only on a utility or
      *   marketing template, as that template's only button.
+     * - `voice_call`: starts a WhatsApp call to the number that sent the
+     *   message.
      * 
      * This is an open enum. Accept unrecognized values.
      * 
@@ -138,6 +149,8 @@ class WhatsAppTemplateButton
     - `request_contact_info`: asks the recipient to share the phone number
      their WhatsApp account carries. It belongs only on a utility or
      marketing template, as that template's only button.
+    - `voice_call`: starts a WhatsApp call to the number that sent the
+     message.
     
     This is an open enum. Accept unrecognized values.
     
@@ -290,6 +303,29 @@ class WhatsAppTemplateButton
     {
         $this->initialized['url'] = true;
         $this->url = $url;
+        return $this;
+    }
+    /**
+     * How long a `voice_call` button stays active, in minutes. Absent when the button left it to WhatsApp.
+     * 
+     *
+     * @return int|null
+     */
+    public function getTtlMinutes(): ?int
+    {
+        return $this->ttlMinutes;
+    }
+    /**
+     * How long a `voice_call` button stays active, in minutes. Absent when the button left it to WhatsApp.
+     *
+     * @param int|null $ttlMinutes
+     *
+     * @return self
+     */
+    public function setTtlMinutes(?int $ttlMinutes): self
+    {
+        $this->initialized['ttlMinutes'] = true;
+        $this->ttlMinutes = $ttlMinutes;
         return $this;
     }
     /**

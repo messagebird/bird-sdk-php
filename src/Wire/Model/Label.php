@@ -3,7 +3,7 @@
 namespace MessageBird\Wire\Model;
 
 /**
- * A label in the workspace catalogue. Its `id` is accepted by every operation that takes a `label_id` and stays the same when the label is renamed.
+ * A label in the workspace catalogue. Its `id` identifies the catalogue entry on `/v1/labels/{label_id}` and stays the same when the label is renamed. Conversation and thread endpoints take the label `name` string.
  */
 class Label extends \ArrayObject
 {

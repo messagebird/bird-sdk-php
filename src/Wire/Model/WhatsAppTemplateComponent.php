@@ -13,7 +13,8 @@ class WhatsAppTemplateComponent
         return array_key_exists($property, $this->initialized);
     }
     /**
-     * The content block's type within the template.
+     * The content block's type within the template. A `call_permission_request` block carries only its `type`, because WhatsApp writes its content.
+     * 
      *
      * @var string|null
      */
@@ -66,7 +67,8 @@ class WhatsAppTemplateComponent
      */
     protected $cards;
     /**
-     * The content block's type within the template.
+     * The content block's type within the template. A `call_permission_request` block carries only its `type`, because WhatsApp writes its content.
+     * 
      *
      * @return string|null
      */
@@ -75,7 +77,7 @@ class WhatsAppTemplateComponent
         return $this->type;
     }
     /**
-     * The content block's type within the template.
+     * The content block's type within the template. A `call_permission_request` block carries only its `type`, because WhatsApp writes its content.
      *
      * @param string|null $type
      *

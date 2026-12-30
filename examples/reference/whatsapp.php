@@ -19,6 +19,8 @@ use MessageBird\Wire\Model\WhatsAppGroupPinnedMessageCreate;
 use MessageBird\Wire\Model\WhatsAppGroupUpdate;
 use MessageBird\Wire\Model\WhatsAppKeywordRuleCreate;
 use MessageBird\Wire\Model\WhatsAppKeywordRuleUpdate;
+use MessageBird\Wire\Model\WhatsAppNumberCallButton;
+use MessageBird\Wire\Model\WhatsAppNumberCallingUpdate;
 use MessageBird\Wire\Model\WhatsAppNumberCreate;
 use MessageBird\Wire\Model\WhatsAppNumberUpdate;
 use MessageBird\Wire\Model\WhatsAppReactionUpsert;
@@ -304,6 +306,17 @@ $bird->whatsapp->numbers->delete('wan_01krdgeqcxet5s7t44vh8rt9mg');
 
 $profile = $bird->whatsapp->numbers->profile->get('wan_01krdgeqcxet5s7t44vh8rt9mg');
 echo $profile->getDisplayName(), ' ', $profile->getDescription(), "\n";
+
+$calling = $bird->whatsapp->numbers->calling->get('wan_01krdgeqcxet5s7t44vh8rt9mg');
+echo var_export($calling->getEnabled(), true), ' ', $calling->getPermissionMode(), "\n";
+
+$calling = $bird->whatsapp->numbers->calling->update(
+    'wan_01krdgeqcxet5s7t44vh8rt9mg',
+    (new WhatsAppNumberCallingUpdate())
+        ->setEnabled(true)
+        ->setCallButton((new WhatsAppNumberCallButton())->setEnabled(true)->setCountries(['NL', 'BE'])),
+);
+echo var_export($calling->getEnabled(), true), ' ', $calling->getVoiceNumberId(), "\n";
 
 foreach ($bird->whatsapp->numbers->listEvents('wan_01krdgeqcxet5s7t44vh8rt9mg') as $event) {
     echo $event->getCreatedAt()?->format(DATE_ATOM), ' ', $event->getType(), "\n";

@@ -842,6 +842,10 @@ if ($sendingDomain === null) {
 $report = $bird->email->inboxInsights->seedTests->list(['sending_domain' => $sendingDomain]);
 var_dump($report);
 
+// Requires inbox_insights:read permission in the target workspace.
+$test = $bird->email->inboxInsights->seedTests->get('91901', ['sending_domain' => 'mail.example.com']);
+var_dump($test);
+
 // Requires inbox_insights:write permission in the target workspace.
 $idempotencyKey = getenv('IDEMPOTENCY_KEY');
 if ($idempotencyKey === false || $idempotencyKey === '') {
@@ -1026,3 +1030,47 @@ $revision = $bird->email->blocks->languages->revisions->get(
     'ebr_01krdgeqcxet5s7t44vh8rt9mg',
 );
 echo $revision->getVersionNumber(), ' ', $revision->getFragment()?->getFragmentHtml();
+
+$stats = $bird->email->stats->unsubscribes([
+    'from' => '2026-12-01',
+    'to' => '2026-12-28',
+]);
+foreach ($stats->getData() ?? [] as $row) {
+    echo ($row->getTopicName() ?? 'All marketing'), ' ', $row->getUnsubscribes(), "\n";
+}
+
+foreach ($bird->email->topics->list() as $topic) {
+    echo $topic->getId(), ' ', $topic->getName(), ' ', $topic->getOptOutCount(), "\n";
+}
+
+$topic = $bird->email->topics->get('etp_01krdgeqcxet5s7t44vh8rt9mg');
+echo $topic->getName(), ' ', $topic->getOptOutCount(), ' ', $topic->getOptInCount();
+
+$params = (new \MessageBird\Wire\Model\EmailTopicCreate())
+    ->setName('Product newsletter')
+    ->setDescription('Monthly product releases and roadmap updates.')
+    ->setDefault('subscribed')
+    ->setOneClick('topic')
+    ->setVisibility('public');
+
+$topic = $bird->email->topics->create($params);
+echo $topic->getId(), ' ', $topic->getName();
+
+$params = (new \MessageBird\Wire\Model\EmailTopicUpdate())
+    ->setDescription('Monthly release notes and roadmap updates.')
+    ->setOneClick('topic');
+
+$topic = $bird->email->topics->update('etp_01krdgeqcxet5s7t44vh8rt9mg', $params);
+echo $topic->getId(), ' ', $topic->getDescription();
+
+$topic = $bird->email->topics->archive('etp_01krdgeqcxet5s7t44vh8rt9mg');
+echo $topic->getId(), ' ', $topic->getArchivedAt()?->format(\DateTimeInterface::ATOM);
+
+$topic = $bird->email->topics->unarchive('etp_01krdgeqcxet5s7t44vh8rt9mg');
+echo $topic->getId();
+
+$params = (new \MessageBird\Wire\Model\EmailTopicRecipientCheckRequest())
+    ->setEmail('alex@example.com');
+
+$check = $bird->email->topics->validateRecipient('etp_01krdgeqcxet5s7t44vh8rt9mg', $params);
+echo ($check->getEligible() ? 'eligible' : 'ineligible'), ' ', ($check->getReason() ?? '');

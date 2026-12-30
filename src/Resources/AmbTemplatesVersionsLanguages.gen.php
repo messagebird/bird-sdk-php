@@ -30,7 +30,7 @@ final class AmbTemplatesVersionsLanguages extends Resource
     }
 
     /**
-     * Read one language's full text, revision, content hash, and update time from a draft, published version, or built-in template's synthetic version.
+     * Read one language's full content, revision, content hash, and update time from a draft, published version, or built-in template's synthetic version.
      *
      * @example Example
      * $language = $bird->amb->templates->versions->languages->get(

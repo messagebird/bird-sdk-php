@@ -12,7 +12,7 @@ use MessageBird\Wire\Model\EsimDeliveryList;
 final class EsimDeliveries extends Resource
 {
     /**
-     * List the install-credential deliveries sent for this eSIM, newest first, with each delivery's status and failure code. Use this to answer "did the traveler get the email or SMS" without having consumed the webhook events.
+     * List the install-credential deliveries sent for this eSIM, newest first, with each delivery's status and failure code. Use this to answer "did the traveler get the email or SMS".
      */
     public function list(string $esimId, ?RequestOptions $options = null): EsimDeliveryList
     {

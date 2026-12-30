@@ -16,7 +16,7 @@ class WhatsAppTemplateComponentWrite
         return array_key_exists($property, $this->initialized);
     }
     /**
-     * A content block's type. A `body` block is required on every language; `header`, `footer`, `buttons` and `carousel` are optional and appear at most once each. A `carousel` holds the cards a marketing template scrolls through, and is the one block type that nests: its cards carry blocks of their own. Any other value is rejected.
+     * A content block's type. A `body` block is required on every language; `header`, `footer`, `buttons`, `carousel` and `call_permission_request` are optional and appear at most once each. A `carousel` holds the cards a marketing template scrolls through, and is the one block type that nests: its cards carry blocks of their own. A `call_permission_request` asks the recipient to let your business call them. Send only its `type`, on a utility or marketing template without `buttons` or a `carousel`. Any other value is rejected.
      * 
      *
      * @var string|null
@@ -30,7 +30,7 @@ class WhatsAppTemplateComponentWrite
      */
     protected $format;
     /**
-     * The block's text, with each variable written as a placeholder. Send it on a `body`, a `footer`, and a `text` header. Four blocks refuse it. A `buttons` block carries text on the buttons themselves. A media or `location` header shows a file or map and has nowhere to put copy. A `carousel` carries text on its cards. For an authentication template's body and footer, WhatsApp writes the copy from the two settings below. May be empty on a draft; required before submission.
+     * The block's text, with each variable written as a placeholder. Send it on a `body`, a `footer`, and a `text` header. Five blocks refuse it. A `buttons` block carries text on the buttons themselves. A media or `location` header shows a file or map and has nowhere to put copy. A `carousel` carries text on its cards. WhatsApp writes a `call_permission_request` block itself. For an authentication template's body and footer, WhatsApp writes the copy from the two settings below. May be empty on a draft; required before submission.
      * 
      *
      * @var string|null
@@ -72,7 +72,7 @@ class WhatsAppTemplateComponentWrite
      */
     protected $cards;
     /**
-     * A content block's type. A `body` block is required on every language; `header`, `footer`, `buttons` and `carousel` are optional and appear at most once each. A `carousel` holds the cards a marketing template scrolls through, and is the one block type that nests: its cards carry blocks of their own. Any other value is rejected.
+     * A content block's type. A `body` block is required on every language; `header`, `footer`, `buttons`, `carousel` and `call_permission_request` are optional and appear at most once each. A `carousel` holds the cards a marketing template scrolls through, and is the one block type that nests: its cards carry blocks of their own. A `call_permission_request` asks the recipient to let your business call them. Send only its `type`, on a utility or marketing template without `buttons` or a `carousel`. Any other value is rejected.
      * 
      *
      * @return string|null
@@ -82,7 +82,7 @@ class WhatsAppTemplateComponentWrite
         return $this->type;
     }
     /**
-     * A content block's type. A `body` block is required on every language; `header`, `footer`, `buttons` and `carousel` are optional and appear at most once each. A `carousel` holds the cards a marketing template scrolls through, and is the one block type that nests: its cards carry blocks of their own. Any other value is rejected.
+     * A content block's type. A `body` block is required on every language; `header`, `footer`, `buttons`, `carousel` and `call_permission_request` are optional and appear at most once each. A `carousel` holds the cards a marketing template scrolls through, and is the one block type that nests: its cards carry blocks of their own. A `call_permission_request` asks the recipient to let your business call them. Send only its `type`, on a utility or marketing template without `buttons` or a `carousel`. Any other value is rejected.
      *
      * @param string|null $type
      *
@@ -118,7 +118,7 @@ class WhatsAppTemplateComponentWrite
         return $this;
     }
     /**
-     * The block's text, with each variable written as a placeholder. Send it on a `body`, a `footer`, and a `text` header. Four blocks refuse it. A `buttons` block carries text on the buttons themselves. A media or `location` header shows a file or map and has nowhere to put copy. A `carousel` carries text on its cards. For an authentication template's body and footer, WhatsApp writes the copy from the two settings below. May be empty on a draft; required before submission.
+     * The block's text, with each variable written as a placeholder. Send it on a `body`, a `footer`, and a `text` header. Five blocks refuse it. A `buttons` block carries text on the buttons themselves. A media or `location` header shows a file or map and has nowhere to put copy. A `carousel` carries text on its cards. WhatsApp writes a `call_permission_request` block itself. For an authentication template's body and footer, WhatsApp writes the copy from the two settings below. May be empty on a draft; required before submission.
      * 
      *
      * @return string|null
@@ -128,7 +128,7 @@ class WhatsAppTemplateComponentWrite
         return $this->text;
     }
     /**
-     * The block's text, with each variable written as a placeholder. Send it on a `body`, a `footer`, and a `text` header. Four blocks refuse it. A `buttons` block carries text on the buttons themselves. A media or `location` header shows a file or map and has nowhere to put copy. A `carousel` carries text on its cards. For an authentication template's body and footer, WhatsApp writes the copy from the two settings below. May be empty on a draft; required before submission.
+     * The block's text, with each variable written as a placeholder. Send it on a `body`, a `footer`, and a `text` header. Five blocks refuse it. A `buttons` block carries text on the buttons themselves. A media or `location` header shows a file or map and has nowhere to put copy. A `carousel` carries text on its cards. WhatsApp writes a `call_permission_request` block itself. For an authentication template's body and footer, WhatsApp writes the copy from the two settings below. May be empty on a draft; required before submission.
      *
      * @param string|null $text
      *

@@ -93,6 +93,12 @@ class WhatsAppInteractiveNormalizer implements DenormalizerInterface, Normalizer
         elseif (\array_key_exists('cards', $data) && $data['cards'] === null) {
             $object->setCards(null);
         }
+        if (\array_key_exists('voice_call', $data) && $data['voice_call'] !== null) {
+            $object->setVoiceCall($this->denormalizer->denormalize($data['voice_call'], \MessageBird\Wire\Model\WhatsAppInteractiveVoiceCallWrapper::class, 'json', $context));
+        }
+        elseif (\array_key_exists('voice_call', $data) && $data['voice_call'] === null) {
+            $object->setVoiceCall(null);
+        }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
@@ -131,6 +137,9 @@ class WhatsAppInteractiveNormalizer implements DenormalizerInterface, Normalizer
                 $values_1[] = $this->normalizer->normalize($value_1, 'json', $context);
             }
             $dataArray['cards'] = $values_1;
+        }
+        if ($data->isInitialized('voiceCall') && null !== $data->getVoiceCall()) {
+            $dataArray['voice_call'] = $this->normalizer->normalize($data->getVoiceCall(), 'json', $context);
         }
         return $dataArray;
     }

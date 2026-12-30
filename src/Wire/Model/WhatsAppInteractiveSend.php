@@ -3,7 +3,7 @@
 namespace MessageBird\Wire\Model;
 
 /**
- * Set `type` and its matching field: `buttons`, `list`, `cta_url`, or `cards`. `location_request_message` and `request_contact_info` take only `body_text`.
+ * Set `type` and its matching field: `buttons`, `list`, `cta_url`, or `cards`. `location_request_message`, `request_contact_info` and `call_permission_request` take only `body_text`. `voice_call` takes an optional `voice_call` field.
  */
 class WhatsAppInteractiveSend
 {
@@ -22,7 +22,7 @@ class WhatsAppInteractiveSend
      */
     protected $type;
     /**
-     * For `list`: text only. For `button` and `cta_url`: text, image, video, or document. Unsupported for carousel and request kinds.
+     * For `list`: text only. For `button`, `cta_url` and `voice_call`: text, image, video, or document. Unsupported for carousel and request kinds.
      *
      * @var WhatsAppInteractiveSendHeader|null
      */
@@ -34,7 +34,7 @@ class WhatsAppInteractiveSend
      */
     protected $bodyText;
     /**
-     * Small print below the body. Unsupported for carousel and request kinds.
+     * Small print below the body. Unsupported for `voice_call`, carousel and request kinds.
      *
      * @var string|null
      */
@@ -64,6 +64,12 @@ class WhatsAppInteractiveSend
      */
     protected $cards;
     /**
+     * The call button of a `voice_call` message. Optional; without it WhatsApp shows its own label and keeps the button active for 7 days.
+     *
+     * @var WhatsAppInteractiveSendVoiceCall|null
+     */
+    protected $voiceCall;
+    /**
      * Message kind; determines which content field to supply.
      *
      * @return string|null
@@ -86,7 +92,7 @@ class WhatsAppInteractiveSend
         return $this;
     }
     /**
-     * For `list`: text only. For `button` and `cta_url`: text, image, video, or document. Unsupported for carousel and request kinds.
+     * For `list`: text only. For `button`, `cta_url` and `voice_call`: text, image, video, or document. Unsupported for carousel and request kinds.
      *
      * @return WhatsAppInteractiveSendHeader|null
      */
@@ -95,7 +101,7 @@ class WhatsAppInteractiveSend
         return $this->header;
     }
     /**
-     * For `list`: text only. For `button` and `cta_url`: text, image, video, or document. Unsupported for carousel and request kinds.
+     * For `list`: text only. For `button`, `cta_url` and `voice_call`: text, image, video, or document. Unsupported for carousel and request kinds.
      *
      * @param WhatsAppInteractiveSendHeader|WhatsAppInteractiveHeaderSend|array|null $header
      *
@@ -130,7 +136,7 @@ class WhatsAppInteractiveSend
         return $this;
     }
     /**
-     * Small print below the body. Unsupported for carousel and request kinds.
+     * Small print below the body. Unsupported for `voice_call`, carousel and request kinds.
      *
      * @return string|null
      */
@@ -139,7 +145,7 @@ class WhatsAppInteractiveSend
         return $this->footerText;
     }
     /**
-     * Small print below the body. Unsupported for carousel and request kinds.
+     * Small print below the body. Unsupported for `voice_call`, carousel and request kinds.
      *
      * @param string|null $footerText
      *
@@ -237,6 +243,28 @@ class WhatsAppInteractiveSend
     {
         $this->initialized['cards'] = true;
         $this->cards = $cards;
+        return $this;
+    }
+    /**
+     * The call button of a `voice_call` message. Optional; without it WhatsApp shows its own label and keeps the button active for 7 days.
+     *
+     * @return WhatsAppInteractiveSendVoiceCall|null
+     */
+    public function getVoiceCall(): ?WhatsAppInteractiveSendVoiceCall
+    {
+        return $this->voiceCall;
+    }
+    /**
+     * The call button of a `voice_call` message. Optional; without it WhatsApp shows its own label and keeps the button active for 7 days.
+     *
+     * @param WhatsAppInteractiveSendVoiceCall|WhatsAppInteractiveVoiceCallSend|array|null $voiceCall
+     *
+     * @return self
+     */
+    public function setVoiceCall($voiceCall): self
+    {
+        $this->initialized['voiceCall'] = true;
+        $this->voiceCall = \MessageBird\Core\ModelWrapper::normalize($voiceCall, WhatsAppInteractiveSendVoiceCall::class);
         return $this;
     }
 }

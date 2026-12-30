@@ -53,7 +53,7 @@ class WhatsAppCallingPermission extends \ArrayObject
      */
     protected $expiresAt;
     /**
-     * Your most recent call permission request that the contact accepted. Null when WhatsApp granted the permission because the contact called you.
+     * Your most recent call permission request that the contact accepted. Null when WhatsApp granted the permission because the contact called you, or when Bird could not match the contact's reply to your request.
      * 
      *
      * @var string|null
@@ -207,7 +207,7 @@ class WhatsAppCallingPermission extends \ArrayObject
         return $this;
     }
     /**
-     * Your most recent call permission request that the contact accepted. Null when WhatsApp granted the permission because the contact called you.
+     * Your most recent call permission request that the contact accepted. Null when WhatsApp granted the permission because the contact called you, or when Bird could not match the contact's reply to your request.
      * 
      *
      * @return string|null
@@ -217,7 +217,7 @@ class WhatsAppCallingPermission extends \ArrayObject
         return $this->requestMessageId;
     }
     /**
-     * Your most recent call permission request that the contact accepted. Null when WhatsApp granted the permission because the contact called you.
+     * Your most recent call permission request that the contact accepted. Null when WhatsApp granted the permission because the contact called you, or when Bird could not match the contact's reply to your request.
      *
      * @param string|null $requestMessageId
      *

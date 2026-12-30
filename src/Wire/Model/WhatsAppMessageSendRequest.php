@@ -76,7 +76,7 @@ class WhatsAppMessageSendRequest
      */
     protected $location;
     /**
-     * Reply buttons, a list, a link button, media cards, or a location/contact request. Requires an open customer service window; unsupported for groups.
+     * Reply buttons, a list, a link button, media cards, a location/contact/call-permission request, or a call button. Requires an open customer service window; unsupported for groups.
      *
      * @var WhatsAppMessageSendRequestInteractive|null
      */
@@ -332,7 +332,7 @@ class WhatsAppMessageSendRequest
         return $this;
     }
     /**
-     * Reply buttons, a list, a link button, media cards, or a location/contact request. Requires an open customer service window; unsupported for groups.
+     * Reply buttons, a list, a link button, media cards, a location/contact/call-permission request, or a call button. Requires an open customer service window; unsupported for groups.
      *
      * @return WhatsAppMessageSendRequestInteractive|null
      */
@@ -341,7 +341,7 @@ class WhatsAppMessageSendRequest
         return $this->interactive;
     }
     /**
-     * Reply buttons, a list, a link button, media cards, or a location/contact request. Requires an open customer service window; unsupported for groups.
+     * Reply buttons, a list, a link button, media cards, a location/contact/call-permission request, or a call button. Requires an open customer service window; unsupported for groups.
      *
      * @param WhatsAppMessageSendRequestInteractive|WhatsAppInteractiveSend|array|null $interactive
      *

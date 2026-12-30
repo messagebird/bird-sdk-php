@@ -7,6 +7,7 @@ declare(strict_types=1);
 namespace MessageBird\Resources;
 
 use MessageBird\RequestOptions;
+use MessageBird\Wire\Model\EmailInboxInsightsSeedTest;
 use MessageBird\Wire\Model\EmailInboxInsightsSeedTestCoverage;
 use MessageBird\Wire\Model\EmailInboxInsightsSeedTestCreate;
 use MessageBird\Wire\Model\EmailInboxInsightsSeedTestRegistration;
@@ -100,5 +101,20 @@ class EmailInboxInsightsSeedTestsResourceBase extends Resource
     public function list(?array $query = null, ?RequestOptions $options = null): EmailInboxInsightsSeedTests
     {
         return $this->single('GET', '/v1/email/inbox-insights/seed-tests', EmailInboxInsightsSeedTests::class, null, $query, $options);
+    }
+
+    /**
+     * Quote non-null authentication rates only when auth.status is ok. Read inbox_rate_percent independently. Historical tests from before registration can include multiple sends from a recurring campaign. Null rates are unknown. The seed_count is not a per-check count. Do not infer failures from pass rates or equate seed results with domain reports. Read one seed test's full results for an owned sending domain: each mailbox provider's inbox and spam seeds, authentication results and the engagement split. Take test_id from tests.items[].test_id in the seed-test history, from a row with a tested_at date: a test still waiting for its send has no results and answers not-found until it is measured. A test run for another sending domain also answers not-found. Compare only a dated result with a non-null inbox_rate_percent. Each observed seed counts equally for one send. Check the UTC day of tested_at and seed_count. When providers.status is ok, count arrivals in each row as inbox_seeds plus spam_seeds before comparing coverage with placement. Gmail category shares cover messages with category data across inbox and spam. Do not infer how many inbox messages had that category. Report each engagement gap with both seed counts. A difference in inbox rates between simulated groups does not establish the cause.
+     *
+     * @param array<string, mixed>|null $query query parameters (untyped for now)
+     *
+     * @example Read one seed test's full results
+     * // Requires inbox_insights:read permission in the target workspace.
+     * $test = $bird->email->inboxInsights->seedTests->get('91901', ['sending_domain' => 'mail.example.com']);
+     * var_dump($test);
+     */
+    public function get(string $testId, ?array $query = null, ?RequestOptions $options = null): EmailInboxInsightsSeedTest
+    {
+        return $this->single('GET', '/v1/email/inbox-insights/seed-tests/' . rawurlencode($testId), EmailInboxInsightsSeedTest::class, null, $query, $options);
     }
 }

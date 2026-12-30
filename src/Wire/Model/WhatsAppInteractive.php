@@ -3,7 +3,7 @@
 namespace MessageBird\Wire\Model;
 
 /**
- * Interactive content of a WhatsApp message: body text plus something the recipient can tap. The field named by `type` is the one that is present, except on `location_request_message` and `request_contact_info`, which name no field: each is a single button asking the recipient for something, so `body_text` is the whole message. Outbound only, and so an echo of what the send asked for: a contact cannot send interactive content, and a tap on it reads as `interactive_reply`, or on a location or contact request as the message the recipient shared in answer. Unlike the send schema, this one does not pin each `type` to its field. The vocabulary in `type` is open, so dispatch on it and treat an unrecognized value as a kind added since. Only the discriminator is open: this schema declares no additional properties, so a new kind's own payload field arrives here in the same change that introduces the kind, which is additive.
+ * Interactive content of a WhatsApp message: body text plus something the recipient can tap. The field named by `type` is the one that is present, except on `location_request_message`, `request_contact_info` and `call_permission_request`, which name no field: each asks the recipient for something, so `body_text` is the whole message. A `voice_call` message whose send left the button at its defaults omits `voice_call` too. Outbound only, and so an echo of what the send asked for: a contact cannot send interactive content, and a tap on it reads as `interactive_reply`, or on a location or contact request as the message the recipient shared in answer. Unlike the send schema, this one does not pin each `type` to its field. The vocabulary in `type` is open, so dispatch on it and treat an unrecognized value as a kind added since. Only the discriminator is open: this schema declares no additional properties, so a new kind's own payload field arrives here in the same change that introduces the kind, which is additive.
  */
 class WhatsAppInteractive
 {
@@ -64,6 +64,13 @@ class WhatsAppInteractive
      * @var list<WhatsAppInteractiveCard>|null
      */
     protected $cards;
+    /**
+     * The call button of a `voice_call` message. A `call_permission_request` message carries no field of its own: WhatsApp renders the request itself.
+     * 
+     *
+     * @var WhatsAppInteractiveVoiceCallWrapper|null
+     */
+    protected $voiceCall;
     /**
      * Which kind of interactive message this is, and which field carries it.
      *
@@ -239,6 +246,29 @@ class WhatsAppInteractive
     {
         $this->initialized['cards'] = true;
         $this->cards = $cards;
+        return $this;
+    }
+    /**
+     * The call button of a `voice_call` message. A `call_permission_request` message carries no field of its own: WhatsApp renders the request itself.
+     * 
+     *
+     * @return WhatsAppInteractiveVoiceCallWrapper|null
+     */
+    public function getVoiceCall(): ?WhatsAppInteractiveVoiceCallWrapper
+    {
+        return $this->voiceCall;
+    }
+    /**
+     * The call button of a `voice_call` message. A `call_permission_request` message carries no field of its own: WhatsApp renders the request itself.
+     *
+     * @param WhatsAppInteractiveVoiceCallWrapper|WhatsAppInteractiveVoiceCall|array|null $voiceCall
+     *
+     * @return self
+     */
+    public function setVoiceCall($voiceCall): self
+    {
+        $this->initialized['voiceCall'] = true;
+        $this->voiceCall = \MessageBird\Core\ModelWrapper::normalize($voiceCall, WhatsAppInteractiveVoiceCallWrapper::class);
         return $this;
     }
 }

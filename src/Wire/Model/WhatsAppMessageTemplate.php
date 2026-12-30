@@ -49,7 +49,7 @@ class WhatsAppMessageTemplate
      */
     protected $parameters;
     /**
-     * The values that filled the template's placeholders. Empty for an authentication template, whose content is never returned.
+     * The values that filled the template's placeholders. Empty for an authentication template, whose content is never returned. If you sent `button_payload` in `template.parameters`, the call button's parameter reads back with the type `payload` and your reference in `text`.
      * 
      *
      * @var list<WhatsAppMessageTemplateComponent>|null
@@ -169,7 +169,7 @@ class WhatsAppMessageTemplate
         return $this;
     }
     /**
-     * The values that filled the template's placeholders. Empty for an authentication template, whose content is never returned.
+     * The values that filled the template's placeholders. Empty for an authentication template, whose content is never returned. If you sent `button_payload` in `template.parameters`, the call button's parameter reads back with the type `payload` and your reference in `text`.
      * 
      *
      * @return list<WhatsAppMessageTemplateComponent>|null
@@ -179,7 +179,7 @@ class WhatsAppMessageTemplate
         return $this->components;
     }
     /**
-     * The values that filled the template's placeholders. Empty for an authentication template, whose content is never returned.
+     * The values that filled the template's placeholders. Empty for an authentication template, whose content is never returned. If you sent `button_payload` in `template.parameters`, the call button's parameter reads back with the type `payload` and your reference in `text`.
      *
      * @param list<WhatsAppMessageTemplateComponent>|null $components
      *

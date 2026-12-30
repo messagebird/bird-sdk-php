@@ -32,7 +32,7 @@ class WorkspaceQuotaUsage extends \ArrayObject
      */
     protected $observedAt;
     /**
-     * The organization limit requests were checked against when usage was read. The value `9223372036854775807` represents no limit.
+     * The organization limit requests were checked against when usage was read. The value `9223372036854775807` represents no limit and rounds in IEEE-754 double-precision numbers (such as JavaScript `number`).
      *
      * @var int|null
      */
@@ -50,7 +50,7 @@ class WorkspaceQuotaUsage extends \ArrayObject
      */
     protected $workspaceUsed;
     /**
-     * How much more the whole organization can add, shared by all its workspaces. `null` on the current-workspace endpoint or when usage is unavailable.
+     * How much more the whole organization can add, shared by all its workspaces. `null` on the current-workspace endpoint or when usage is unavailable. When the organization has no limit, this value approaches `9223372036854775807` and rounds in IEEE-754 double-precision numbers (such as JavaScript `number`).
      *
      * @var int|null
      */
@@ -62,7 +62,7 @@ class WorkspaceQuotaUsage extends \ArrayObject
      */
     protected $workspaceRemaining;
     /**
-     * How much more this workspace can add now, the lower of `organization_remaining` and any `workspace_remaining`. `null` on the current-workspace endpoint or when usage is unavailable.
+     * How much more this workspace can add now, the lower of `organization_remaining` and any `workspace_remaining`. `null` on the current-workspace endpoint or when usage is unavailable. When neither limit caps usage, `remaining` is `null` if organization usage is zero. Otherwise, the value can approach `9223372036854775807` and lose precision in IEEE-754 double-precision numbers (such as JavaScript `number`).
      *
      * @var int|null
      */
@@ -120,7 +120,7 @@ class WorkspaceQuotaUsage extends \ArrayObject
         return $this;
     }
     /**
-     * The organization limit requests were checked against when usage was read. The value `9223372036854775807` represents no limit.
+     * The organization limit requests were checked against when usage was read. The value `9223372036854775807` represents no limit and rounds in IEEE-754 double-precision numbers (such as JavaScript `number`).
      *
      * @return int|null
      */
@@ -129,7 +129,7 @@ class WorkspaceQuotaUsage extends \ArrayObject
         return $this->organizationLimit;
     }
     /**
-     * The organization limit requests were checked against when usage was read. The value `9223372036854775807` represents no limit.
+     * The organization limit requests were checked against when usage was read. The value `9223372036854775807` represents no limit and rounds in IEEE-754 double-precision numbers (such as JavaScript `number`).
      *
      * @param int|null $organizationLimit
      *
@@ -186,7 +186,7 @@ class WorkspaceQuotaUsage extends \ArrayObject
         return $this;
     }
     /**
-     * How much more the whole organization can add, shared by all its workspaces. `null` on the current-workspace endpoint or when usage is unavailable.
+     * How much more the whole organization can add, shared by all its workspaces. `null` on the current-workspace endpoint or when usage is unavailable. When the organization has no limit, this value approaches `9223372036854775807` and rounds in IEEE-754 double-precision numbers (such as JavaScript `number`).
      *
      * @return int|null
      */
@@ -195,7 +195,7 @@ class WorkspaceQuotaUsage extends \ArrayObject
         return $this->organizationRemaining;
     }
     /**
-     * How much more the whole organization can add, shared by all its workspaces. `null` on the current-workspace endpoint or when usage is unavailable.
+     * How much more the whole organization can add, shared by all its workspaces. `null` on the current-workspace endpoint or when usage is unavailable. When the organization has no limit, this value approaches `9223372036854775807` and rounds in IEEE-754 double-precision numbers (such as JavaScript `number`).
      *
      * @param int|null $organizationRemaining
      *
@@ -230,7 +230,7 @@ class WorkspaceQuotaUsage extends \ArrayObject
         return $this;
     }
     /**
-     * How much more this workspace can add now, the lower of `organization_remaining` and any `workspace_remaining`. `null` on the current-workspace endpoint or when usage is unavailable.
+     * How much more this workspace can add now, the lower of `organization_remaining` and any `workspace_remaining`. `null` on the current-workspace endpoint or when usage is unavailable. When neither limit caps usage, `remaining` is `null` if organization usage is zero. Otherwise, the value can approach `9223372036854775807` and lose precision in IEEE-754 double-precision numbers (such as JavaScript `number`).
      *
      * @return int|null
      */
@@ -239,7 +239,7 @@ class WorkspaceQuotaUsage extends \ArrayObject
         return $this->remaining;
     }
     /**
-     * How much more this workspace can add now, the lower of `organization_remaining` and any `workspace_remaining`. `null` on the current-workspace endpoint or when usage is unavailable.
+     * How much more this workspace can add now, the lower of `organization_remaining` and any `workspace_remaining`. `null` on the current-workspace endpoint or when usage is unavailable. When neither limit caps usage, `remaining` is `null` if organization usage is zero. Otherwise, the value can approach `9223372036854775807` and lose precision in IEEE-754 double-precision numbers (such as JavaScript `number`).
      *
      * @param int|null $remaining
      *

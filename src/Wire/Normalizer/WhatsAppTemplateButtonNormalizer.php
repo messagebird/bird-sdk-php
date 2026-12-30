@@ -86,6 +86,12 @@ class WhatsAppTemplateButtonNormalizer implements DenormalizerInterface, Normali
         elseif (\array_key_exists('url', $data) && $data['url'] === null) {
             $object->setUrl(null);
         }
+        if (\array_key_exists('ttl_minutes', $data) && $data['ttl_minutes'] !== null) {
+            $object->setTtlMinutes($data['ttl_minutes']);
+        }
+        elseif (\array_key_exists('ttl_minutes', $data) && $data['ttl_minutes'] === null) {
+            $object->setTtlMinutes(null);
+        }
         if (\array_key_exists('phone_number', $data) && $data['phone_number'] !== null) {
             $object->setPhoneNumber($data['phone_number']);
         }

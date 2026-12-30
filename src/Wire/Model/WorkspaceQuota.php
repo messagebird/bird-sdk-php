@@ -85,11 +85,17 @@ class WorkspaceQuota
      */
     protected $maximumValue;
     /**
-     * The organization's limit, shared by all its workspaces. The value `9223372036854775807` represents no limit.
+     * The organization's limit, shared by all its workspaces. The value `9223372036854775807` represents no limit and rounds in IEEE-754 double-precision numbers (such as JavaScript `number`). Check `organization_unlimited` to detect an unlimited quota.
      *
      * @var int|null
      */
     protected $organizationLimit;
+    /**
+     * Whether the organization has no limit for this quota.
+     *
+     * @var bool|null
+     */
+    protected $organizationUnlimited;
     /**
      * Where the organization limit comes from.
      * 
@@ -108,11 +114,17 @@ class WorkspaceQuota
      */
     protected $workspaceLimit;
     /**
-     * The lower of the organization limit currently applied to requests and the workspace's active limit or automatic share. The applied organization limit can briefly differ from the configured `organization_limit` after a change. A request can still be refused below this value when other workspaces use the shared organization limit. The value `9223372036854775807` represents no limit.
+     * The lower of the organization limit currently applied to requests and the workspace's active limit or automatic share. The applied organization limit can briefly differ from the configured `organization_limit` after a change. A request can still be refused below this value when other workspaces use the shared organization limit. The value `9223372036854775807` represents no limit and rounds in IEEE-754 double-precision numbers (such as JavaScript `number`). Check `unlimited` to detect an unlimited quota.
      *
      * @var int|null
      */
     protected $limit;
+    /**
+     * Whether this workspace's effective limit has no cap.
+     *
+     * @var bool|null
+     */
+    protected $unlimited;
     /**
      * Which limit bounds the workspace's own usage.
      * 
@@ -371,7 +383,7 @@ class WorkspaceQuota
         return $this;
     }
     /**
-     * The organization's limit, shared by all its workspaces. The value `9223372036854775807` represents no limit.
+     * The organization's limit, shared by all its workspaces. The value `9223372036854775807` represents no limit and rounds in IEEE-754 double-precision numbers (such as JavaScript `number`). Check `organization_unlimited` to detect an unlimited quota.
      *
      * @return int|null
      */
@@ -380,7 +392,7 @@ class WorkspaceQuota
         return $this->organizationLimit;
     }
     /**
-     * The organization's limit, shared by all its workspaces. The value `9223372036854775807` represents no limit.
+     * The organization's limit, shared by all its workspaces. The value `9223372036854775807` represents no limit and rounds in IEEE-754 double-precision numbers (such as JavaScript `number`). Check `organization_unlimited` to detect an unlimited quota.
      *
      * @param int|null $organizationLimit
      *
@@ -390,6 +402,28 @@ class WorkspaceQuota
     {
         $this->initialized['organizationLimit'] = true;
         $this->organizationLimit = $organizationLimit;
+        return $this;
+    }
+    /**
+     * Whether the organization has no limit for this quota.
+     *
+     * @return bool|null
+     */
+    public function getOrganizationUnlimited(): ?bool
+    {
+        return $this->organizationUnlimited;
+    }
+    /**
+     * Whether the organization has no limit for this quota.
+     *
+     * @param bool|null $organizationUnlimited
+     *
+     * @return self
+     */
+    public function setOrganizationUnlimited(?bool $organizationUnlimited): self
+    {
+        $this->initialized['organizationUnlimited'] = true;
+        $this->organizationUnlimited = $organizationUnlimited;
         return $this;
     }
     /**
@@ -447,7 +481,7 @@ class WorkspaceQuota
         return $this;
     }
     /**
-     * The lower of the organization limit currently applied to requests and the workspace's active limit or automatic share. The applied organization limit can briefly differ from the configured `organization_limit` after a change. A request can still be refused below this value when other workspaces use the shared organization limit. The value `9223372036854775807` represents no limit.
+     * The lower of the organization limit currently applied to requests and the workspace's active limit or automatic share. The applied organization limit can briefly differ from the configured `organization_limit` after a change. A request can still be refused below this value when other workspaces use the shared organization limit. The value `9223372036854775807` represents no limit and rounds in IEEE-754 double-precision numbers (such as JavaScript `number`). Check `unlimited` to detect an unlimited quota.
      *
      * @return int|null
      */
@@ -456,7 +490,7 @@ class WorkspaceQuota
         return $this->limit;
     }
     /**
-     * The lower of the organization limit currently applied to requests and the workspace's active limit or automatic share. The applied organization limit can briefly differ from the configured `organization_limit` after a change. A request can still be refused below this value when other workspaces use the shared organization limit. The value `9223372036854775807` represents no limit.
+     * The lower of the organization limit currently applied to requests and the workspace's active limit or automatic share. The applied organization limit can briefly differ from the configured `organization_limit` after a change. A request can still be refused below this value when other workspaces use the shared organization limit. The value `9223372036854775807` represents no limit and rounds in IEEE-754 double-precision numbers (such as JavaScript `number`). Check `unlimited` to detect an unlimited quota.
      *
      * @param int|null $limit
      *
@@ -466,6 +500,28 @@ class WorkspaceQuota
     {
         $this->initialized['limit'] = true;
         $this->limit = $limit;
+        return $this;
+    }
+    /**
+     * Whether this workspace's effective limit has no cap.
+     *
+     * @return bool|null
+     */
+    public function getUnlimited(): ?bool
+    {
+        return $this->unlimited;
+    }
+    /**
+     * Whether this workspace's effective limit has no cap.
+     *
+     * @param bool|null $unlimited
+     *
+     * @return self
+     */
+    public function setUnlimited(?bool $unlimited): self
+    {
+        $this->initialized['unlimited'] = true;
+        $this->unlimited = $unlimited;
         return $this;
     }
     /**

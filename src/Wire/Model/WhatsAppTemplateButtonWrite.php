@@ -28,6 +28,10 @@ class WhatsAppTemplateButtonWrite
      * - `request_contact_info`: asks the recipient to share the phone number their
      *   WhatsApp account carries. It belongs only on a utility or marketing
      *   template, as that template's only button.
+     * - `voice_call`: starts a WhatsApp call to the number that sent the message.
+     *   It belongs only on a utility or marketing template, which takes at most
+     *   one, and never on a carousel card. Calling must be turned on for that
+     *   number.
      * 
      * Any other value is rejected.
      * 
@@ -54,6 +58,8 @@ class WhatsAppTemplateButtonWrite
      * - `request_contact_info`: omit it. WhatsApp fixes this label too and
      *   writes `Share Contact Info`, which is also what a submitted button
      *   reads back as, so a read button can be written back unchanged.
+     * - `voice_call`: optional, up to 20 characters. WhatsApp shows
+     *   `Call Now` when you omit it.
      * 
      * A draft takes any label, so this may be empty on a draft and is required
      * only before submission. A label a fixed-label button may not carry is
@@ -79,6 +85,13 @@ class WhatsAppTemplateButtonWrite
      * @var string|null
      */
     protected $phoneNumber;
+    /**
+     * How long a `voice_call` button stays active, in minutes: 1,440 (1 day) to 43,200 (30 days). Send it only on a `voice_call` button; omit it to leave the duration to WhatsApp.
+     * 
+     *
+     * @var int|null
+     */
+    protected $ttlMinutes;
     /**
      * The Android apps that receive the passcode, up to five. Send it only on an `otp` button whose `otp_type` is `one_tap` or `zero_tap`, where at least one app is required before submission.
      * 
@@ -113,6 +126,10 @@ class WhatsAppTemplateButtonWrite
      * - `request_contact_info`: asks the recipient to share the phone number their
      *   WhatsApp account carries. It belongs only on a utility or marketing
      *   template, as that template's only button.
+     * - `voice_call`: starts a WhatsApp call to the number that sent the message.
+     *   It belongs only on a utility or marketing template, which takes at most
+     *   one, and never on a carousel card. Calling must be turned on for that
+     *   number.
      * 
      * Any other value is rejected.
      * 
@@ -136,6 +153,10 @@ class WhatsAppTemplateButtonWrite
     - `request_contact_info`: asks the recipient to share the phone number their
      WhatsApp account carries. It belongs only on a utility or marketing
      template, as that template's only button.
+    - `voice_call`: starts a WhatsApp call to the number that sent the message.
+     It belongs only on a utility or marketing template, which takes at most
+     one, and never on a carousel card. Calling must be turned on for that
+     number.
     
     Any other value is rejected.
     
@@ -185,6 +206,8 @@ class WhatsAppTemplateButtonWrite
      * - `request_contact_info`: omit it. WhatsApp fixes this label too and
      *   writes `Share Contact Info`, which is also what a submitted button
      *   reads back as, so a read button can be written back unchanged.
+     * - `voice_call`: optional, up to 20 characters. WhatsApp shows
+     *   `Call Now` when you omit it.
      * 
      * A draft takes any label, so this may be empty on a draft and is required
      * only before submission. A label a fixed-label button may not carry is
@@ -211,6 +234,8 @@ class WhatsAppTemplateButtonWrite
     - `request_contact_info`: omit it. WhatsApp fixes this label too and
      writes `Share Contact Info`, which is also what a submitted button
      reads back as, so a read button can be written back unchanged.
+    - `voice_call`: optional, up to 20 characters. WhatsApp shows
+     `Call Now` when you omit it.
     
     A draft takes any label, so this may be empty on a draft and is required
     only before submission. A label a fixed-label button may not carry is
@@ -273,6 +298,29 @@ class WhatsAppTemplateButtonWrite
     {
         $this->initialized['phoneNumber'] = true;
         $this->phoneNumber = $phoneNumber;
+        return $this;
+    }
+    /**
+     * How long a `voice_call` button stays active, in minutes: 1,440 (1 day) to 43,200 (30 days). Send it only on a `voice_call` button; omit it to leave the duration to WhatsApp.
+     * 
+     *
+     * @return int|null
+     */
+    public function getTtlMinutes(): ?int
+    {
+        return $this->ttlMinutes;
+    }
+    /**
+     * How long a `voice_call` button stays active, in minutes: 1,440 (1 day) to 43,200 (30 days). Send it only on a `voice_call` button; omit it to leave the duration to WhatsApp.
+     *
+     * @param int|null $ttlMinutes
+     *
+     * @return self
+     */
+    public function setTtlMinutes(?int $ttlMinutes): self
+    {
+        $this->initialized['ttlMinutes'] = true;
+        $this->ttlMinutes = $ttlMinutes;
         return $this;
     }
     /**

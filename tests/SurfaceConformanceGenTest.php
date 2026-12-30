@@ -44,6 +44,14 @@ final class SurfaceConformanceGenTest extends TestCase
             $bird->email->stats->byBounceCode(...),
             $bird->email->stats->byComplaintType(...),
             $bird->email->stats->byBroadcast(...),
+            $bird->email->stats->unsubscribes(...),
+            $bird->email->topics->list(...),
+            $bird->email->topics->get(...),
+            $bird->email->topics->create(...),
+            $bird->email->topics->update(...),
+            $bird->email->topics->archive(...),
+            $bird->email->topics->unarchive(...),
+            $bird->email->topics->validateRecipient(...),
             $bird->email->competitive->brands->search(...),
             $bird->email->competitive->watchlist->get(...),
             $bird->email->competitive->watchlist->brands->create(...),
@@ -87,6 +95,7 @@ final class SurfaceConformanceGenTest extends TestCase
             $bird->email->inboxInsights->seedTests->preview(...),
             $bird->email->inboxInsights->seedTests->create(...),
             $bird->email->inboxInsights->seedTests->list(...),
+            $bird->email->inboxInsights->seedTests->get(...),
             $bird->email->seeding->settings->get(...),
             $bird->email->seeding->settings->update(...),
             $bird->email->seeding->address->rotate(...),
@@ -248,6 +257,8 @@ final class SurfaceConformanceGenTest extends TestCase
             $bird->whatsapp->numbers->update(...),
             $bird->whatsapp->numbers->delete(...),
             $bird->whatsapp->numbers->profile->get(...),
+            $bird->whatsapp->numbers->calling->get(...),
+            $bird->whatsapp->numbers->calling->update(...),
             $bird->whatsapp->businessAccounts->get(...),
             $bird->whatsapp->keywordRules->list(...),
             $bird->whatsapp->keywordRules->get(...),
@@ -601,7 +612,7 @@ final class SurfaceConformanceGenTest extends TestCase
             $bird->billingWallets->list(...),
         ];
 
-        self::assertCount(579, $surface);
+        self::assertCount(590, $surface);
         self::assertContainsOnlyInstancesOf(\Closure::class, $surface);
     }
 }

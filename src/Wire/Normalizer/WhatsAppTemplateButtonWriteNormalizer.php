@@ -70,6 +70,12 @@ class WhatsAppTemplateButtonWriteNormalizer implements DenormalizerInterface, No
         elseif (\array_key_exists('phone_number', $data) && $data['phone_number'] === null) {
             $object->setPhoneNumber(null);
         }
+        if (\array_key_exists('ttl_minutes', $data) && $data['ttl_minutes'] !== null) {
+            $object->setTtlMinutes($data['ttl_minutes']);
+        }
+        elseif (\array_key_exists('ttl_minutes', $data) && $data['ttl_minutes'] === null) {
+            $object->setTtlMinutes(null);
+        }
         if (\array_key_exists('supported_apps', $data) && $data['supported_apps'] !== null) {
             $values = [];
             foreach ($data['supported_apps'] as $value) {
@@ -116,6 +122,9 @@ class WhatsAppTemplateButtonWriteNormalizer implements DenormalizerInterface, No
         }
         if ($data->isInitialized('phoneNumber') && null !== $data->getPhoneNumber()) {
             $dataArray['phone_number'] = $data->getPhoneNumber();
+        }
+        if ($data->isInitialized('ttlMinutes') && null !== $data->getTtlMinutes()) {
+            $dataArray['ttl_minutes'] = $data->getTtlMinutes();
         }
         if ($data->isInitialized('supportedApps') && null !== $data->getSupportedApps()) {
             $values = [];

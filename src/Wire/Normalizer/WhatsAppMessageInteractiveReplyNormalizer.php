@@ -55,6 +55,12 @@ class WhatsAppMessageInteractiveReplyNormalizer implements DenormalizerInterface
         elseif (\array_key_exists('list', $data) && $data['list'] === null) {
             $object->setList(null);
         }
+        if (\array_key_exists('call_permission', $data) && $data['call_permission'] !== null) {
+            $object->setCallPermission($this->denormalizer->denormalize($data['call_permission'], \MessageBird\Wire\Model\WhatsAppInteractiveReplyCallPermission::class, 'json', $context));
+        }
+        elseif (\array_key_exists('call_permission', $data) && $data['call_permission'] === null) {
+            $object->setCallPermission(null);
+        }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
@@ -69,6 +75,9 @@ class WhatsAppMessageInteractiveReplyNormalizer implements DenormalizerInterface
         }
         if ($data->isInitialized('list') && null !== $data->getList()) {
             $dataArray['list'] = $this->normalizer->normalize($data->getList(), 'json', $context);
+        }
+        if ($data->isInitialized('callPermission') && null !== $data->getCallPermission()) {
+            $dataArray['call_permission'] = $this->normalizer->normalize($data->getCallPermission(), 'json', $context);
         }
         return $dataArray;
     }

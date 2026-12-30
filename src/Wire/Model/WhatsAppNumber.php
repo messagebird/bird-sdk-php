@@ -26,6 +26,12 @@ class WhatsAppNumber
      */
     protected $conversationsEnabled;
     /**
+     * Whether people can call this number. Read and change the calling settings with `/v1/whatsapp/numbers/{number_id}/calling`.
+     *
+     * @var bool|null
+     */
+    protected $callingEnabled;
+    /**
      * The WhatsApp Business Account this number is connected under. Present only for a number your workspace connected itself.
      * 
      *
@@ -211,6 +217,28 @@ class WhatsAppNumber
     {
         $this->initialized['conversationsEnabled'] = true;
         $this->conversationsEnabled = $conversationsEnabled;
+        return $this;
+    }
+    /**
+     * Whether people can call this number. Read and change the calling settings with `/v1/whatsapp/numbers/{number_id}/calling`.
+     *
+     * @return bool|null
+     */
+    public function getCallingEnabled(): ?bool
+    {
+        return $this->callingEnabled;
+    }
+    /**
+     * Whether people can call this number. Read and change the calling settings with `/v1/whatsapp/numbers/{number_id}/calling`.
+     *
+     * @param bool|null $callingEnabled
+     *
+     * @return self
+     */
+    public function setCallingEnabled(?bool $callingEnabled): self
+    {
+        $this->initialized['callingEnabled'] = true;
+        $this->callingEnabled = $callingEnabled;
         return $this;
     }
     /**

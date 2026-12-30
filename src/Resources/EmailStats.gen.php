@@ -39,6 +39,7 @@ use MessageBird\Wire\Model\EmailStatsQueryResponse;
 use MessageBird\Wire\Model\EmailStatsResponse;
 use MessageBird\Wire\Model\EmailStatsSummary;
 use MessageBird\Wire\Model\EmailStatsTagsResponse;
+use MessageBird\Wire\Model\EmailStatsUnsubscribesResponse;
 use MessageBird\Wire\Model\EmailTagStatsPoint;
 use MessageBird\Wire\Model\EmailTemplateStatsPoint;
 
@@ -760,5 +761,24 @@ final class EmailStats extends Resource
                 return $page->getNextCursor();
             },
         );
+    }
+
+    /**
+     * Return distinct recipients who unsubscribed in the requested period, broken down by email topic plus all-marketing (`topic_id: null`). Rows overlap when one recipient opts out of multiple scopes (do not sum rows to match headline unsubscribes). Covers up to 180 days on or after `2026-09-23T00:00:00Z` (earlier dates return 422 `E04072`).
+     *
+     * @param array<string, mixed>|null $query query parameters (untyped for now)
+     *
+     * @example Unsubscribes broken down by topic
+     * $stats = $bird->email->stats->unsubscribes([
+     *     'from' => '2026-12-01',
+     *     'to' => '2026-12-28',
+     * ]);
+     * foreach ($stats->getData() ?? [] as $row) {
+     *     echo ($row->getTopicName() ?? 'All marketing'), ' ', $row->getUnsubscribes(), "\n";
+     * }
+     */
+    public function unsubscribes(?array $query = null, ?RequestOptions $options = null): EmailStatsUnsubscribesResponse
+    {
+        return $this->single('GET', '/v1/email/stats/unsubscribes', EmailStatsUnsubscribesResponse::class, null, $query, $options);
     }
 }
