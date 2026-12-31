@@ -113,6 +113,12 @@ class EmailThreadMessageReplyRequestNormalizer implements DenormalizerInterface,
         elseif (\array_key_exists('category', $data) && $data['category'] === null) {
             $object->setCategory(null);
         }
+        if (\array_key_exists('topic_id', $data) && $data['topic_id'] !== null) {
+            $object->setTopicId($data['topic_id']);
+        }
+        elseif (\array_key_exists('topic_id', $data) && $data['topic_id'] === null) {
+            $object->setTopicId(null);
+        }
         if (\array_key_exists('attachments', $data) && $data['attachments'] !== null) {
             $values_4 = [];
             foreach ($data['attachments'] as $value_4) {
@@ -176,6 +182,9 @@ class EmailThreadMessageReplyRequestNormalizer implements DenormalizerInterface,
         }
         if ($data->isInitialized('category') && null !== $data->getCategory()) {
             $dataArray['category'] = $data->getCategory();
+        }
+        if ($data->isInitialized('topicId')) {
+            $dataArray['topic_id'] = $data->getTopicId();
         }
         if ($data->isInitialized('attachments') && null !== $data->getAttachments()) {
             $values_4 = [];

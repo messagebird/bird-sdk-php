@@ -140,6 +140,12 @@ class EmailMailboxComposeRequestNormalizer implements DenormalizerInterface, Nor
         elseif (\array_key_exists('category', $data) && $data['category'] === null) {
             $object->setCategory(null);
         }
+        if (\array_key_exists('topic_id', $data) && $data['topic_id'] !== null) {
+            $object->setTopicId($data['topic_id']);
+        }
+        elseif (\array_key_exists('topic_id', $data) && $data['topic_id'] === null) {
+            $object->setTopicId(null);
+        }
         if (\array_key_exists('cancel_on_reply', $data) && $data['cancel_on_reply'] !== null) {
             $object->setCancelOnReply($data['cancel_on_reply']);
         }
@@ -216,6 +222,9 @@ class EmailMailboxComposeRequestNormalizer implements DenormalizerInterface, Nor
         }
         if ($data->isInitialized('category') && null !== $data->getCategory()) {
             $dataArray['category'] = $data->getCategory();
+        }
+        if ($data->isInitialized('topicId')) {
+            $dataArray['topic_id'] = $data->getTopicId();
         }
         if ($data->isInitialized('cancelOnReply') && null !== $data->getCancelOnReply()) {
             $dataArray['cancel_on_reply'] = $data->getCancelOnReply();

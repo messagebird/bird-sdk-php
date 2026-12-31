@@ -61,6 +61,12 @@ class WhatsAppTemplateLanguageStateNormalizer implements DenormalizerInterface, 
         elseif (\array_key_exists('editable_at', $data) && $data['editable_at'] === null) {
             $object->setEditableAt(null);
         }
+        if (\array_key_exists('whatsapp_manager_url', $data) && $data['whatsapp_manager_url'] !== null) {
+            $object->setWhatsappManagerUrl($data['whatsapp_manager_url']);
+        }
+        elseif (\array_key_exists('whatsapp_manager_url', $data) && $data['whatsapp_manager_url'] === null) {
+            $object->setWhatsappManagerUrl(null);
+        }
         if (\array_key_exists('rejection', $data) && $data['rejection'] !== null) {
             $object->setRejection($this->denormalizer->denormalize($data['rejection'], \MessageBird\Wire\Model\WhatsAppTemplateLanguageStateRejection::class, 'json', $context));
         }

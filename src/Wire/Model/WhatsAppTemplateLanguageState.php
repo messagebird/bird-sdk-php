@@ -44,6 +44,13 @@ class WhatsAppTemplateLanguageState
      */
     protected $editableAt;
     /**
+     * Opens this language in WhatsApp Manager if you have access to the business portfolio. The link can stay the same across edits. It is null when no link is available, including for deleted languages and built-in templates.
+     * 
+     *
+     * @var string|null
+     */
+    protected $whatsappManagerUrl;
+    /**
      * Why Meta refused this content, present when `status` is `rejected`. Absent otherwise.
      * 
      *
@@ -147,6 +154,29 @@ class WhatsAppTemplateLanguageState
     {
         $this->initialized['editableAt'] = true;
         $this->editableAt = $editableAt;
+        return $this;
+    }
+    /**
+     * Opens this language in WhatsApp Manager if you have access to the business portfolio. The link can stay the same across edits. It is null when no link is available, including for deleted languages and built-in templates.
+     * 
+     *
+     * @return string|null
+     */
+    public function getWhatsappManagerUrl(): ?string
+    {
+        return $this->whatsappManagerUrl;
+    }
+    /**
+     * Opens this language in WhatsApp Manager if you have access to the business portfolio. The link can stay the same across edits. It is null when no link is available, including for deleted languages and built-in templates.
+     *
+     * @param string|null $whatsappManagerUrl
+     *
+     * @return self
+     */
+    public function setWhatsappManagerUrl(?string $whatsappManagerUrl): self
+    {
+        $this->initialized['whatsappManagerUrl'] = true;
+        $this->whatsappManagerUrl = $whatsappManagerUrl;
         return $this;
     }
     /**

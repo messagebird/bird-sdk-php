@@ -96,6 +96,12 @@ class EmailMailboxComposeRequest
      */
     protected $category;
     /**
+     * Selects a marketing email topic for this send. Only allowed when `category` is `marketing`. Must reference an active topic in this workspace and requires an active Brand. The selected topic stays fixed for scheduled sends and retries.
+     *
+     * @var string|null
+     */
+    protected $topicId;
+    /**
      * When scheduled_at is set, cancel if an inbound message arrives in the conversation before dispatch is claimed. Defaults to false: the frozen parent, recipients and content are sent unchanged even if new mail arrives.
      *
      * @var bool|null
@@ -375,6 +381,28 @@ class EmailMailboxComposeRequest
     {
         $this->initialized['category'] = true;
         $this->category = $category;
+        return $this;
+    }
+    /**
+     * Selects a marketing email topic for this send. Only allowed when `category` is `marketing`. Must reference an active topic in this workspace and requires an active Brand. The selected topic stays fixed for scheduled sends and retries.
+     *
+     * @return string|null
+     */
+    public function getTopicId(): ?string
+    {
+        return $this->topicId;
+    }
+    /**
+     * Selects a marketing email topic for this send. Only allowed when `category` is `marketing`. Must reference an active topic in this workspace and requires an active Brand. The selected topic stays fixed for scheduled sends and retries.
+     *
+     * @param string|null $topicId
+     *
+     * @return self
+     */
+    public function setTopicId(?string $topicId): self
+    {
+        $this->initialized['topicId'] = true;
+        $this->topicId = $topicId;
         return $this;
     }
     /**

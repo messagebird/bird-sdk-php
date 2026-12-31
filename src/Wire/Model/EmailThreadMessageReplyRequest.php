@@ -76,6 +76,12 @@ class EmailThreadMessageReplyRequest
      */
     protected $category;
     /**
+     * Selects a marketing email topic for this send. Only allowed when `category` is `marketing`. Must reference an active topic in this workspace and requires an active Brand. The selected topic stays fixed for scheduled sends and retries.
+     *
+     * @var string|null
+     */
+    protected $topicId;
+    /**
      * File attachments to include with the reply. The send is rejected when the estimated generated message size exceeds 20 MB (bodies plus all attachments after base64 encoding). Keep total raw attachment content at or below 15 MB for reliable headroom. Attachment metadata stays on the message's `attachment_manifest`, and the bytes are downloadable for the mailbox's retention tier.
      * 
      *
@@ -294,6 +300,28 @@ class EmailThreadMessageReplyRequest
     {
         $this->initialized['category'] = true;
         $this->category = $category;
+        return $this;
+    }
+    /**
+     * Selects a marketing email topic for this send. Only allowed when `category` is `marketing`. Must reference an active topic in this workspace and requires an active Brand. The selected topic stays fixed for scheduled sends and retries.
+     *
+     * @return string|null
+     */
+    public function getTopicId(): ?string
+    {
+        return $this->topicId;
+    }
+    /**
+     * Selects a marketing email topic for this send. Only allowed when `category` is `marketing`. Must reference an active topic in this workspace and requires an active Brand. The selected topic stays fixed for scheduled sends and retries.
+     *
+     * @param string|null $topicId
+     *
+     * @return self
+     */
+    public function setTopicId(?string $topicId): self
+    {
+        $this->initialized['topicId'] = true;
+        $this->topicId = $topicId;
         return $this;
     }
     /**

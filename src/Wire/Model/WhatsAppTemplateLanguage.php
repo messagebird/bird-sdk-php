@@ -50,7 +50,7 @@ class WhatsAppTemplateLanguage
      * Language review and health status:
      * 
      * - `approved`: Passed review and can be sent.
-     * - `pending`: Awaiting Meta's verdict, with no estimate. This includes a submission Meta has not yet confirmed receiving. Bird cannot speed it up.
+     * - `pending`: Waiting for Meta's decision. A full day in review is normal. Bird updates the status automatically.
      * - `rejected`: Failed review.
      * - `paused` or `disabled`: Sending is suspended.
      * - `in_appeal`: A decision is being appealed.
@@ -148,7 +148,7 @@ class WhatsAppTemplateLanguage
      */
     protected $approvedAt;
     /**
-     * Opens this language in Meta's WhatsApp Manager, for people with access to the business portfolio. Null until WhatsApp holds the language, which can take a minute after submitting, and null again once WhatsApp has deleted it. Always null for a built-in template's language.
+     * Opens this language in WhatsApp Manager if you have access to the business portfolio. The link can stay the same across edits. It is null when no link is available, including for deleted languages and built-in templates.
      * 
      *
      * @var string|null
@@ -283,7 +283,7 @@ class WhatsAppTemplateLanguage
      * Language review and health status:
      * 
      * - `approved`: Passed review and can be sent.
-     * - `pending`: Awaiting Meta's verdict, with no estimate. This includes a submission Meta has not yet confirmed receiving. Bird cannot speed it up.
+     * - `pending`: Waiting for Meta's decision. A full day in review is normal. Bird updates the status automatically.
      * - `rejected`: Failed review.
      * - `paused` or `disabled`: Sending is suspended.
      * - `in_appeal`: A decision is being appealed.
@@ -306,7 +306,7 @@ class WhatsAppTemplateLanguage
     * Language review and health status:
     
     - `approved`: Passed review and can be sent.
-    - `pending`: Awaiting Meta's verdict, with no estimate. This includes a submission Meta has not yet confirmed receiving. Bird cannot speed it up.
+    - `pending`: Waiting for Meta's decision. A full day in review is normal. Bird updates the status automatically.
     - `rejected`: Failed review.
     - `paused` or `disabled`: Sending is suspended.
     - `in_appeal`: A decision is being appealed.
@@ -585,7 +585,7 @@ class WhatsAppTemplateLanguage
         return $this;
     }
     /**
-     * Opens this language in Meta's WhatsApp Manager, for people with access to the business portfolio. Null until WhatsApp holds the language, which can take a minute after submitting, and null again once WhatsApp has deleted it. Always null for a built-in template's language.
+     * Opens this language in WhatsApp Manager if you have access to the business portfolio. The link can stay the same across edits. It is null when no link is available, including for deleted languages and built-in templates.
      * 
      *
      * @return string|null
@@ -595,7 +595,7 @@ class WhatsAppTemplateLanguage
         return $this->whatsappManagerUrl;
     }
     /**
-     * Opens this language in Meta's WhatsApp Manager, for people with access to the business portfolio. Null until WhatsApp holds the language, which can take a minute after submitting, and null again once WhatsApp has deleted it. Always null for a built-in template's language.
+     * Opens this language in WhatsApp Manager if you have access to the business portfolio. The link can stay the same across edits. It is null when no link is available, including for deleted languages and built-in templates.
      *
      * @param string|null $whatsappManagerUrl
      *

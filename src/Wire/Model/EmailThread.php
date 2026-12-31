@@ -90,7 +90,7 @@ class EmailThread
      */
     protected $read;
     /**
-     * Custom labels applied to this conversation. Folder and read state are separate fields.
+     * Workspace labels on this conversation. Labels do not change read state or inbox status.
      *
      * @var list<string>|null
      */
@@ -405,7 +405,7 @@ class EmailThread
         return $this;
     }
     /**
-     * Custom labels applied to this conversation. Folder and read state are separate fields.
+     * Workspace labels on this conversation. Labels do not change read state or inbox status.
      *
      * @return list<string>|null
      */
@@ -414,7 +414,7 @@ class EmailThread
         return $this->labels;
     }
     /**
-     * Custom labels applied to this conversation. Folder and read state are separate fields.
+     * Workspace labels on this conversation. Labels do not change read state or inbox status.
      *
      * @param list<string>|null $labels
      *

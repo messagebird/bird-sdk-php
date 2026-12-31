@@ -62,7 +62,8 @@ class EmailBroadcast
      */
     protected $textBytes;
     /**
-     * What kind of email this is, which decides how suppressions apply to it. A `marketing` broadcast is held back from every suppressed address. A `transactional` one still goes to addresses suppressed for a complaint or an unsubscribe, because those suppressions are about marketing mail.
+     * Email category determines which suppressions apply. A `marketing` broadcast is held back from suppressed addresses. A `transactional` broadcast still delivers to addresses suppressed for a complaint or an unsubscribe, because those suppressions apply to marketing mail.
+     * 
      *
      * @var string|null
      */
@@ -113,11 +114,11 @@ class EmailBroadcast
      */
     protected $next;
     /**
-     * Why the broadcast failed. Set when `status` is `failed`, and `null` the rest of the time. A failed broadcast cannot be sent again; once the cause is fixed, create a new broadcast.
+     * Why the broadcast failed. Set when `status` is `failed`, and `null` otherwise. A failed broadcast cannot be sent again. Once the cause is fixed, create a new broadcast.
      * 
-     * - `empty_audience`: There was nobody to send to. Either the audience has no members, or every address in it is suppressed.
+     * - `empty_audience`: There was nobody to send to. Either the audience has no members, or all addresses in it are suppressed.
      * - `audience_unavailable`: The audience no longer exists, so there was nothing to resolve.
-     * - `content_invalid`: The broadcast could not be set up to send. `failure_detail` explains what went wrong. It is one of these:
+     * - `content_invalid`: The broadcast could not be set up to send. `failure_detail` explains what went wrong. Common causes include the following:
      *   - The broadcast has no template, or the template it uses no longer exists. Choose an existing template for the new broadcast.
      *   - The template has no published version, or its published version has no subject and no body. Publish the template, or add content and publish it.
      *   - The template uses a loop or reads a value that a broadcast cannot provide. Remove it, or use a contact property instead, then publish the template again.
@@ -472,7 +473,8 @@ class EmailBroadcast
         return $this;
     }
     /**
-     * What kind of email this is, which decides how suppressions apply to it. A `marketing` broadcast is held back from every suppressed address. A `transactional` one still goes to addresses suppressed for a complaint or an unsubscribe, because those suppressions are about marketing mail.
+     * Email category determines which suppressions apply. A `marketing` broadcast is held back from suppressed addresses. A `transactional` broadcast still delivers to addresses suppressed for a complaint or an unsubscribe, because those suppressions apply to marketing mail.
+     * 
      *
      * @return string|null
      */
@@ -481,7 +483,7 @@ class EmailBroadcast
         return $this->category;
     }
     /**
-     * What kind of email this is, which decides how suppressions apply to it. A `marketing` broadcast is held back from every suppressed address. A `transactional` one still goes to addresses suppressed for a complaint or an unsubscribe, because those suppressions are about marketing mail.
+     * Email category determines which suppressions apply. A `marketing` broadcast is held back from suppressed addresses. A `transactional` broadcast still delivers to addresses suppressed for a complaint or an unsubscribe, because those suppressions apply to marketing mail.
      *
      * @param string|null $category
      *
@@ -643,11 +645,11 @@ class EmailBroadcast
         return $this;
     }
     /**
-     * Why the broadcast failed. Set when `status` is `failed`, and `null` the rest of the time. A failed broadcast cannot be sent again; once the cause is fixed, create a new broadcast.
+     * Why the broadcast failed. Set when `status` is `failed`, and `null` otherwise. A failed broadcast cannot be sent again. Once the cause is fixed, create a new broadcast.
      * 
-     * - `empty_audience`: There was nobody to send to. Either the audience has no members, or every address in it is suppressed.
+     * - `empty_audience`: There was nobody to send to. Either the audience has no members, or all addresses in it are suppressed.
      * - `audience_unavailable`: The audience no longer exists, so there was nothing to resolve.
-     * - `content_invalid`: The broadcast could not be set up to send. `failure_detail` explains what went wrong. It is one of these:
+     * - `content_invalid`: The broadcast could not be set up to send. `failure_detail` explains what went wrong. Common causes include the following:
      *   - The broadcast has no template, or the template it uses no longer exists. Choose an existing template for the new broadcast.
      *   - The template has no published version, or its published version has no subject and no body. Publish the template, or add content and publish it.
      *   - The template uses a loop or reads a value that a broadcast cannot provide. Remove it, or use a contact property instead, then publish the template again.
@@ -670,11 +672,11 @@ class EmailBroadcast
         return $this->failureReason;
     }
     /**
-    * Why the broadcast failed. Set when `status` is `failed`, and `null` the rest of the time. A failed broadcast cannot be sent again; once the cause is fixed, create a new broadcast.
+    * Why the broadcast failed. Set when `status` is `failed`, and `null` otherwise. A failed broadcast cannot be sent again. Once the cause is fixed, create a new broadcast.
     
-    - `empty_audience`: There was nobody to send to. Either the audience has no members, or every address in it is suppressed.
+    - `empty_audience`: There was nobody to send to. Either the audience has no members, or all addresses in it are suppressed.
     - `audience_unavailable`: The audience no longer exists, so there was nothing to resolve.
-    - `content_invalid`: The broadcast could not be set up to send. `failure_detail` explains what went wrong. It is one of these:
+    - `content_invalid`: The broadcast could not be set up to send. `failure_detail` explains what went wrong. Common causes include the following:
      - The broadcast has no template, or the template it uses no longer exists. Choose an existing template for the new broadcast.
      - The template has no published version, or its published version has no subject and no body. Publish the template, or add content and publish it.
      - The template uses a loop or reads a value that a broadcast cannot provide. Remove it, or use a contact property instead, then publish the template again.
